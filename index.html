@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Court Lab" />
+  <meta name="theme-color" content="#080A0F" />
+  <title>AHANA // COURT LAB</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans + Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#080A0F',
+            surface: '#121622',
+            volt: '#C8FF00',
+            emeraldV: '#00E599',
+            cyanV: '#00D4FF',
+            coral: '#FF4D6D',
+            amberV: '#FF8A00',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: #05070B;
+      color: #F8FAFC;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+    }
+
+    /* Frosted Glass Card */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(22, 27, 42, 0.85), rgba(14, 18, 29, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .glass-subtle {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Hide scrollbar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Concentric Progress Rings */
+    .ring-circle {
+      transition: stroke-dashoffset 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* Safe Area Spacing for iPhone Notch & Home Bar */
+    .pt-safe {
+      padding-top: max(1.15rem, env(safe-area-inset-top));
+    }
+    .pb-safe {
+      padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+    }
+
+    /* Tactile Press */
+    .pressable {
+      transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .pressable:active {
+      transform: scale(0.96);
+    }
+
+    /* Camera Preview Mirror */
+    #ghost-video {
+      transform: scaleX(-1);
+    }
+
+    /* Zone Pulse Animation */
+    @keyframes zoneGlow {
+      0%, 100% {
+        box-shadow: inset 0 0 28px rgba(200, 255, 0, 0.55), 0 0 18px rgba(200, 255, 0, 0.35);
+      }
+      50% {
+        box-shadow: inset 0 0 46px rgba(200, 255, 0, 0.85), 0 0 28px rgba(200, 255, 0, 0.6);
+      }
+    }
+    .zone-target-active {
+      background: rgba(200, 255, 0, 0.22) !important;
+      border-color: #C8FF00 !important;
+      animation: zoneGlow 0.75s ease-in-out infinite;
+    }
+
+    @keyframes tGlow {
+      0%, 100% {
+        box-shadow: inset 0 0 24px rgba(0, 212, 255, 0.5);
+      }
+      50% {
+        box-shadow: inset 0 0 40px rgba(0, 212, 255, 0.85);
+      }
+    }
+    .zone-t-active {
+      background: rgba(0, 212, 255, 0.22) !important;
+      border-color: #00D4FF !important;
+      animation: tGlow 0.7s ease-in-out infinite;
+    }
+
+    /* Tab Fade */
+    @keyframes tabIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-animate {
+      animation: tabIn 0.22s ease-out;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 120;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center bg-[#05070B] text-slate-100 antialiased selection:bg-volt/30">
+
+  <!-- Confetti Overlay -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Mobile App Shell -->
+  <div class="w-full max-w-[460px] min-h-screen bg-obsidian relative flex flex-col shadow-2xl shadow-black sm:border-x sm:border-white/[0.06]">
+
+    <!-- Ambient Top Radial Glow -->
+    <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[380px] h-[220px] rounded-full bg-volt/[0.06] blur-[90px]"></div>
+
+    <!-- Floating Toast Banner -->
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[110] w-[90%] max-w-[410px] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
+      <div class="bg-volt text-obsidian font-extrabold text-sm px-4 py-3 rounded-2xl shadow-xl shadow-volt/25 flex items-center justify-center gap-2 text-center">
+        <span id="toast-icon">⚡</span>
+        <span id="toast-msg">Saved!</span>
+      </div>
+    </div>
+
+    <!-- Floating Gym Rest Timer Pill (appears when tapping Gym set circles) -->
+    <div id="floating-rest-pill" class="fixed bottom-[86px] left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[420px] hidden">
+      <div class="glass-card border-cyanV/40 rounded-2xl px-4 py-2.5 shadow-2xl shadow-black/80 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-cyanV/15 border border-cyanV/35 flex items-center justify-center text-cyanV font-black text-xs">⏱</div>
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-cyanV">Rest Timer</div>
+            <div id="float-rest-time" class="font-display text-lg font-bold text-white tabular-nums leading-none">00:45</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="startFloatingRest(45)" class="pressable px-2.5 py-1.5 rounded-xl bg-white/[0.06] text-[11px] font-bold text-slate-200">45s</button>
+          <button onclick="startFloatingRest(60)" class="pressable px-2.5 py-1.5 rounded-xl bg-white/[0.06] text-[11px] font-bold text-slate-200">60s</button>
+          <button onclick="dismissFloatingRest()" class="pressable px-2.5 py-1.5 rounded-xl bg-rose-500/15 text-[11px] font-bold text-rose-300">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Reset Week Modal -->
+    <div id="reset-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+      <div class="glass-card rounded-3xl p-6 w-full max-w-[350px] shadow-2xl">
+        <h3 class="font-display text-xl font-bold text-white mb-2">Start a Fresh Week?</h3>
+        <p class="text-sm text-slate-300 leading-relaxed mb-6">
+          This resets this week's Solo & Gym checkmarks so you're ready for Monday. Your All-Time Personal Bests, Streaks, and Ghost AI records stay safe.
+        </p>
+        <div class="flex gap-3">
+          <button id="cancel-reset-btn" class="pressable flex-1 py-3 rounded-2xl bg-white/[0.07] text-slate-200 font-bold text-sm">Cancel</button>
+          <button id="confirm-reset-btn" class="pressable flex-1 py-3 rounded-2xl bg-volt text-obsidian font-extrabold text-sm">Reset Week</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MAIN SCROLLABLE CONTENT                                   -->
+    <!-- ========================================================= -->
+    <main class="flex-1 px-4 pt-safe pb-28 overflow-y-auto relative z-10">
+
+      <!-- ======================================================= -->
+      <!-- TAB 1: TODAY (WEEKLY SCHEDULE & PROGRESS)               -->
+      <!-- ======================================================= -->
+      <section id="tab-today" class="tab-panel tab-animate space-y-5">
+
+        <!-- Top Greeting & Streak Badge -->
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-volt/90 font-display">AHANA // COURT LAB</div>
+            <h1 id="dynamic-greeting" class="font-display text-2xl font-bold tracking-tight text-white mt-0.5">Hey Ahana ⚡</h1>
+          </div>
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-coral/20 to-amberV/20 border border-amberV/40">
+            <span class="text-sm">🔥</span>
+            <span id="streak-badge" class="font-display text-xs font-bold text-amber-200">0d Streak</span>
+          </div>
+        </div>
+
+        <!-- Apple Fitness+ Dual Concentric Progress Rings Card -->
+        <div class="glass-card rounded-3xl p-5 relative overflow-hidden">
+          <div class="flex items-center justify-between gap-4">
+            <!-- Left: Concentric Rings -->
+            <div class="relative w-[124px] h-[124px] flex-shrink-0 flex items-center justify-center">
+              <svg class="w-full h-full drop-shadow-[0_0_12px_rgba(200,255,0,0.22)]" viewBox="0 0 124 124">
+                <!-- Outer Ring Track (Solo 30m) -->
+                <circle cx="62" cy="62" r="52" fill="none" stroke="rgba(200,255,0,0.14)" stroke-width="10"></circle>
+                <circle id="ring-solo" class="ring-circle" cx="62" cy="62" r="52" fill="none" stroke="#C8FF00" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73"></circle>
+                <!-- Inner Ring Track (Gym 30m) -->
+                <circle cx="62" cy="62" r="37" fill="none" stroke="rgba(0,229,153,0.14)" stroke-width="10"></circle>
+                <circle id="ring-gym" class="ring-circle" cx="62" cy="62" r="37" fill="none" stroke="#00E599" stroke-width="10" stroke-linecap="round" stroke-dasharray="232.48" stroke-dashoffset="232.48"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span id="ring-center-val" class="font-display text-lg font-bold text-white leading-none">0%</span>
+                <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">Today</span>
+              </div>
+            </div>
+
+            <!-- Right: Metrics Breakdown -->
+            <div class="flex-1 space-y-3">
+              <div>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-volt flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-volt"></span>Solo 30m</span>
+                  <span id="today-solo-status" class="font-display font-bold text-slate-300">0/5</span>
+                </div>
+                <div class="text-[11px] text-slate-400 mt-0.5">On-court precision & volleys</div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-emeraldV flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emeraldV"></span>Gym 30m</span>
+                  <span id="today-gym-status" class="font-display font-bold text-slate-300">0/5</span>
+                </div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Lower-body power & ankles</div>
+              </div>
+              <div class="pt-2 border-t border-white/[0.07] flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Weekly Goal</span>
+                <span id="weekly-4-count" class="font-display text-xs font-bold text-white bg-white/[0.08] px-2.5 py-0.5 rounded-full">0 / 4 Days</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7-Day Horizontal Pill Selector -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5 px-0.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Weekly Schedule</span>
+            <button id="open-reset-modal-btn" class="text-[11px] font-bold text-slate-400 hover:text-volt transition">Reset Week</button>
+          </div>
+          <div id="day-pills" class="grid grid-cols-7 gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Selected Day Banner & Quick-Launch Action Cards -->
+        <div id="today-day-content" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 2: GHOST AI (CAMERA-TRACKED INTERACTIVE GHOSTING)   -->
+      <!-- ======================================================= -->
+      <section id="tab-ghost" class="tab-panel hidden tab-animate space-y-4">
+
+        <!-- Header & Mode Toggle -->
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-white">Ghost AI</h2>
+            <p class="text-xs text-slate-400">Prop on middle of tin • Front cam tracks your splits</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="voice-toggle-btn" class="pressable px-2.5 py-2 rounded-xl glass-subtle text-xs font-bold text-volt flex items-center gap-1">
+              <span id="voice-icon">🗣️</span>
+              <span id="voice-label">Voice</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode Pill Switcher -->
+        <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-surface border border-white/[0.07]">
+          <button id="mode-cam-btn" class="pressable py-2.5 rounded-xl text-xs font-extrabold bg-volt text-obsidian transition">Camera Track (Auto)</button>
+          <button id="mode-timer-btn" class="pressable py-2.5 rounded-xl text-xs font-extrabold text-slate-400 hover:text-white transition">Timer Mode (No Cam)</button>
+        </div>
+
+        <!-- HUGE High-Contrast Target Callout Banner (Readable from the T!) -->
+        <div id="ghost-banner" class="glass-card rounded-3xl p-4 text-center border-white/[0.1] transition-all">
+          <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider mb-1">
+            <span id="ghost-status-pill" class="px-2.5 py-0.5 rounded-full bg-white/[0.1] text-slate-300">STANDBY</span>
+            <span id="ghost-rep-pill" class="font-display text-cyanV">REP 0 / 15</span>
+          </div>
+          <div id="ghost-big-target" class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white py-1 leading-none">
+            READY AT T
+          </div>
+          <div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-white/[0.07]">
+            <div>
+              <div class="text-[10px] font-bold uppercase text-slate-400">Split</div>
+              <div id="hud-current-split" class="font-display text-lg font-bold text-volt tabular-nums">0.00s</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold uppercase text-slate-400">Last Rep</div>
+              <div id="hud-last-split" class="font-display text-lg font-bold text-cyanV tabular-nums">--</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold uppercase text-slate-400">Avg Split</div>
+              <div id="hud-avg-split" class="font-display text-lg font-bold text-emeraldV tabular-nums">--</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Camera + 6-Zone Futuristic HUD Viewport -->
+        <div class="relative w-full aspect-[4/3] rounded-3xl overflow-hidden bg-[#0B0F1A] border border-white/[0.1] shadow-xl">
+          <!-- Live Mirrored Front Camera -->
+          <video id="ghost-video" playsinline autoplay muted class="w-full h-full object-cover hidden"></video>
+          <!-- Offscreen Motion Detection Canvas -->
+          <canvas id="ghost-cv-canvas" width="160" height="120" class="hidden"></canvas>
+
+          <!-- Setup Guide Overlay (shown before camera starts or in Timer mode) -->
+          <div id="ghost-setup-overlay" class="absolute inset-0 flex flex-col items-center justify-center text-center p-5 bg-gradient-to-b from-obsidian/80 via-obsidian/70 to-obsidian/90 z-20">
+            <div class="w-12 h-12 rounded-2xl bg-cyanV/15 border border-cyanV/35 flex items-center justify-center text-2xl mb-2.5">📱</div>
+            <div class="font-display text-base font-bold text-white">Tin-Floor Camera Setup</div>
+            <p class="text-xs text-slate-300 mt-1 max-w-[280px] leading-relaxed">
+              Prop your iPhone on the floor against the <strong class="text-volt">middle of the tin</strong>, front camera facing the court. Stand on the <strong class="text-cyanV">T</strong>.
+            </p>
+            <p id="cam-error-msg" class="hidden text-[11px] text-rose-300 bg-rose-500/15 border border-rose-500/35 rounded-xl px-3 py-2 mt-2.5 max-w-[300px]">
+              Camera blocked or unavailable. Make sure you're on HTTPS & allow Safari camera access, or switch to Timer Mode!
+            </p>
+          </div>
+
+          <!-- 6-Zone + T-Zone Interactive HUD Grid -->
+          <div id="ghost-hud-grid" class="absolute inset-0 grid grid-cols-3 grid-rows-2 p-2 gap-1.5 z-10 pointer-events-none">
+            <!-- Row 1: Front Left | Front/T | Front Right -->
+            <div id="zone-FL" class="rounded-2xl border border-white/[0.15] bg-black/20 flex flex-col items-center justify-center transition-all">
+              <span class="font-display text-xs font-bold text-white/90">FL ↖</span>
+              <span id="energy-FL" class="text-[9px] font-bold text-cyanV/80 mt-0.5"></span>
+            </div>
+            <div id="zone-T" class="row-span-2 rounded-2xl border border-dashed border-cyanV/40 bg-cyanV/[0.04] flex flex-col items-center justify-center transition-all">
+              <span class="font-display text-lg font-bold text-cyanV">T</span>
+              <span class="text-[9px] font-bold uppercase tracking-wider text-cyanV/70">Center</span>
+            </div>
+            <div id="zone-FR" class="rounded-2xl border border-white/[0.15] bg-black/20 flex flex-col items-center justify-center transition-all">
+              <span class="font-display text-xs font-bold text-white/90">FR ↗</span>
+              <span id="energy-FR" class="text-[9px] font-bold text-cyanV/80 mt-0.5"></span>
+            </div>
+            <!-- Row 2: Back Left | (T spans) | Back Right -->
+            <div id="zone-BL" class="rounded-2xl border border-white/[0.15] bg-black/20 flex flex-col items-center justify-center transition-all">
+              <span class="font-display text-xs font-bold text-white/90">BL ↙</span>
+              <span id="energy-BL" class="text-[9px] font-bold text-cyanV/80 mt-0.5"></span>
+            </div>
+            <div id="zone-BR" class="rounded-2xl border border-white/[0.15] bg-black/20 flex flex-col items-center justify-center transition-all">
+              <span class="font-display text-xs font-bold text-white/90">BR ↘</span>
+              <span id="energy-BR" class="text-[9px] font-bold text-cyanV/80 mt-0.5"></span>
+            </div>
+          </div>
+
+          <!-- Mid-Left & Mid-Right Floating Side Badges (for full 6-corner support) -->
+          <div class="absolute inset-y-0 left-2 flex items-center z-10 pointer-events-none">
+            <div id="zone-ML" class="px-2 py-3 rounded-xl border border-white/[0.18] bg-obsidian/65 text-[10px] font-display font-bold text-white/90 transition-all">ML ←</div>
+          </div>
+          <div class="absolute inset-y-0 right-2 flex items-center z-10 pointer-events-none">
+            <div id="zone-MR" class="px-2 py-3 rounded-xl border border-white/[0.18] bg-obsidian/65 text-[10px] font-display font-bold text-white/90 transition-all">MR →</div>
+          </div>
+        </div>
+
+        <!-- Primary Controls -->
+        <div class="flex gap-2.5">
+          <button id="ghost-start-btn" class="pressable flex-1 py-4 rounded-2xl bg-volt text-obsidian font-extrabold text-base shadow-lg shadow-volt/25">
+            Start Ghost AI
+          </button>
+          <button id="ghost-tap-btn" class="pressable hidden px-5 py-4 rounded-2xl bg-cyanV text-obsidian font-extrabold text-sm">
+            Hit ✓
+          </button>
+          <button id="ghost-stop-btn" class="pressable px-4 py-4 rounded-2xl glass-subtle text-slate-300 font-bold text-sm">
+            Reset
+          </button>
+        </div>
+
+        <!-- Settings Card -->
+        <div class="glass-card rounded-3xl p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Reps Per Set</span>
+            <div class="flex gap-1.5" id="ghost-reps-pills">
+              <button data-reps="10" class="rep-pill pressable px-3 py-1.5 rounded-xl text-xs font-bold glass-subtle text-slate-300">10</button>
+              <button data-reps="15" class="rep-pill pressable px-3 py-1.5 rounded-xl text-xs font-bold bg-volt/20 border border-volt text-volt">15</button>
+              <button data-reps="20" class="rep-pill pressable px-3 py-1.5 rounded-xl text-xs font-bold glass-subtle text-slate-300">20</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Motion Sensitivity</span>
+            <div class="flex items-center gap-2">
+              <span id="sens-label" class="text-xs font-bold text-cyanV">Med</span>
+              <input id="sens-slider" type="range" min="1" max="3" step="1" value="2" class="w-28 accent-[#00D4FF]" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-white/[0.07]">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">All-Time Best Avg Split</span>
+            <span id="ghost-best-avg" class="font-display text-sm font-bold text-amber-300">🏆 --</span>
+          </div>
+        </div>
+
+        <!-- Post-Set Summary & 6-Corner Heatmap (Hidden until a set finishes) -->
+        <div id="ghost-summary-card" class="hidden glass-card rounded-3xl p-5 border-volt/40 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-volt">Set Complete</span>
+              <h3 class="font-display text-xl font-bold text-white">Court Speed Report</h3>
+            </div>
+            <span id="summary-pr-badge" class="hidden px-2.5 py-1 rounded-full bg-gradient-to-r from-coral to-amberV text-white text-[10px] font-extrabold uppercase">NEW PR 🔥</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="glass-subtle rounded-2xl p-2.5">
+              <div class="text-[10px] font-bold text-slate-400 uppercase">Avg Split</div>
+              <div id="sum-avg" class="font-display text-lg font-bold text-volt">0.00s</div>
+            </div>
+            <div class="glass-subtle rounded-2xl p-2.5">
+              <div class="text-[10px] font-bold text-slate-400 uppercase">Fastest</div>
+              <div id="sum-fast" class="font-display text-lg font-bold text-emeraldV">--</div>
+            </div>
+            <div class="glass-subtle rounded-2xl p-2.5">
+              <div class="text-[10px] font-bold text-slate-400 uppercase">Slowest</div>
+              <div id="sum-slow" class="font-display text-lg font-bold text-coral">--</div>
+            </div>
+          </div>
+
+          <!-- 6-Corner Court Heatmap -->
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">6-Corner Average Split Heatmap</div>
+            <div id="ghost-heatmap" class="grid grid-cols-2 gap-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 3: SOLO 30 (30-MIN ON-COURT SOLO DRILLS)            -->
+      <!-- ======================================================= -->
+      <section id="tab-solo" class="tab-panel hidden tab-animate space-y-4">
+        <div class="flex items-end justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-volt">4x / Week • On-Court</span>
+            <h2 class="font-display text-2xl font-bold text-white">Solo 30 Session</h2>
+          </div>
+          <div class="text-right">
+            <span id="solo-done-pill" class="font-display text-xs font-bold px-3 py-1 rounded-full bg-volt/15 border border-volt/35 text-volt">0 / 5 Blocks</span>
+          </div>
+        </div>
+
+        <!-- 5 Timed Solo Drill Blocks Container -->
+        <div id="solo-blocks-list" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 4: GYM 30 (10 LOWER-BODY EXERCISES)                 -->
+      <!-- ======================================================= -->
+      <section id="tab-gym" class="tab-panel hidden tab-animate space-y-4">
+        <div class="flex items-end justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldV">30 Min • Glutes, Hams, Adductors, Calves, Ankles</span>
+            <h2 class="font-display text-2xl font-bold text-white">Gym 30 Power</h2>
+          </div>
+        </div>
+
+        <!-- Workout Switcher Pill Bar -->
+        <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-surface border border-white/[0.07]">
+          <button data-gym-view="A" class="gym-view-btn pressable py-2.5 rounded-xl text-xs font-extrabold bg-emeraldV text-obsidian transition">Workout A</button>
+          <button data-gym-view="B" class="gym-view-btn pressable py-2.5 rounded-xl text-xs font-extrabold text-slate-400 hover:text-white transition">Workout B</button>
+          <button data-gym-view="ALL" class="gym-view-btn pressable py-2.5 rounded-xl text-xs font-extrabold text-slate-400 hover:text-white transition">All 10</button>
+        </div>
+
+        <!-- Active Workout Subtitle -->
+        <div id="gym-view-banner" class="glass-subtle rounded-2xl px-4 py-3 flex items-center justify-between">
+          <div>
+            <div id="gym-view-title" class="text-xs font-extrabold text-emeraldV uppercase tracking-wider">Mon & Thu • Power & Upright Lunge</div>
+            <div id="gym-view-desc" class="text-[11px] text-slate-400 mt-0.5">5 exercises in timed supersets • Tap set circles to trigger Rest Timer</div>
+          </div>
+        </div>
+
+        <!-- Exercise Cards List -->
+        <div id="gym-exercises-container" class="space-y-3.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <button id="clear-gym-btn" class="pressable w-full py-3.5 rounded-2xl glass-subtle text-slate-300 font-bold text-xs hover:text-white">
+          Clear Completed Sets for Next Session
+        </button>
+      </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- STICKY BOTTOM TAB BAR (4 TABS ONLY — NO MATCH/FILM)       -->
+    <!-- ========================================================= -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] bg-obsidian/92 backdrop-blur-xl border-t border-white/[0.08] px-2 pt-2 pb-safe z-40">
+      <div class="grid grid-cols-4 gap-1">
+        <button data-tab="today" class="nav-btn pressable flex flex-col items-center justify-center py-1.5 rounded-2xl text-volt bg-volt/10">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span class="text-[11px] font-bold">Today</span>
+        </button>
+        <button data-tab="ghost" class="nav-btn pressable flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
+          <span class="text-[11px] font-bold">Ghost AI</span>
+        </button>
+        <button data-tab="solo" class="nav-btn pressable flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span class="text-[11px] font-bold">Solo 30</span>
+        </button>
+        <button data-tab="gym" class="nav-btn pressable flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6.5 6.5h11M6.5 17.5h11M4 10v4M20 10v4M7 7v10M17 7v10"/></svg>
+          <span class="text-[11px] font-bold">Gym 30</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION JAVASCRIPT                                    -->
+  <!-- ========================================================= -->
+  <script>
+    // =========================================================
+    // 1. SCHEDULE, SOLO 30, & GYM 30 DATA
+    // =========================================================
+    const WEEK_SCHEDULE = [
+      { id: 'mon', short: 'Mon', name: 'Monday', type: 'TRAIN', gymWorkout: 'A', badge: 'TRAIN', title: 'Solo 30 + Gym A', note: 'Full 60-min training day: Deep length + Glutes & Hamstrings.' },
+      { id: 'tue', short: 'Tue', name: 'Tuesday', type: 'TRAIN', gymWorkout: 'B', badge: 'TRAIN', title: 'Solo 30 + Gym B', note: 'Match-fresh speed day: Volleys + Adductors, Calves & Ankles.' },
+      { id: 'wed', short: 'Wed', name: 'Wednesday', type: 'MATCH', gymWorkout: null, badge: 'MATCH DAY', title: 'Match Day Prep', note: 'Keep legs fresh! Light 8-min dynamic warm-up & racquet-up swings only.' },
+      { id: 'thu', short: 'Thu', name: 'Thursday', type: 'TRAIN', gymWorkout: 'A', badge: 'TRAIN', title: 'Solo 30 + Gym A', note: 'Rebuild power: Ghost AI + Glutes, Hamstrings & Upright Lunge.' },
+      { id: 'fri', short: 'Fri', name: 'Friday', type: 'TRAIN', gymWorkout: 'B', badge: 'TRAIN', title: 'Solo 30 + Gym B', note: 'Sharp & springy before Saturday: Solo precision + Ankles & Lateral Speed.' },
+      { id: 'sat', short: 'Sat', name: 'Saturday', type: 'MATCH', gymWorkout: null, badge: 'MATCH DAY', title: 'Match Day Prep', note: 'Compete loose! Light dynamic warm-up & early volley focus.' },
+      { id: 'sun', short: 'Sun', name: 'Sunday', type: 'REST', gymWorkout: null, badge: 'REST', title: 'Rest & Mobility', note: 'Full recovery day. Hydrate, stretch hips/calves, and recharge.' }
+    ];
+
+    const SOLO_BLOCKS = [
+      {
+        id: 'solo1',
+        title: 'Straight Drive Groove & Racquet-Up Warm-up',
+        mins: 5,
+        cues: ['Racquet head stays above wrist between every shot', 'Hit clean, rhythmic length hugging the side wall'],
+        ytQuery: 'squash+solo+straight+drive+warm+up+drill',
+        streakKey: null,
+        svg: `
+          <svg viewBox="0 0 220 96" class="w-full h-24 rounded-2xl bg-[#0A0E18] border border-white/[0.06]">
+            <rect x="10" y="10" width="200" height="76" rx="8" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+            <line x1="10" y1="10" x2="210" y2="10" stroke="#C8FF00" stroke-width="3"/>
+            <line x1="22" y1="74" x2="22" y2="14" stroke="#00E599" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="22" cy="14" r="3.5" fill="#C8FF00"/>
+            <circle cx="22" cy="68" r="5" fill="#00E599"/>
+            <text x="115" y="46" text-anchor="middle" fill="#94A3B8" font-size="9" font-weight="700">HUG THE SIDE WALL</text>
+            <text x="115" y="60" text-anchor="middle" fill="#C8FF00" font-size="8" font-weight="700">RACQUET HIGH BEFORE BOUNCE</text>
+          </svg>`
+      },
+      {
+        id: 'solo2',
+        title: 'Deep-Length Box Challenge (FH & BH)',
+        mins: 8,
+        cues: ['Place a towel behind the service box on both sides', '2nd bounce must land past service box & tight to wall'],
+        ytQuery: 'squash+solo+deep+length+drill+target',
+        streakKey: 'length',
+        streakTarget: 50,
+        svg: `
+          <svg viewBox="0 0 220 96" class="w-full h-24 rounded-2xl bg-[#0A0E18] border border-white/[0.06]">
+            <rect x="10" y="10" width="200" height="76" rx="8" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+            <line x1="10" y1="10" x2="210" y2="10" stroke="#C8FF00" stroke-width="3"/>
+            <line x1="10" y1="54" x2="210" y2="54" stroke="rgba(255,77,109,0.45)" stroke-width="1.5"/>
+            <rect x="14" y="62" width="38" height="20" rx="4" fill="rgba(200,255,0,0.22)" stroke="#C8FF00" stroke-width="1.5"/>
+            <text x="33" y="75" text-anchor="middle" fill="#C8FF00" font-size="7.5" font-weight="800">TARGET</text>
+            <path d="M 33 14 Q 24 44 33 70" fill="none" stroke="#00D4FF" stroke-width="2" stroke-dasharray="3 2"/>
+            <text x="132" y="38" text-anchor="middle" fill="#F8FAFC" font-size="9" font-weight="700">2ND BOUNCE PAST BOX</text>
+            <text x="132" y="74" text-anchor="middle" fill="#00E599" font-size="8.5" font-weight="700">GOAL: 50 IN A ROW</text>
+          </svg>`
+      },
+      {
+        id: 'solo3',
+        title: 'Continuous Solo Volleys (FH & BH)',
+        mins: 7,
+        cues: ['Keep every volley above the service line — zero bounces', 'Short compact backswing, firm wrist, racquet head UP'],
+        ytQuery: 'squash+solo+continuous+volley+drill',
+        streakKey: 'volley',
+        streakTarget: 100,
+        svg: `
+          <svg viewBox="0 0 220 96" class="w-full h-24 rounded-2xl bg-[#0A0E18] border border-white/[0.06]">
+            <line x1="14" y1="14" x2="206" y2="14" stroke="#C8FF00" stroke-width="2.5"/>
+            <line x1="14" y1="52" x2="206" y2="52" stroke="rgba(255,77,109,0.65)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <rect x="20" y="18" width="180" height="30" rx="6" fill="rgba(0,212,255,0.12)" stroke="#00D4FF" stroke-width="1.2"/>
+            <text x="110" y="36" text-anchor="middle" fill="#00D4FF" font-size="9" font-weight="800">VOLLEY ZONE (ABOVE LINE)</text>
+            <text x="110" y="74" text-anchor="middle" fill="#C8FF00" font-size="8.5" font-weight="700">SHORT SWING • GOAL: 100 STRAIGHT</text>
+          </svg>`
+      },
+      {
+        id: 'solo4',
+        title: 'High Lob "Buy Time" Reset Drill',
+        mins: 5,
+        cues: ['Aim high on the front wall with soft touch & height', 'Ball should arc cleanly and die deep in the back corner'],
+        ytQuery: 'squash+solo+lob+drill+technique',
+        streakKey: null,
+        svg: `
+          <svg viewBox="0 0 220 96" class="w-full h-24 rounded-2xl bg-[#0A0E18] border border-white/[0.06]">
+            <line x1="16" y1="82" x2="204" y2="82" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+            <line x1="22" y1="12" x2="22" y2="82" stroke="#C8FF00" stroke-width="3"/>
+            <path d="M 110 72 Q 60 22 22 22 Q 110 10 190 78" fill="none" stroke="#00E599" stroke-width="2.2" stroke-dasharray="4 3"/>
+            <circle cx="190" cy="78" r="4" fill="#C8FF00"/>
+            <text x="120" y="48" text-anchor="middle" fill="#F8FAFC" font-size="8.5" font-weight="700">HIGH ARC = +1.5s TO OWN THE T</text>
+          </svg>`
+      },
+      {
+        id: 'solo5',
+        title: 'Boast-to-Volley Attack Sequence',
+        mins: 5,
+        cues: ['Hit a soft boast, step forward immediately to cut off the volley', 'Hunt anything loose above waist height'],
+        ytQuery: 'squash+solo+boast+volley+attack+drill',
+        streakKey: null,
+        svg: `
+          <svg viewBox="0 0 220 96" class="w-full h-24 rounded-2xl bg-[#0A0E18] border border-white/[0.06]">
+            <rect x="10" y="10" width="200" height="76" rx="8" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+            <line x1="10" y1="10" x2="210" y2="10" stroke="#C8FF00" stroke-width="3"/>
+            <polyline points="175,72 208,40 95,12 115,44" fill="none" stroke="#FF8A00" stroke-width="2" stroke-dasharray="4 2"/>
+            <circle cx="115" cy="44" r="5" fill="#C8FF00"/>
+            <text x="110" y="76" text-anchor="middle" fill="#C8FF00" font-size="8.5" font-weight="800">STEP IN &amp; ATTACK THE VOLLEY</text>
+          </svg>`
+      }
+    ];
+
+    const GYM_EXERCISES = [
+      {
+        id: 'g1', workout: 'A', name: 'Bulgarian Split Squats', rx: '3 × 8 / leg',
+        muscles: ['QUADS', 'GLUTES'],
+        why: 'Builds explosive single-leg drive out of deep back-corner retrievals.',
+        cues: ['Rear foot elevated on bench, chest tall', 'Drive explosively through front heel', 'Front knee tracks cleanly over toes'],
+        ytQuery: 'bulgarian+split+squat+proper+form+tutorial',
+        svg: `<svg viewBox="0 0 200 84" class="w-full h-20 rounded-xl bg-[#090D16] border border-white/[0.06]"><line x1="15" y1="74" x2="185" y2="74" stroke="rgba(255,255,255,0.18)"/><rect x="135" y="54" width="38" height="20" rx="4" fill="rgba(255,255,255,0.1)"/><path d="M88 22 L88 46 L68 58 L68 74 M88 46 L118 58 L142 54" stroke="#00E599" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="88" cy="14" r="5" fill="#C8FF00"/><path d="M52 54 L52 30" stroke="#00D4FF" stroke-width="2" marker-end="url(#arr)"/><text x="100" y="16" fill="#94A3B8" font-size="8" font-weight="700">CHEST TALL • DRIVE HEEL</text></svg>`
+      },
+      {
+        id: 'g2', workout: 'A', name: 'Single-Leg Dumbbell RDL', rx: '3 × 8 / leg',
+        muscles: ['HAMSTRINGS', 'GLUTES'],
+        why: 'Bulletproofs hamstrings for sudden deceleration and front-wall lunges.',
+        cues: ['Soft bend in standing knee, hinge hips back', 'Keep back flat & hips square to the floor', 'Squeeze glute hard to stand tall'],
+        ytQuery: 'single+leg+dumbbell+rdl+proper+form',
+        svg: `<svg viewBox="0 0 200 84" class="w-full h-20 rounded-xl bg-[#090D16] border border-white/[0.06]"><line x1="15" y1="74" x2="185" y2="74" stroke="rgba(255,255,255,0.18)"/><path d="M54 34 L106 38 L156 38 M106 38 L100 74 M68 36 L68 62" stroke="#00E599" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="46" cy="33" r="5" fill="#C8FF00"/><text x="108" y="20" fill="#94A3B8" font-size="8" font-weight="700">FLAT BACK • HIP HINGE</text></svg>`
+      },
+      {
+        id: 'g3', workout: 'A', name: 'Upright-Torso Reverse Lunges', rx: '3 × 10 / leg',
+        muscles: ['GLUTES', 'QUADS'],
+        why: 'Directly fixes chest collapse on stretched squash lunges.',
+        cues: ['Drop hips STRAIGHT DOWN — never fold chest forward', 'Keep torso vertical like an elevator', 'Push back to standing in one crisp motion'],
+        ytQuery: 'reverse+lunge+upright+torso+form',
+        svg: `<svg viewBox="0 0 200 84" class="w-full h-20 rounded-xl bg-[#090D16] border border-white/[0.06]"><line x1="15" y1="74" x2="185" y2="74" stroke="rgba(255,255,255,0.18)"/><path d="M96 20 L96 46 L72 54 L72 74 M96 46 L116 66 L132 74" stroke="#00E599" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="96" cy="12" r="5" fill="#C8FF00"/><line x1="96" y1="20" x2="96" y2="48" stroke="#C8FF00" stroke-width="1.5" stroke-dasharray="3 2"/><text x="112" y="26" fill="#C8FF00" font-size="8" font-weight="700">VERTICAL TORSO</text></svg>`
+      },
+      {
+        id: 'g4', workout: 'A', name: 'Single-Leg Glute Bridges / Hip Thrusts', rx: '3 × 12 / leg',
+        muscles: ['GLUTES', 'HAMSTRINGS'],
+        why: 'Maximizes glute power for first-step acceleration off the T.',
+        cues: ['Drive through heel, full hip lockout at top', 'Keep ribs tucked — no lower-back arch', 'Pause 1 second at top of every rep'],
+        ytQuery: 'single+leg+glute+bridge+hip+thrust+form',
+        svg: `<svg viewBox="0 0 200 84" class="w-full h-20 rounded-xl bg-[#090D16] border border-white/[0.06]"><line x1="15" y1="74" x2="185" y2="74" stroke="rgba(255,255,255,0.18)"/><path d="M44 68 L98 42 L116 74 M98 42 L148 22" stroke="#00E599" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="36" cy="68" r="5" fill="#C8FF00"/><text x="104" y="22" fill="#94A3B8" font-size="8" font-weight="700">FULL HIP LOCKOUT</text></svg>`
+      },
+      {
+        id: 'g5', workout: 'A', name: 'Stability Ball / Slider Hamstring Curls', rx: '3 × 10',
+        muscles: ['HAMSTRINGS', 'GLUTES'],
+        why: 'Builds eccentric braking strength so you stop & push out of corners faster.',
+        cues: ['Lift hips first, then pull heels smoothly under glutes', 'Lower out slowly (3-second eccentric)', 'Keep hips high the entire rep'],
+        ytQuery: 'stability+ball+hamstring+curl+proper+form',
+        svg: `<svg viewBox="0 0 200 84" class="w-full h-20 rounded-xl bg-[#090D16] border border-white/[0.06]"><line x1="15" y1="74" x2="185" y2="74" stroke="rgba(255,255,255,0.18)"/><circle cx="144" cy="60" r="14" fill="rgba(0,212,255,0.2)" stroke="#00D4FF" stroke-width="1.5"/><path d="M42 70 L94 48 L142 52" stroke="#00E599" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="34" cy="70" r="5" fill="#C8FF00"/><text x="98" y="26" fill="#94A3B8" font-size="8" font-weight="700">HIPS HIGH • 3s SLOW OUT</text></svg>`
+      },
+      {
+        id: 'g6', workout: 'B', name: 'Copenhagen Adductor Planks', rx: '3 × 20s / side',
+        muscles: ['ADDUCTORS', 'CORE'],
+        why: 'Protects groin & powers wide lateral lunges across the T.',
+        cues: ['Top inner knee or ankle on bench, elbow under shoulder', 'Lift hips into a straight line from head to heel', 'Squeeze inner thigh steadily — breathe'],
+        ytQuery: 'copenhagen+adductor+plank+form+tutorial',
+        svg: `<svg viewBox="0 0 200 84" class="w-full h-20 rounded-xl bg-[#090D16] border border-white/[0.06]"><line x1="15" y1="74" x2="185" y2="74" stroke="rgba(255,255,255,0.18)"/><rect x="136" y="48" width="38" height="26" rx="4" fill="rgba(255,255,255,0.1)"/><path d="M52 74 L52 48 L148 48" stroke="#00E599" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="42" cy="44" r="5" fill="#C8FF00"/><text x="100" y="24" fill="#94A3B8" font-size="8" font-weight="700">STRAIGHT LINE • INNER THIGH</text></svg>`
+      },
+      {
+        id: 'g7', workout: 'B', name: 'Lateral Cossack / Side Lunges', rx: '3 × 8 / side',
+        muscles: ['ADDUCTORS', 'GLUTES'],
+        why: 'Opens hip mobility and builds explosive push-off on side-to-side rallies.',
+        cues: ['Wide stance, sit hips back & down into one heel', 'Keep opposite leg straight, toes up', 'Chest proud — explode back to center'],
+        ytQuery: 'cossack+squat+lateral+lunge+form',
+        svg: `<svg viewBox="0 0 200 84" class="w-full h-20 rounded-xl bg-[#090D16] border border-white/[0.06]"><line x1="15" y1="74" x2="185" y2="74" stroke="rgba(255,255,255,0.18)"/><path d="M74 26 L74 52 L58 62 L58 74 M74 52 L144 74" stroke="#00E599" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="74" cy="18" r="5" fill="#C8FF00"/><text x="128" y="34" fill="#94A3B8" font-size="8" font-weight="700">SIT BACK • WIDE PUSH</text></svg>`
+      },
+      {
+        id: 'g8', workout: 'B', name: 'Standing & Bent-Knee Single-Leg Calf Raises', rx: '3 × 15 / leg',
+        muscles: ['CALVES', 'ANKLES'],
+        why: 'Trains both gastroc & soleus for quick split-steps and late-match spring.',
+        cues: ['Full stretch at bottom, high peak onto big toe at top', 'Do half straight-knee, half bent-knee', 'Controlled 2-second lowering phase'],
+        ytQuery: 'single+leg+calf+raise+straight+and+bent+knee+form',
+        svg: `<svg viewBox="0 0 200 84" class="w-full h-20 rounded-xl bg-[#090D16] border border-white/[0.06]"><rect x="64" y="64" width="72" height="10" rx="3" fill="rgba(255,255,255,0.12)"/><path d="M100 18 L100 54 L104 64" stroke="#00E599" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="100" cy="11" r="5" fill="#C8FF00"/><text x="100" y="36" dx="36" fill="#00D4FF" font-size="8" font-weight="700">HIGH PEAK</text></svg>`
+      },
+      {
+        id: 'g9', workout: 'B', name: 'Ankle Pogo Hops & Single-Leg Balance Reaches', rx: '3 × 20 hops',
+        muscles: ['ANKLES', 'CALVES'],
+        why: 'Creates elastic, ultra-fast split-step spring and prevents ankle rolls.',
+        cues: ['Bounce off balls of feet with minimal ground contact time', 'Keep knees nearly straight — spring from ankles', 'Finish each set with 5 controlled single-leg reaches'],
+        ytQuery: 'ankle+pogo+hops+plyometric+form',
+        svg: `<svg viewBox="0 0 200 84" class="w-full h-20 rounded-xl bg-[#090D16] border border-white/[0.06]"><line x1="15" y1="74" x2="185" y2="74" stroke="rgba(255,255,255,0.18)"/><path d="M84 22 L84 56 M116 14 L116 48" stroke="#00E599" stroke-width="3.5" stroke-linecap="round"/><circle cx="84" cy="14" r="4.5" fill="#C8FF00"/><circle cx="116" cy="8" r="4.5" fill="#C8FF00"/><path d="M74 68 Q100 52 126 68" fill="none" stroke="#00D4FF" stroke-width="1.8" stroke-dasharray="3 2"/><text x="150" y="36" fill="#94A3B8" font-size="8" font-weight="700">FAST SPRING</text></svg>`
+      },
+      {
+        id: 'g10', workout: 'B', name: 'Skater Bounds with 2-Sec Stick', rx: '3 × 8 / side',
+        muscles: ['GLUTES', 'ANKLES', 'ADDUCTORS'],
+        why: 'Builds explosive lateral deceleration so you stick & reverse direction cleanly.',
+        cues: ['Leap explosively sideways off outside edge of foot', 'Stick every single-leg landing solid for 2 full seconds', 'Keep chest tall & hips loaded on landing'],
+        ytQuery: 'skater+bounds+with+stick+landing+form',
+        svg: `<svg viewBox="0 0 200 84" class="w-full h-20 rounded-xl bg-[#090D16] border border-white/[0.06]"><line x1="15" y1="74" x2="185" y2="74" stroke="rgba(255,255,255,0.18)"/><path d="M54 64 Q100 18 146 64" fill="none" stroke="#C8FF00" stroke-width="2" stroke-dasharray="4 3"/><circle cx="54" cy="64" r="4" fill="#00D4FF"/><circle cx="146" cy="64" r="5" fill="#00E599"/><text x="100" y="24" text-anchor="middle" fill="#C8FF00" font-size="8" font-weight="800">2-SEC SOLID STICK</text></svg>`
+      }
+    ];
+
+    // =========================================================
+    // 2. PERSISTENT STATE (LOCALSTORAGE)
+    // =========================================================
+    const STORAGE_KEY = 'ahana_court_lab_v2';
+
+    function defaultState() {
+      const gymSets = {};
+      GYM_EXERCISES.forEach((e) => { gymSets[e.id] = [false, false, false]; });
+      return {
+        soloDone: {},       // { 'mon-solo1': true, ... }
+        gymSets,            // { g1: [bool, bool, bool], ... }
+        daySoloComplete: {},// { mon: true, ... }
+        dayGymComplete: {}, // { mon: true, ... }
+        soloStreaks: { length: 0, volley: 0 },
+        soloBests: { length: 0, volley: 0 },
+        ghostBestAvg: null,
+        streakDays: 0,
+        lastActiveDate: null
+      };
+    }
+
+    let state = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return { ...defaultState(), ...parsed, gymSets: { ...defaultState().gymSets, ...(parsed.gymSets || {}) } };
+      } catch {
+        return defaultState();
+      }
+    })();
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function markActiveToday() {
+      const todayKey = new Date().toISOString().slice(0, 10);
+      if (state.lastActiveDate !== todayKey) {
+        const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        state.streakDays = state.lastActiveDate === yest ? state.streakDays + 1 : 1;
+        state.lastActiveDate = todayKey;
+        saveState();
+      }
+    }
+
+    const jsDay = new Date().getDay();
+    let selectedDayIdx = jsDay === 0 ? 6 : jsDay - 1;
+    let activeGymView = WEEK_SCHEDULE[selectedDayIdx].gymWorkout || 'A';
+
+    // =========================================================
+    // 3. UI UTILITIES: GREETING, TOAST, CONFETTI, AUDIO
+    // =========================================================
+    function setDynamicGreeting() {
+      const hr = new Date().getHours();
+      const greet = hr < 12 ? 'Morning, Ahana ⚡' : hr < 17 ? 'Let’s work, Ahana ⚡' : 'Evening grind, Ahana ⚡';
+      document.getElementById('dynamic-greeting').textContent = greet;
+    }
+
+    let toastTimer = null;
+    function showToast(msg, icon = '⚡') {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      el.classList.remove('opacity-0', '-translate-y-4');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', '-translate-y-4');
+      }, 2400);
+    }
+
+    function triggerConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#C8FF00', '#00E599', '#00D4FF', '#FF4D6D', '#FF8A00', '#FFFFFF'];
+      const parts = Array.from({ length: 65 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+        y: canvas.height * 0.32,
+        vx: (Math.random() - 0.5) * 11,
+        vy: Math.random() * -11 - 4,
+        s: Math.random() * 6 + 4,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        r: Math.random() * 360,
+        vr: (Math.random() - 0.5) * 14,
+        life: 1
+      }));
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        parts.forEach((p) => {
+          if (p.life <= 0) return;
+          alive = true;
+          p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.r += p.vr; p.life -= 0.017;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.r * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6);
+          ctx.restore();
+        });
+        if (alive) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(step);
+    }
+
+    let audioCtx = null;
+    function playBeep(freq = 740, dur = 0.11, type = 'sine', vol = 0.16) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch {}
+    }
+
+    // =========================================================
+    // 4. NAVIGATION
+    // =========================================================
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+      const el = document.getElementById(`tab-${tab}`);
+      if (el) el.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('text-volt', active);
+        btn.classList.toggle('bg-volt/10', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach((b) => {
+      b.addEventListener('click', () => switchTab(b.dataset.tab));
+    });
+
+    // =========================================================
+    // 5. TAB 1: TODAY (WEEKLY SCHEDULE & DUAL RINGS)
+    // =========================================================
+    function renderToday() {
+      const day = WEEK_SCHEDULE[selectedDayIdx];
+      document.getElementById('streak-badge').textContent = `${state.streakDays}d Streak`;
+
+      // Solo completion for selected day (based on Solo 30 blocks)
+      const soloDoneCount = SOLO_BLOCKS.filter((b) => state.soloDone[b.id]).length;
+      const soloPct = soloDoneCount / SOLO_BLOCKS.length;
+
+      // Gym completion for selected day's workout (or A default)
+      const targetW = day.gymWorkout || 'A';
+      const wEx = GYM_EXERCISES.filter((e) => e.workout === targetW);
+      const gymDoneCount = wEx.filter((e) => state.gymSets[e.id].every(Boolean)).length;
+      const gymPct = gymDoneCount / wEx.length;
+
+      // Update Concentric Rings
+      document.getElementById('ring-solo').style.strokeDashoffset = 326.73 * (1 - soloPct);
+      document.getElementById('ring-gym').style.strokeDashoffset = 232.48 * (1 - gymPct);
+      document.getElementById('ring-center-val').textContent = `${Math.round(((soloPct + gymPct) / 2) * 100)}%`;
+      document.getElementById('today-solo-status').textContent = `${soloDoneCount}/5`;
+      document.getElementById('today-gym-status').textContent = `${gymDoneCount}/5`;
+
+      // Weekly 4-day training goal count
+      const trainDays = WEEK_SCHEDULE.filter((d) => d.type === 'TRAIN');
+      const completedTrainDays = trainDays.filter((d) => state.daySoloComplete[d.id] && state.dayGymComplete[d.id]).length;
+      document.getElementById('weekly-4-count').textContent = `${completedTrainDays} / 4 Days`;
+
+      // Render 7-Day Pills
+      const pills = document.getElementById('day-pills');
+      pills.innerHTML = '';
+      WEEK_SCHEDULE.forEach((d, idx) => {
+        const isSel = idx === selectedDayIdx;
+        const isMatch = d.type === 'MATCH';
+        const isDone = d.type === 'TRAIN' && state.daySoloComplete[d.id] && state.dayGymComplete[d.id];
+        const btn = document.createElement('button');
+        btn.className = `pressable flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl border transition ${
+          isSel
+            ? 'bg-volt text-obsidian border-volt shadow-md shadow-volt/25'
+            : isMatch
+            ? 'bg-coral/10 text-coral border-coral/30'
+            : 'bg-surface text-slate-300 border-white/[0.07]'
+        }`;
+        btn.innerHTML = `
+          <span class="font-display text-[11px] font-bold">${d.short}</span>
+          <span class="text-[8px] font-extrabold mt-1 uppercase ${isSel ? 'text-obsidian/80' : isMatch ? 'text-coral' : 'text-slate-500'}">
+            ${isMatch ? 'MATCH' : isDone ? '✓' : d.type === 'REST' ? 'REST' : '60m'}
+          </span>
+        `;
+        btn.addEventListener('click', () => {
+          selectedDayIdx = idx;
+          renderToday();
+        });
+        pills.appendChild(btn);
+      });
+
+      // Render Selected Day Content
+      const container = document.getElementById('today-day-content');
+      const badgeClass =
+        day.type === 'MATCH'
+          ? 'bg-gradient-to-r from-coral to-amberV text-white'
+          : day.type === 'REST'
+          ? 'bg-cyanV/15 text-cyanV border border-cyanV/30'
+          : 'bg-volt/15 text-volt border border-volt/30';
+
+      let html = `
+        <div class="glass-card rounded-3xl p-4">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <h2 class="font-display text-lg font-bold text-white">${day.name}</h2>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${badgeClass}">${day.badge}</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">${day.note}</p>
+        </div>
+      `;
+
+      if (day.type === 'TRAIN') {
+        const sDone = !!state.daySoloComplete[day.id];
+        const gDone = !!state.dayGymComplete[day.id];
+        html += `
+          <!-- Solo 30 Quick Launch -->
+          <div class="glass-card rounded-3xl p-4 flex items-center justify-between gap-3 ${sDone ? 'border-volt/50' : ''}">
+            <div class="flex items-center gap-3 min-w-0">
+              <button onclick="toggleDaySession('${day.id}', 'solo')" class="pressable w-8 h-8 rounded-xl border-2 flex-shrink-0 flex items-center justify-center ${sDone ? 'bg-volt border-volt text-obsidian' : 'border-slate-600 text-transparent'}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </button>
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold text-white truncate">Solo 30 On-Court</div>
+                <div class="text-[11px] text-slate-400">5 timed blocks • Length & Volleys</div>
+              </div>
+            </div>
+            <button onclick="switchTab('solo')" class="pressable px-3.5 py-2 rounded-xl bg-volt text-obsidian font-extrabold text-xs flex-shrink-0">Start →</button>
+          </div>
+
+          <!-- Gym 30 Quick Launch -->
+          <div class="glass-card rounded-3xl p-4 flex items-center justify-between gap-3 ${gDone ? 'border-emeraldV/50' : ''}">
+            <div class="flex items-center gap-3 min-w-0">
+              <button onclick="toggleDaySession('${day.id}', 'gym')" class="pressable w-8 h-8 rounded-xl border-2 flex-shrink-0 flex items-center justify-center ${gDone ? 'bg-emeraldV border-emeraldV text-obsidian' : 'border-slate-600 text-transparent'}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </button>
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold text-white truncate">Gym 30 — Workout ${day.gymWorkout}</div>
+                <div class="text-[11px] text-slate-400">${day.gymWorkout === 'A' ? 'Glutes, Hamstrings & Upright Lunge' : 'Adductors, Calves, Ankles & Speed'}</div>
+              </div>
+            </div>
+            <button onclick="openGymWorkout('${day.gymWorkout}')" class="pressable px-3.5 py-2 rounded-xl bg-emeraldV text-obsidian font-extrabold text-xs flex-shrink-0">Start →</button>
+          </div>
+
+          <!-- Ghost AI Quick Launch -->
+          <div class="glass-card rounded-3xl p-4 flex items-center justify-between gap-3 border-cyanV/25">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-cyanV/15 border border-cyanV/35 flex items-center justify-center text-cyanV font-bold text-base">📷</div>
+              <div>
+                <div class="text-sm font-extrabold text-white">Ghost AI Camera Session</div>
+                <div class="text-[11px] text-slate-400">Prop on tin • Auto-timed 6-corner splits</div>
+              </div>
+            </div>
+            <button onclick="switchTab('ghost')" class="pressable px-3.5 py-2 rounded-xl bg-cyanV text-obsidian font-extrabold text-xs flex-shrink-0">Launch</button>
+          </div>
+        `;
+      } else if (day.type === 'MATCH') {
+        html += `
+          <div class="glass-card rounded-3xl p-4 space-y-2.5 border-coral/30">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-coral">Match Day Rules</div>
+            <div class="text-xs text-slate-200 flex items-start gap-2"><span class="text-volt font-bold">1.</span><span>Zero heavy gym legs today — stay bouncy & fresh.</span></div>
+            <div class="text-xs text-slate-200 flex items-start gap-2"><span class="text-volt font-bold">2.</span><span>8-min dynamic warm-up: ankle pogo hops, leg swings, high-racquet ghosting.</span></div>
+            <div class="text-xs text-slate-200 flex items-start gap-2"><span class="text-volt font-bold">3.</span><span>Keep racquet head above wrist & hunt the volley on loose balls.</span></div>
+          </div>
+        `;
+      } else {
+        html += `
+          <div class="glass-card rounded-3xl p-4 space-y-2 border-cyanV/25">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-cyanV">Sunday Recovery</div>
+            <p class="text-xs text-slate-300 leading-relaxed">10 minutes of hip flexor, adductor, and calf stretching. Foam roll glutes and get 9 hours of sleep before Monday's Solo 30 + Gym A.</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    window.toggleDaySession = function (dayId, kind) {
+      if (kind === 'solo') state.daySoloComplete[dayId] = !state.daySoloComplete[dayId];
+      else state.dayGymComplete[dayId] = !state.dayGymComplete[dayId];
+      markActiveToday();
+      saveState();
+      renderToday();
+      playBeep(780, 0.1);
+      if (state.daySoloComplete[dayId] && state.dayGymComplete[dayId]) {
+        triggerConfetti();
+        showToast('Full 60-Min Training Day Crushed!', '🔥');
+      }
+    };
+
+    window.openGymWorkout = function (w) {
+      setGymView(w);
+      switchTab('gym');
+    };
+
+    // Reset Week Modal
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('open-reset-modal-btn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+    document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+    document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+      state.soloDone = {};
+      state.daySoloComplete = {};
+      state.dayGymComplete = {};
+      GYM_EXERCISES.forEach((e) => { state.gymSets[e.id] = [false, false, false]; });
+      saveState();
+      renderToday();
+      renderSolo();
+      renderGym();
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+      showToast('Fresh week started! PBs kept safe.', '🔄');
+    });
+
+    // =========================================================
+    // 6. TAB 2: GHOST AI (CAMERA TRACKING & VOICE CALLOUTS)
+    // =========================================================
+    const ZONES = [
+      { id: 'FL', label: 'FRONT LEFT ↖', voice: 'Front Left', x0: 0, x1: 0.35, y0: 0, y1: 0.48 },
+      { id: 'FR', label: 'FRONT RIGHT ↗', voice: 'Front Right', x0: 0.65, x1: 1.0, y0: 0, y1: 0.48 },
+      { id: 'ML', label: 'MID LEFT ←', voice: 'Mid Left', x0: 0, x1: 0.33, y0: 0.32, y1: 0.68 },
+      { id: 'MR', label: 'MID RIGHT →', voice: 'Mid Right', x0: 0.67, x1: 1.0, y0: 0.32, y1: 0.68 },
+      { id: 'BL', label: 'BACK LEFT ↙', voice: 'Back Left', x0: 0, x1: 0.36, y0: 0.52, y1: 1.0 },
+      { id: 'BR', label: 'BACK RIGHT ↘', voice: 'Back Right', x0: 0.64, x1: 1.0, y0: 0.52, y1: 1.0 }
+    ];
+
+    let ghostMode = 'cam'; // 'cam' | 'timer'
+    let voiceOn = true;
+    let ghostTargetReps = 15;
+    let ghostRunning = false;
+    let ghostPhase = 'IDLE'; // IDLE | COUNTDOWN | SEEK | RECOVER
+    let ghostRep = 0;
+    let ghostActiveZone = null;
+    let ghostRepStart = 0;
+    let ghostSplits = [];
+    let ghostZoneTimes = { FL: [], FR: [], ML: [], MR: [], BL: [], BR: [] };
+    let ghostRaf = null;
+    let ghostTimeoutId = null;
+    let mediaStream = null;
+    let prevFrameData = null;
+
+    function speakText(txt) {
+      if (!voiceOn || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.rate = 1.15;
+        u.pitch = 1.05;
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    document.getElementById('voice-toggle-btn').addEventListener('click', () => {
+      voiceOn = !voiceOn;
+      document.getElementById('voice-icon').textContent = voiceOn ? '🗣️' : '🔇';
+      document.getElementById('voice-label').textContent = voiceOn ? 'Voice' : 'Muted';
+    });
+
+    function setGhostMode(mode) {
+      ghostMode = mode;
+      const isCam = mode === 'cam';
+      document.getElementById('mode-cam-btn').className = isCam
+        ? 'pressable py-2.5 rounded-xl text-xs font-extrabold bg-volt text-obsidian transition'
+        : 'pressable py-2.5 rounded-xl text-xs font-extrabold text-slate-400 hover:text-white transition';
+      document.getElementById('mode-timer-btn').className = !isCam
+        ? 'pressable py-2.5 rounded-xl text-xs font-extrabold bg-volt text-obsidian transition'
+        : 'pressable py-2.5 rounded-xl text-xs font-extrabold text-slate-400 hover:text-white transition';
+      if (!isCam) stopCamera();
+    }
+
+    document.getElementById('mode-cam-btn').addEventListener('click', () => setGhostMode('cam'));
+    document.getElementById('mode-timer-btn').addEventListener('click', () => setGhostMode('timer'));
+
+    document.querySelectorAll('.rep-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ghostTargetReps = Number(btn.dataset.reps);
+        document.querySelectorAll('.rep-pill').forEach((b) => {
+          b.className = 'rep-pill pressable px-3 py-1.5 rounded-xl text-xs font-bold glass-subtle text-slate-300';
+        });
+        btn.className = 'rep-pill pressable px-3 py-1.5 rounded-xl text-xs font-bold bg-volt/20 border border-volt text-volt';
+        document.getElementById('ghost-rep-pill').textContent = `REP ${ghostRep} / ${ghostTargetReps}`;
+      });
+    });
+
+    document.getElementById('sens-slider').addEventListener('input', (e) => {
+      const labels = { 1: 'Low', 2: 'Med', 3: 'High' };
+      document.getElementById('sens-label').textContent = labels[e.target.value];
+    });
+
+    async function startCamera() {
+      const video = document.getElementById('ghost-video');
+      const errEl = document.getElementById('cam-error-msg');
+      errEl.classList.add('hidden');
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error('No getUserMedia');
+        }
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: false
+        });
+        video.srcObject = mediaStream;
+        await video.play();
+        video.classList.remove('hidden');
+        document.getElementById('ghost-setup-overlay').classList.add('hidden');
+        return true;
+      } catch (err) {
+        errEl.classList.remove('hidden');
+        showToast('Camera unavailable — switched to Timer Mode!', '⏱');
+        setGhostMode('timer');
+        return false;
+      }
+    }
+
+    function stopCamera() {
+      if (mediaStream) {
+        mediaStream.getTracks().forEach((t) => t.stop());
+        mediaStream = null;
+      }
+      const video = document.getElementById('ghost-video');
+      video.classList.add('hidden');
+      document.getElementById('ghost-setup-overlay').classList.remove('hidden');
+    }
+
+    function clearZoneHighlights() {
+      ZONES.forEach((z) => {
+        const el = document.getElementById(`zone-${z.id}`);
+        if (el) el.classList.remove('zone-target-active');
+      });
+      document.getElementById('zone-T').classList.remove('zone-t-active');
+    }
+
+    function callNextZone() {
+      if (!ghostRunning) return;
+      if (ghostRep >= ghostTargetReps) {
+        finishGhostSet();
+        return;
+      }
+      clearZoneHighlights();
+      ghostPhase = 'SEEK';
+      let next = ZONES[Math.floor(Math.random() * ZONES.length)];
+      if (ghostActiveZone && next.id === ghostActiveZone.id) {
+        next = ZONES[(ZONES.indexOf(next) + 1) % ZONES.length];
+      }
+      ghostActiveZone = next;
+      ghostRepStart = performance.now();
+
+      document.getElementById(`zone-${next.id}`).classList.add('zone-target-active');
+      document.getElementById('ghost-status-pill').textContent = 'GO!';
+      document.getElementById('ghost-status-pill').className = 'px-2.5 py-0.5 rounded-full bg-volt text-obsidian font-extrabold';
+      document.getElementById('ghost-big-target').textContent = next.label;
+      document.getElementById('ghost-rep-pill').textContent = `REP ${ghostRep + 1} / ${ghostTargetReps}`;
+
+      playBeep(880, 0.1, 'triangle', 0.18);
+      speakText(next.voice);
+
+      // Auto-timeout backup (Timer mode: 2.8s; Cam mode: 5.5s max)
+      clearTimeout(ghostTimeoutId);
+      const maxMs = ghostMode === 'timer' ? 2800 : 5500;
+      ghostTimeoutId = setTimeout(() => {
+        if (ghostRunning && ghostPhase === 'SEEK') completeCurrentRep();
+      }, maxMs);
+    }
+
+    function completeCurrentRep() {
+      if (!ghostRunning || ghostPhase !== 'SEEK') return;
+      clearTimeout(ghostTimeoutId);
+      const elapsedSec = Math.max(0.35, (performance.now() - ghostRepStart) / 1000);
+      ghostRep++;
+      ghostSplits.push(elapsedSec);
+      ghostZoneTimes[ghostActiveZone.id].push(elapsedSec);
+
+      const avg = ghostSplits.reduce((a, b) => a + b, 0) / ghostSplits.length;
+      document.getElementById('hud-last-split').textContent = `${elapsedSec.toFixed(2)}s`;
+      document.getElementById('hud-avg-split').textContent = `${avg.toFixed(2)}s`;
+
+      // Flash BACK TO T!
+      ghostPhase = 'RECOVER';
+      clearZoneHighlights();
+      document.getElementById('zone-T').classList.add('zone-t-active');
+      document.getElementById('ghost-status-pill').textContent = 'RECOVER';
+      document.getElementById('ghost-status-pill').className = 'px-2.5 py-0.5 rounded-full bg-cyanV text-obsidian font-extrabold';
+      document.getElementById('ghost-big-target').textContent = 'BACK TO T!';
+      playBeep(1046, 0.09, 'sine', 0.16);
+
+      ghostTimeoutId = setTimeout(() => {
+        if (ghostRunning) callNextZone();
+      }, 1150);
+    }
+
+    function ghostLoop() {
+      if (!ghostRunning) return;
+
+      // Update live millisecond stopwatch
+      if (ghostPhase === 'SEEK') {
+        const cur = (performance.now() - ghostRepStart) / 1000;
+        document.getElementById('hud-current-split').textContent = `${cur.toFixed(2)}s`;
+      }
+
+      // Computer Vision Pixel Differencing in Camera Mode
+      if (ghostMode === 'cam' && mediaStream) {
+        const video = document.getElementById('ghost-video');
+        const canvas = document.getElementById('ghost-cv-canvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (video.readyState >= 2) {
+          // Draw mirrored to match preview
+          ctx.save();
+          ctx.scale(-1, 1);
+          ctx.drawImage(video, -160, 0, 160, 120);
+          ctx.restore();
+          const frame = ctx.getImageData(0, 0, 160, 120).data;
+
+          if (prevFrameData && ghostPhase === 'SEEK' && ghostActiveZone) {
+            // Wait 350ms after callout before triggering so exit from T doesn't false-fire
+            if (performance.now() - ghostRepStart > 380) {
+              const z = ghostActiveZone;
+              const xStart = Math.floor(z.x0 * 160);
+              const xEnd = Math.floor(z.x1 * 160);
+              const yStart = Math.floor(z.y0 * 120);
+              const yEnd = Math.floor(z.y1 * 120);
+              let diffSum = 0;
+              let count = 0;
+              for (let y = yStart; y < yEnd; y += 2) {
+                for (let x = xStart; x < xEnd; x += 2) {
+                  const idx = (y * 160 + x) * 4;
+                  const d = Math.abs(frame[idx] - prevFrameData[idx]) +
+                            Math.abs(frame[idx + 1] - prevFrameData[idx + 1]) +
+                            Math.abs(frame[idx + 2] - prevFrameData[idx + 2]);
+                  diffSum += d;
+                  count++;
+                }
+              }
+              const avgDiff = count ? diffSum / count : 0;
+              const sensVal = Number(document.getElementById('sens-slider').value);
+              const threshold = sensVal === 3 ? 22 : sensVal === 2 ? 32 : 44;
+              if (avgDiff > threshold) {
+                completeCurrentRep();
+              }
+            }
+          }
+          prevFrameData = new Uint8ClampedArray(frame);
+        }
+      }
+
+      ghostRaf = requestAnimationFrame(ghostLoop);
+    }
+
+    function finishGhostSet() {
+      ghostRunning = false;
+      ghostPhase = 'IDLE';
+      cancelAnimationFrame(ghostRaf);
+      clearTimeout(ghostTimeoutId);
+      clearZoneHighlights();
+
+      const avg = ghostSplits.reduce((a, b) => a + b, 0) / ghostSplits.length;
+      const isPR = !state.ghostBestAvg || avg < state.ghostBestAvg;
+      if (isPR) {
+        state.ghostBestAvg = Number(avg.toFixed(2));
+        markActiveToday();
+        saveState();
+      }
+      renderGhostBest();
+
+      // Compute fastest & slowest corner
+      let fastest = { id: '--', avg: Infinity };
+      let slowest = { id: '--', avg: -1 };
+      const heatmapEl = document.getElementById('ghost-heatmap');
+      heatmapEl.innerHTML = '';
+
+      ZONES.forEach((z) => {
+        const arr = ghostZoneTimes[z.id];
+        const zAvg = arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
+        if (zAvg !== null) {
+          if (zAvg < fastest.avg) fastest = { id: z.id, avg: zAvg };
+          if (zAvg > slowest.avg) slowest = { id: z.id, avg: zAvg };
+        }
+        const color = zAvg === null ? 'text-slate-500' : zAvg <= avg ? 'text-emeraldV' : 'text-coral';
+        heatmapEl.innerHTML += `
+          <div class="glass-subtle rounded-2xl px-3 py-2 flex items-center justify-between">
+            <span class="font-display text-xs font-bold text-slate-300">${z.label}</span>
+            <span class="font-display text-sm font-bold ${color}">${zAvg !== null ? zAvg.toFixed(2) + 's' : '--'}</span>
+          </div>
+        `;
+      });
+
+      document.getElementById('sum-avg').textContent = `${avg.toFixed(2)}s`;
+      document.getElementById('sum-fast').textContent = fastest.avg < Infinity ? `${fastest.id} ${fastest.avg.toFixed(2)}s` : '--';
+      document.getElementById('sum-slow').textContent = slowest.avg > 0 ? `${slowest.id} ${slowest.avg.toFixed(2)}s` : '--';
+      document.getElementById('summary-pr-badge').classList.toggle('hidden', !isPR);
+      document.getElementById('ghost-summary-card').classList.remove('hidden');
+
+      document.getElementById('ghost-big-target').textContent = 'SET COMPLETE!';
+      document.getElementById('ghost-status-pill').textContent = 'DONE';
+      document.getElementById('ghost-start-btn').textContent = 'Run Another Set';
+      document.getElementById('ghost-tap-btn').classList.add('hidden');
+
+      playBeep(987, 0.25, 'sine', 0.2);
+      speakText('Set complete! Awesome work Ahana.');
+      triggerConfetti();
+      showToast(isPR ? `NEW PR! Avg Split ${avg.toFixed(2)}s!` : `Ghosting complete! Avg ${avg.toFixed(2)}s`, '🔥');
+    }
+
+    function renderGhostBest() {
+      document.getElementById('ghost-best-avg').textContent = state.ghostBestAvg ? `🏆 ${state.ghostBestAvg.toFixed(2)}s` : '🏆 --';
+    }
+
+    document.getElementById('ghost-start-btn').addEventListener('click', async () => {
+      if (ghostRunning) return;
+      document.getElementById('ghost-summary-card').classList.add('hidden');
+      if (ghostMode === 'cam' && !mediaStream) {
+        await startCamera();
+      }
+      ghostRunning = true;
+      ghostPhase = 'COUNTDOWN';
+      ghostRep = 0;
+      ghostSplits = [];
+      ghostZoneTimes = { FL: [], FR: [], ML: [], MR: [], BL: [], BR: [] };
+      prevFrameData = null;
+      document.getElementById('hud-last-split').textContent = '--';
+      document.getElementById('hud-avg-split').textContent = '--';
+      document.getElementById('ghost-start-btn').textContent = 'Running...';
+      document.getElementById('ghost-tap-btn').classList.remove('hidden');
+
+      let cd = 3;
+      document.getElementById('ghost-status-pill').textContent = 'GET TO THE T';
+      document.getElementById('ghost-big-target').textContent = `GET TO T • ${cd}`;
+      speakText('Get to the T. 3, 2, 1');
+      playBeep(520, 0.08);
+
+      const cdInterval = setInterval(() => {
+        if (!ghostRunning) { clearInterval(cdInterval); return; }
+        cd--;
+        if (cd > 0) {
+          document.getElementById('ghost-big-target').textContent = `GET TO T • ${cd}`;
+          playBeep(520, 0.08);
+        } else {
+          clearInterval(cdInterval);
+          ghostLoop();
+          callNextZone();
+        }
+      }, 1000);
+    });
+
+    document.getElementById('ghost-tap-btn').addEventListener('click', () => {
+      if (ghostRunning && ghostPhase === 'SEEK') completeCurrentRep();
+    });
+
+    document.getElementById('ghost-stop-btn').addEventListener('click', () => {
+      ghostRunning = false;
+      ghostPhase = 'IDLE';
+      cancelAnimationFrame(ghostRaf);
+      clearTimeout(ghostTimeoutId);
+      clearZoneHighlights();
+      stopCamera();
+      document.getElementById('ghost-big-target').textContent = 'READY AT T';
+      document.getElementById('ghost-status-pill').textContent = 'STANDBY';
+      document.getElementById('ghost-start-btn').textContent = 'Start Ghost AI';
+      document.getElementById('ghost-tap-btn').classList.add('hidden');
+      document.getElementById('hud-current-split').textContent = '0.00s';
+    });
+
+    // =========================================================
+    // 7. TAB 3: SOLO 30 (TIMERS, STREAKS, INFOGRAPHICS)
+    // =========================================================
+    const soloTimers = {}; // { solo1: { secLeft, intervalId } }
+
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderSolo() {
+      const doneCount = SOLO_BLOCKS.filter((b) => state.soloDone[b.id]).length;
+      document.getElementById('solo-done-pill').textContent = `${doneCount} / 5 Blocks`;
+
+      const list = document.getElementById('solo-blocks-list');
+      list.innerHTML = '';
+
+      SOLO_BLOCKS.forEach((b, idx) => {
+        if (!soloTimers[b.id]) soloTimers[b.id] = { secLeft: b.mins * 60, intervalId: null };
+        const t = soloTimers[b.id];
+        const done = !!state.soloDone[b.id];
+
+        let streakHtml = '';
+        if (b.streakKey) {
+          const cur = state.soloStreaks[b.streakKey] || 0;
+          const best = state.soloBests[b.streakKey] || 0;
+          const pct = Math.min(100, (cur / b.streakTarget) * 100);
+          streakHtml = `
+            <div class="mt-3 p-3 rounded-2xl bg-obsidian/70 border border-white/[0.07] space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold text-volt">STREAK: ${cur} / ${b.streakTarget}</span>
+                <span class="text-[11px] font-bold text-amber-300">🏆 PB: ${best}</span>
+              </div>
+              <div class="w-full h-2 bg-white/[0.08] rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-volt to-emeraldV rounded-full transition-all" style="width:${pct}%"></div>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5 pt-0.5">
+                <button onclick="addSoloStreak('${b.streakKey}', 1, ${b.streakTarget})" class="pressable py-2 rounded-xl glass-subtle text-xs font-extrabold text-white">+1</button>
+                <button onclick="addSoloStreak('${b.streakKey}', 5, ${b.streakTarget})" class="pressable py-2 rounded-xl glass-subtle text-xs font-extrabold text-white">+5</button>
+                <button onclick="addSoloStreak('${b.streakKey}', 10, ${b.streakTarget})" class="pressable py-2 rounded-xl bg-volt/15 border border-volt/35 text-xs font-extrabold text-volt">+10</button>
+                <button onclick="resetSoloStreak('${b.streakKey}')" class="pressable py-2 rounded-xl bg-rose-500/15 text-xs font-bold text-rose-300">Reset</button>
+              </div>
+            </div>
+          `;
+        }
+
+        const card = document.createElement('div');
+        card.className = `glass-card rounded-3xl p-4 space-y-3 ${done ? 'border-volt/50' : ''}`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5">
+              <button onclick="toggleSoloBlock('${b.id}')" class="pressable mt-0.5 w-7 h-7 rounded-xl border-2 flex-shrink-0 flex items-center justify-center ${done ? 'bg-volt border-volt text-obsidian' : 'border-slate-600 text-transparent'}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </button>
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Block ${idx + 1} • ${b.mins} Min</div>
+                <h3 class="font-display text-base font-bold ${done ? 'text-volt line-through' : 'text-white'} leading-snug">${b.title}</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom SVG Court Form Infographic -->
+          ${b.svg}
+
+          <!-- Form Cues -->
+          <div class="space-y-1">
+            ${b.cues.map((c) => `<div class="text-xs text-slate-300 flex items-start gap-1.5"><span class="text-volt font-bold">•</span><span>${c}</span></div>`).join('')}
+          </div>
+
+          ${streakHtml}
+
+          <!-- Block Timer & YouTube Form Demo -->
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/[0.07]">
+            <div class="flex items-center gap-2">
+              <span id="solo-time-${b.id}" class="font-display text-base font-bold text-cyanV tabular-nums w-12">${formatMMSS(t.secLeft)}</span>
+              <button onclick="toggleSoloTimer('${b.id}')" class="pressable px-3 py-1.5 rounded-xl bg-cyanV/15 border border-cyanV/35 text-cyanV text-xs font-extrabold">${t.intervalId ? 'Pause' : 'Start'}</button>
+              <button onclick="resetSoloTimer('${b.id}', ${b.mins})" class="pressable px-2.5 py-1.5 rounded-xl glass-subtle text-slate-400 text-xs font-bold">↺</button>
+            </div>
+            <a href="https://www.youtube.com/results?search_query=${b.ytQuery}" target="_blank" rel="noopener noreferrer" class="pressable px-3 py-1.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] text-xs font-bold text-white flex items-center gap-1">
+              <span>Watch Demo</span><span class="text-volt">↗</span>
+            </a>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    window.toggleSoloBlock = function (id) {
+      state.soloDone[id] = !state.soloDone[id];
+      markActiveToday();
+      const allDone = SOLO_BLOCKS.every((b) => state.soloDone[b.id]);
+      if (allDone) {
+        const day = WEEK_SCHEDULE[selectedDayIdx];
+        if (day.type === 'TRAIN') state.daySoloComplete[day.id] = true;
+        triggerConfetti();
+        showToast('Solo 30 Session Complete!', '🏆');
+      }
+      saveState();
+      renderSolo();
+      renderToday();
+    };
+
+    window.toggleSoloTimer = function (id) {
+      const t = soloTimers[id];
+      if (t.intervalId) {
+        clearInterval(t.intervalId);
+        t.intervalId = null;
+      } else {
+        t.intervalId = setInterval(() => {
+          if (t.secLeft > 0) {
+            t.secLeft--;
+            const el = document.getElementById(`solo-time-${id}`);
+            if (el) el.textContent = formatMMSS(t.secLeft);
+          } else {
+            clearInterval(t.intervalId);
+            t.intervalId = null;
+            playBeep(880, 0.25);
+            showToast('Solo drill block finished!', '⏱');
+            renderSolo();
+          }
+        }, 1000);
+      }
+      renderSolo();
+    };
+
+    window.resetSoloTimer = function (id, mins) {
+      clearInterval(soloTimers[id].intervalId);
+      soloTimers[id] = { secLeft: mins * 60, intervalId: null };
+      renderSolo();
+    };
+
+    window.addSoloStreak = function (key, amt, target) {
+      const prevBest = state.soloBests[key] || 0;
+      state.soloStreaks[key] = (state.soloStreaks[key] || 0) + amt;
+      if (state.soloStreaks[key] > prevBest) {
+        state.soloBests[key] = state.soloStreaks[key];
+      }
+      saveState();
+      renderSolo();
+      playBeep(680, 0.06);
+      if (state.soloStreaks[key] >= target && state.soloStreaks[key] - amt < target) {
+        triggerConfetti();
+        showToast(`TARGET CRUSHED! ${target} in a row!`, '🔥');
+      }
+    };
+
+    window.resetSoloStreak = function (key) {
+      state.soloStreaks[key] = 0;
+      saveState();
+      renderSolo();
+    };
+
+    // =========================================================
+    // 8. TAB 4: GYM 30 (10 EXERCISES + FLOATING REST TIMER)
+    // =========================================================
+    function setGymView(view) {
+      activeGymView = view;
+      document.querySelectorAll('.gym-view-btn').forEach((btn) => {
+        const active = btn.dataset.gymView === view;
+        btn.className = active
+          ? 'gym-view-btn pressable py-2.5 rounded-xl text-xs font-extrabold bg-emeraldV text-obsidian transition'
+          : 'gym-view-btn pressable py-2.5 rounded-xl text-xs font-extrabold text-slate-400 hover:text-white transition';
+      });
+      const titles = {
+        A: 'Mon & Thu • Power, Glutes, Hamstrings & Upright Lunge',
+        B: 'Tue & Fri • Lateral Speed, Adductors, Calves & Ankles',
+        ALL: 'Complete 10-Exercise Lower-Body Library'
+      };
+      document.getElementById('gym-view-title').textContent = titles[view];
+      renderGym();
+    }
+
+    document.querySelectorAll('.gym-view-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setGymView(btn.dataset.gymView));
+    });
+
+    function renderGym() {
+      const list = document.getElementById('gym-exercises-container');
+      list.innerHTML = '';
+      const filtered = activeGymView === 'ALL' ? GYM_EXERCISES : GYM_EXERCISES.filter((e) => e.workout === activeGymView);
+
+      filtered.forEach((ex, i) => {
+        const sets = state.gymSets[ex.id] || [false, false, false];
+        const allDone = sets.every(Boolean);
+
+        const card = document.createElement('div');
+        card.className = `glass-card rounded-3xl p-4 space-y-3 ${allDone ? 'border-emeraldV/50' : ''}`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap gap-1 mb-1.5">
+                ${ex.muscles.map((m) => `<span class="px-2 py-0.5 rounded-md bg-emeraldV/12 border border-emeraldV/25 text-[9px] font-extrabold text-emeraldV tracking-wider">${m}</span>`).join('')}
+              </div>
+              <h3 class="font-display text-base font-bold text-white leading-snug">${i + 1}. ${ex.name}</h3>
+              <div class="text-xs font-bold text-volt mt-0.5">${ex.rx}</div>
+            </div>
+            <!-- Tappable Set Circles -->
+            <div class="flex items-center gap-1.5 pt-1">
+              ${sets.map((done, idx) => `
+                <button onclick="toggleGymSet('${ex.id}', ${idx})" class="pressable w-9 h-9 rounded-full font-display font-bold text-xs border-2 flex items-center justify-center ${
+                  done ? 'bg-emeraldV border-emeraldV text-obsidian' : 'bg-obsidian/80 border-slate-600 text-slate-400'
+                }">${done ? '✓' : idx + 1}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-white">Squash Benefit:</strong> ${ex.why}</p>
+
+          <!-- Form Guide Drawer Toggle + YouTube Video Link -->
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/[0.07]">
+            <button onclick="toggleFormDrawer('${ex.id}')" class="pressable text-xs font-extrabold text-cyanV flex items-center gap-1">
+              <span>Form Guide &amp; Infographic</span>
+              <span id="chev-${ex.id}">▾</span>
+            </button>
+            <a href="https://www.youtube.com/results?search_query=${ex.ytQuery}" target="_blank" rel="noopener noreferrer" class="pressable px-3 py-1.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] text-xs font-bold text-white flex items-center gap-1">
+              <span>Form Video</span><span class="text-volt">↗</span>
+            </a>
+          </div>
+
+          <!-- Expandable Form Guide Drawer -->
+          <div id="drawer-${ex.id}" class="hidden pt-2 space-y-2.5">
+            ${ex.svg}
+            <div class="space-y-1">
+              ${ex.cues.map((c) => `<div class="text-xs text-slate-300 flex items-start gap-1.5"><span class="text-emeraldV font-bold">✓</span><span>${c}</span></div>`).join('')}
+            </div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    window.toggleFormDrawer = function (id) {
+      const el = document.getElementById(`drawer-${id}`);
+      const chev = document.getElementById(`chev-${id}`);
+      const hidden = el.classList.contains('hidden');
+      el.classList.toggle('hidden', !hidden);
+      chev.textContent = hidden ? '▴' : '▾';
+    };
+
+    window.toggleGymSet = function (exId, idx) {
+      state.gymSets[exId][idx] = !state.gymSets[exId][idx];
+      markActiveToday();
+      if (state.gymSets[exId][idx]) {
+        playBeep(760, 0.08);
+        startFloatingRest(45);
+      }
+
+      // Check if current workout (A or B) is fully complete
+      const exObj = GYM_EXERCISES.find((e) => e.id === exId);
+      const wEx = GYM_EXERCISES.filter((e) => e.workout === exObj.workout);
+      if (wEx.every((e) => state.gymSets[e.id].every(Boolean))) {
+        const day = WEEK_SCHEDULE[selectedDayIdx];
+        if (day.type === 'TRAIN') state.dayGymComplete[day.id] = true;
+        triggerConfetti();
+        showToast(`Gym 30 Workout ${exObj.workout} Complete!`, '💪');
+      }
+
+      saveState();
+      renderGym();
+      renderToday();
+    };
+
+    document.getElementById('clear-gym-btn').addEventListener('click', () => {
+      GYM_EXERCISES.forEach((e) => { state.gymSets[e.id] = [false, false, false]; });
+      saveState();
+      renderGym();
+      renderToday();
+      showToast('Gym sets cleared for next session!', '🔄');
+    });
+
+    // Floating Rest Timer
+    let floatRestInterval = null;
+    let floatRestLeft = 45;
+
+    window.startFloatingRest = function (sec) {
+      clearInterval(floatRestInterval);
+      floatRestLeft = sec;
+      document.getElementById('floating-rest-pill').classList.remove('hidden');
+      document.getElementById('float-rest-time').textContent = formatMMSS(floatRestLeft);
+      floatRestInterval = setInterval(() => {
+        floatRestLeft--;
+        document.getElementById('float-rest-time').textContent = formatMMSS(Math.max(0, floatRestLeft));
+        if (floatRestLeft <= 0) {
+          clearInterval(floatRestInterval);
+          playBeep(920, 0.22);
+          showToast('Rest complete — hit the next set!', '⚡');
+        }
+      }, 1000);
+    };
+
+    window.dismissFloatingRest = function () {
+      clearInterval(floatRestInterval);
+      document.getElementById('floating-rest-pill').classList.add('hidden');
+    };
+
+    // =========================================================
+    // 9. INITIALIZE APP
+    // =========================================================
+    setDynamicGreeting();
+    renderToday();
+    renderGhostBest();
+    renderSolo();
+    setGymView(activeGymView);
+  </script>
+</body>
+</html>
