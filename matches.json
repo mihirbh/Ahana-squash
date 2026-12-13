@@ -1,0 +1,445 @@
+{
+  "schema_version": "2.0",
+  "player_profile": {
+    "name": "Ahana Bhansali",
+    "team": "Deerfield Academy Girls Varsity '30",
+    "coach": "Rich Calhoun",
+    "hometown": "New York, NY",
+    "club_locker": {
+      "current_rating": 4.4,
+      "target_rating": 4.8,
+      "verified_date": "2026-12-13",
+      "ranking_update_schedule": "Overnight Tuesday to Wednesday (US Squash)",
+      "recent_milestones": [
+        {
+          "date": "2026-12-05",
+          "event": "Deerfield Varsity @ Hotchkiss School",
+          "note": "Team: 5-2 Win vs Berkshire, 0-7 Loss vs Hotchkiss. Played Eloise Oakley (5.29)."
+        },
+        {
+          "date": "2026-12-02",
+          "event": "GU15 Gold Squash Tigers (Princeton, NJ)",
+          "note": "Official US Squash points posted to Club Locker following successful injury-withdrawal appeal."
+        },
+        {
+          "date": "2026-01-18",
+          "event": "Northeast Regional Gold (Rye, NY)",
+          "note": "Competed at 4.10 rating against Zahra Khan and Emma Hesselsweet."
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-12-13",
+  "matches": [
+    {
+      "match_id": "2026-12-05-eloise-oakley",
+      "date": "2026-12-05",
+      "venue": "Hotchkiss School (Salisbury, CT)",
+      "event": "NEPSAC Girls Varsity Squash",
+      "video_url": "",
+      "data_verification": {
+        "attire_confirmed": true,
+        "ahana_attire": "White dress",
+        "opponent_attire": "Navy dress",
+        "camera_angle": "Back-wall glass (5-6 ft height) \u2014 body-kinematics & zone telemetry",
+        "rating_verified_date": "2026-12-13"
+      },
+      "opponent": {
+        "name": "Eloise Oakley",
+        "team": "Hotchkiss School '27",
+        "rating": 5.29,
+        "handedness": "Right",
+        "hometown": "Brooklyn, NY",
+        "club_locker_notes": "US Squash GU17 Avg. Points ~1989.38; Hotchkiss Varsity (2025-26 High School Nationals runner-up)."
+      },
+      "result": {
+        "status": "Loss",
+        "score": "Varsity Match (Team 0-7)"
+      },
+      "attire": {
+        "ahana": "White dress",
+        "opponent": "Navy dress"
+      },
+      "metrics": {
+        "ahana": {
+          "t_zone_pct": 18,
+          "back_court_pct": 54,
+          "front_court_pct": 12,
+          "mid_perimeter_pct": 16,
+          "volley_rate_pct": 14,
+          "serve_tightness_10": 5.5,
+          "lunge_stability_10": 5.0,
+          "length_depth_10": 5.8
+        },
+        "opponent": {
+          "t_zone_pct": 52,
+          "back_court_pct": 21,
+          "front_court_pct": 15,
+          "mid_perimeter_pct": 12,
+          "volley_rate_pct": 46,
+          "serve_tightness_10": 8.2,
+          "lunge_stability_10": 8.5,
+          "length_depth_10": 8.4
+        }
+      },
+      "fatigue_split": {
+        "early_label": "Early Match (0:00\u20135:30)",
+        "late_label": "Late Match (5:30\u201311:30)",
+        "ahana_t_zone_early": 22,
+        "ahana_t_zone_late": 14,
+        "ahana_lunge_early": 5.8,
+        "ahana_lunge_late": 4.2,
+        "takeaway": "Aerobic endurance stayed strong past 11 mins, but lunge posture and T-recovery dipped in the second half as chest-fold fatigue set in."
+      },
+      "rally_duration_profile": {
+        "short_under_5s_pct": 38,
+        "medium_5_to_15s_pct": 42,
+        "long_over_15s_pct": 20,
+        "insight": "Nearly 4 in 10 rallies ended within 5 seconds on serve/return pressure. Extending rallies past 10 seconds neutralizes Eloise's early-volley edge."
+      },
+      "movement_heat_points": {
+        "ahana": [
+          {
+            "x": 20,
+            "y": 82,
+            "intensity": 0.95
+          },
+          {
+            "x": 80,
+            "y": 80,
+            "intensity": 0.9
+          },
+          {
+            "x": 50,
+            "y": 76,
+            "intensity": 0.72
+          },
+          {
+            "x": 18,
+            "y": 60,
+            "intensity": 0.65
+          },
+          {
+            "x": 82,
+            "y": 58,
+            "intensity": 0.62
+          },
+          {
+            "x": 22,
+            "y": 24,
+            "intensity": 0.48
+          },
+          {
+            "x": 78,
+            "y": 26,
+            "intensity": 0.45
+          },
+          {
+            "x": 50,
+            "y": 55,
+            "intensity": 0.3
+          }
+        ],
+        "opponent": [
+          {
+            "x": 50,
+            "y": 52,
+            "intensity": 1.0
+          },
+          {
+            "x": 48,
+            "y": 46,
+            "intensity": 0.88
+          },
+          {
+            "x": 52,
+            "y": 58,
+            "intensity": 0.8
+          },
+          {
+            "x": 24,
+            "y": 74,
+            "intensity": 0.48
+          },
+          {
+            "x": 76,
+            "y": 72,
+            "intensity": 0.46
+          },
+          {
+            "x": 24,
+            "y": 26,
+            "intensity": 0.5
+          },
+          {
+            "x": 76,
+            "y": 28,
+            "intensity": 0.48
+          }
+        ]
+      },
+      "striking_zones": {
+        "ahana": [
+          {
+            "pin": 1,
+            "x": 20,
+            "y": 83,
+            "timestamp": "00:33",
+            "tag_type": "fix",
+            "label": "Deep Backhand Lunge Collapse",
+            "insight": "Racquet head drops below wrist between shots; chest folds over front knee on deep retrievals, costing ~0.5s on recovery back to the T."
+          },
+          {
+            "pin": 2,
+            "x": 80,
+            "y": 76,
+            "timestamp": "05:31",
+            "tag_type": "fix",
+            "label": "Flat Mid-Pace Exit Drive",
+            "insight": "Under pressure from the deep forehand corner, flat medium-pace drives come off the side wall into the middle third where Eloise steps in to volley."
+          },
+          {
+            "pin": 3,
+            "x": 78,
+            "y": 25,
+            "timestamp": "11:01",
+            "tag_type": "highlight",
+            "label": "Late-Match Retrieval Grit",
+            "insight": "Still chasing down front-right drops past the 11-minute mark. Keeping chest upright on the lunge will turn these saves into instant T-recoveries."
+          }
+        ],
+        "opponent": [
+          {
+            "pin": 1,
+            "x": 50,
+            "y": 48,
+            "timestamp": "00:16",
+            "tag_type": "scout",
+            "label": "High-Racquet T-Zone Fortress",
+            "insight": "Holds racquet cocked at chest-to-shoulder height before moving; cuts off loose cross-courts and medium-pace drives early on the volley."
+          },
+          {
+            "pin": 2,
+            "x": 28,
+            "y": 44,
+            "timestamp": "05:32",
+            "tag_type": "scout",
+            "label": "Attacking Backhand Volley Intercept",
+            "insight": "Steps forward off the T to take Ahana's waist-high drives before they bounce, robbing Ahana of recovery time and pinning her behind the service box."
+          },
+          {
+            "pin": 3,
+            "x": 72,
+            "y": 42,
+            "timestamp": "10:57",
+            "tag_type": "scout",
+            "label": "Early Third-Ball Punish",
+            "insight": "Immediately steps into short service returns on the forehand side, driving hard and tight to force defensive scrambles."
+          }
+        ]
+      },
+      "serve_targets": {
+        "right_box_to_backhand": {
+          "ahana": [
+            {
+              "x": 34,
+              "y": 44,
+              "type": "hard",
+              "note": "Medium-pace serve landing mid-height; occasionally bounces off side wall into Eloise's volley strike zone."
+            },
+            {
+              "x": 28,
+              "y": 36,
+              "type": "lob",
+              "note": "Better height when lifted higher toward the backhand corner, pushing Eloise deeper."
+            },
+            {
+              "x": 38,
+              "y": 48,
+              "type": "body",
+              "note": "Slightly too central on the front wall, allowing an early step-in return."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 22,
+              "y": 38,
+              "type": "hard",
+              "note": "Paced serve aimed tight to the left side wall; punishes an upright, narrow return stance."
+            },
+            {
+              "x": 20,
+              "y": 28,
+              "type": "lob",
+              "note": "High lob serve dying into the back-left nick, forcing Ahana onto her back foot."
+            },
+            {
+              "x": 26,
+              "y": 42,
+              "type": "hard",
+              "note": "Heavy pace straight at the backhand hip, rushing Ahana's backswing."
+            }
+          ]
+        },
+        "left_box_to_forehand": {
+          "ahana": [
+            {
+              "x": 68,
+              "y": 45,
+              "type": "hard",
+              "note": "Crosses too close to the middle of the front wall, letting Eloise attack on the forehand volley."
+            },
+            {
+              "x": 76,
+              "y": 34,
+              "type": "lob",
+              "note": "High forehand-side lob creates much better depth and buys time to settle on the T."
+            },
+            {
+              "x": 72,
+              "y": 42,
+              "type": "hard",
+              "note": "Consistent contact, needs 2 feet more height to clear Eloise's volley reach."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 79,
+              "y": 36,
+              "type": "hard",
+              "note": "Driven high and tight to the right wall, pinning Ahana deep in the forehand corner."
+            },
+            {
+              "x": 82,
+              "y": 29,
+              "type": "lob",
+              "note": "High-arcing serve that clips the side wall late and dies behind the service box."
+            },
+            {
+              "x": 74,
+              "y": 40,
+              "type": "body",
+              "note": "Quick body serve jamming Ahana's forehand prep when she stands square."
+            }
+          ]
+        }
+      },
+      "tactical_summary": {
+        "movement_insight": "Eloise owned 52% of the match on the T-Zone, forcing Ahana into a 54% back-court perimeter U-shape. Closing the half-second recovery pause after back-corner shots is Ahana's #1 lever.",
+        "striking_insight": "Ahana's fitness matched Eloise past the 11-minute mark, but dropping the racquet head between shots and folding her chest on deep lunges cost her early contact and volley chances.",
+        "serve_return_insight": "Standing tall and square on return let Eloise's paced serves jam Ahana into back-foot lunges. A wider, lower, side-angled stance + higher defensive lobs immediately flips third-ball pressure."
+      },
+      "pre_match_plan": {
+        "confidence_cue": "Your fitness hangs with 5.2+ players past 11 minutes \u2014 win the first half-second on the T and the rally is yours.",
+        "opponent_strengths": [
+          "Camped on the T (52%) with a permanently cocked high racquet \u2014 punishes any flat, waist-high ball.",
+          "Steps forward aggressively to volley service returns and medium-pace drives (46% volley rate).",
+          "Driven serves from both boxes aimed tight to the side wall to rush upright receivers."
+        ],
+        "opponent_vulnerabilities": [
+          "High, slow straight lobs over her volley reach force her off the T into the back corners.",
+          "When forced to turn in the deep back corners, her pace drops and opens mid-court volley windows.",
+          "Long rallies past 10+ seconds test her patience if Ahana refuses to feed loose mid-court balls."
+        ],
+        "three_keys_for_ahana": [
+          "Racquet Head High Always: Never drop the racquet below wrist height between shots \u2014 unlocks your volley.",
+          "Low & Side-On Return Stance: Widen your base, drop your hips, and step forward to cut off her serve early.",
+          "Lift High Under Pressure: Swap flat escape drives for slow, high lobs into the back corners to buy 1.5s to reclaim the T."
+        ],
+        "between_games_cues": [
+          "RACQUET UP \u2014 above wrist before you split-step",
+          "HIGH LOB OUT \u2014 clear her volley when pinned deep",
+          "CHEST TALL \u2014 explode out of every corner lunge"
+        ],
+        "court_lab_links": [
+          {
+            "focus": "T-Zone Ownership (18% \u2192 30%)",
+            "drill": "Ghost AI \u2014 6-Corner Racquet-Up Pace",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Volley Rate (14% \u2192 25%)",
+            "drill": "Solo 30 \u2014 100 Continuous Volleys",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Lunge Stability (5.0 \u2192 7.5)",
+            "drill": "Gym 30 \u2014 Upright Split Squats & Skater Bounds",
+            "url": "./index.html"
+          }
+        ]
+      }
+    }
+  ],
+  "club_locker_watchlist": [
+    {
+      "name": "Emma Hesselsweet",
+      "division": "GU15 / Regional Gold",
+      "last_played": "2026-01-18",
+      "events": [
+        "Northeast Regional Gold (Rye, NY - Jan 2026)",
+        "U.S. Junior Open (GU13 - Dec 2024)"
+      ],
+      "status": "Club Locker History \u2014 Upload next match video to unlock 3-layer heat maps."
+    },
+    {
+      "name": "Zahra Khan",
+      "division": "GU15 / Regional Gold",
+      "last_played": "2026-01-18",
+      "events": [
+        "Northeast Regional Gold (Rye, NY - Jan 2026)"
+      ],
+      "status": "Club Locker History \u2014 Upload next match video to unlock 3-layer heat maps."
+    },
+    {
+      "name": "Sloan Vassal",
+      "division": "GU15 Gold",
+      "last_played": "2026-01-01",
+      "events": [
+        "US Squash Gold Division"
+      ],
+      "status": "Club Locker History \u2014 Upload next match video to unlock 3-layer heat maps."
+    },
+    {
+      "name": "Kyra Kaul",
+      "division": "GU15 Gold",
+      "last_played": "2026-01-01",
+      "events": [
+        "US Squash Gold Division"
+      ],
+      "status": "Club Locker History \u2014 Upload next match video to unlock 3-layer heat maps."
+    }
+  ],
+  "season_schedule_2026_27": [
+    {
+      "date": "2026-12-05",
+      "opponent": "Berkshire School",
+      "location": "Away (@ Hotchkiss)",
+      "result": "Win 5-2"
+    },
+    {
+      "date": "2026-12-05",
+      "opponent": "Hotchkiss School",
+      "location": "Away",
+      "result": "Loss 0-7"
+    },
+    {
+      "date": "2026-12-09",
+      "opponent": "Milton Academy",
+      "location": "Away",
+      "result": "Win 6-1"
+    },
+    {
+      "date": "2026-12-12",
+      "opponent": "Groton School",
+      "location": "Away",
+      "result": "Completed"
+    },
+    {
+      "date": "2026-12-16",
+      "opponent": "Groton School",
+      "location": "Home (3:45 PM)",
+      "result": "Upcoming"
+    }
+  ]
+}

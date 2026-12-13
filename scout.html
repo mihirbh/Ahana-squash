@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Match Intel">
+<meta name="theme-color" content="#080A0F">
+<title>AHANA // MATCH INTELLIGENCE v2</title>
+<style>
+  :root {
+    --bg: #080A0F;
+    --surface: rgba(20, 24, 34, 0.88);
+    --surface-solid: #121620;
+    --surface-2: #1A2030;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-bright: rgba(255, 255, 255, 0.16);
+    --volt: #C8FF00;
+    --volt-dim: rgba(200, 255, 0, 0.12);
+    --emerald: #00E599;
+    --emerald-dim: rgba(0, 229, 153, 0.14);
+    --coral: #FF4D6D;
+    --coral-dim: rgba(255, 77, 109, 0.14);
+    --cyan: #38BDF8;
+    --cyan-dim: rgba(56, 189, 248, 0.14);
+    --amber: #FFB020;
+    --amber-dim: rgba(255, 176, 32, 0.14);
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --dim: #64748B;
+    --radius: 18px;
+    --radius-sm: 12px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 10% 0%, rgba(200, 255, 0, 0.07), transparent 36%),
+      radial-gradient(circle at 90% 8%, rgba(0, 229, 153, 0.06), transparent 38%);
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+
+  /* Header */
+  .app-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(8, 10, 15, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  }
+  .header-row {
+    max-width: 960px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; flex-direction: column; }
+  .brand-kicker {
+    font-size: 9.5px; font-weight: 800; letter-spacing: 0.16em;
+    color: var(--volt); text-transform: uppercase;
+  }
+  .brand-title {
+    font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: var(--text);
+  }
+  .header-actions { display: flex; align-items: center; gap: 6px; }
+
+  /* Mode Pill Toggle */
+  .mode-toggle {
+    display: inline-flex; background: var(--surface-2);
+    border: 1px solid var(--border-bright); border-radius: 999px; padding: 3px;
+  }
+  .mode-btn {
+    border: none; background: transparent; color: var(--muted);
+    font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .mode-btn.active {
+    background: var(--volt); color: #080A0F;
+    box-shadow: 0 2px 10px rgba(200, 255, 0, 0.25);
+  }
+
+  .nav-link-btn {
+    text-decoration: none;
+    background: var(--surface-2); border: 1px solid var(--border-bright);
+    color: var(--text); font-size: 11px; font-weight: 800;
+    padding: 6px 10px; border-radius: 999px; white-space: nowrap;
+  }
+
+  /* Trust Strip */
+  .trust-bar {
+    max-width: 960px; margin: 12px auto 0;
+    padding: 0 14px;
+  }
+  .trust-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(0, 229, 153, 0.06);
+    border: 1px solid rgba(0, 229, 153, 0.22);
+    border-radius: 12px; padding: 8px 12px;
+    font-size: 11px; color: #CBD5E1;
+  }
+  .trust-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  .trust-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); display: inline-block; }
+
+  /* Main Container */
+  .container {
+    max-width: 960px; margin: 0 auto;
+    padding: 12px 14px 24px;
+  }
+  .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    backdrop-filter: blur(12px);
+  }
+  .card-title {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted);
+    margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+
+  /* Select & Segmented */
+  .select-wrap { position: relative; margin-bottom: 14px; }
+  .select-label {
+    display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+  }
+  select.modern-select {
+    width: 100%; appearance: none; -webkit-appearance: none;
+    background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border-bright); border-radius: var(--radius-sm);
+    padding: 12px 38px 12px 14px; font-size: 14px; font-weight: 700;
+    outline: none; cursor: pointer;
+  }
+  .select-arrow {
+    position: absolute; right: 14px; bottom: 13px; pointer-events: none;
+    color: var(--volt); font-size: 12px; font-weight: 900;
+  }
+
+  .seg-control {
+    display: flex; background: var(--surface-solid);
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 4px; gap: 4px; margin-bottom: 14px;
+  }
+  .seg-btn {
+    flex: 1; background: transparent; border: none; color: var(--muted);
+    padding: 9px 8px; border-radius: 9px; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .seg-btn.active {
+    background: var(--volt); color: #080A0F;
+    box-shadow: 0 2px 12px rgba(200, 255, 0, 0.25);
+  }
+
+  /* Badges & Buttons */
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  }
+  .badge.volt { background: var(--volt-dim); color: var(--volt); border-color: rgba(200,255,0,0.3); }
+  .badge.emerald { background: var(--emerald-dim); color: var(--emerald); border-color: rgba(0,229,153,0.3); }
+  .badge.coral { background: var(--coral-dim); color: var(--coral); border-color: rgba(255,77,109,0.3); }
+  .badge.cyan { background: var(--cyan-dim); color: var(--cyan); border-color: rgba(56,189,248,0.3); }
+  .badge.amber { background: var(--amber-dim); color: var(--amber); border-color: rgba(255,176,32,0.3); }
+
+  .action-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--volt); color: #080A0F; border: none;
+    font-size: 12px; font-weight: 800; padding: 9px 14px; border-radius: 10px;
+    cursor: pointer; text-decoration: none; white-space: nowrap;
+  }
+  .mini-btn {
+    background: var(--volt-dim); border: 1px solid rgba(200,255,0,0.3);
+    color: var(--volt); font-size: 11px; font-weight: 800;
+    padding: 7px 11px; border-radius: 9px; cursor: pointer; white-space: nowrap;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+  }
+
+  /* Opponent Hero */
+  .opp-hero {
+    display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+  }
+  .opp-name { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+  .opp-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+  /* Confidence Banner (Player Mode) */
+  .confidence-banner {
+    background: linear-gradient(135deg, rgba(0, 229, 153, 0.14), rgba(200, 255, 0, 0.08));
+    border: 1px solid rgba(0, 229, 153, 0.3);
+    border-radius: var(--radius-sm); padding: 13px 14px; margin-bottom: 14px;
+    font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--text);
+  }
+
+  /* 3-Key Game Plan */
+  .key-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: rgba(200, 255, 0, 0.05);
+    border: 1px solid rgba(200, 255, 0, 0.18);
+    border-radius: var(--radius-sm); padding: 12px; margin-bottom: 8px;
+  }
+  .key-item:last-child { margin-bottom: 0; }
+  .key-num {
+    width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
+    background: var(--volt); color: #080A0F;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 13px;
+  }
+  .key-text { font-size: 13.5px; line-height: 1.45; color: var(--text); }
+
+  /* 90-Second Between-Games Card */
+  .between-games-card {
+    background: linear-gradient(180deg, #141B29, #0E131E);
+    border: 1.5px solid var(--volt);
+    border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+  }
+  .bg-cue {
+    font-size: 16px; font-weight: 900; letter-spacing: -0.01em;
+    padding: 10px 12px; border-radius: 10px;
+    background: rgba(255,255,255,0.04); margin-bottom: 8px;
+    border-left: 4px solid var(--volt);
+  }
+  .bg-cue:last-child { margin-bottom: 0; }
+
+  /* Process Badges Grid */
+  .pb-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px;
+  }
+  .pb-chip {
+    background: var(--surface-solid); border: 1px solid var(--border);
+    border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .pb-chip.unlocked { border-color: rgba(200, 255, 0, 0.35); background: rgba(200, 255, 0, 0.05); }
+  .pb-chip.locked { opacity: 0.72; border-style: dashed; }
+  .pb-icon { font-size: 16px; }
+  .pb-name { font-size: 12px; font-weight: 800; color: var(--text); }
+  .pb-desc { font-size: 10.5px; color: var(--muted); line-height: 1.35; }
+
+  /* Grids */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+  .grid-2-always { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 680px) { .grid-3 { grid-template-columns: 1fr; } }
+
+  /* Lists */
+  .scout-list { list-style: none; padding: 0; margin: 0; }
+  .scout-list li {
+    position: relative; padding-left: 16px; margin-bottom: 8px;
+    font-size: 13px; line-height: 1.45; color: #CBD5E1;
+  }
+  .scout-list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 6px; height: 6px; border-radius: 50%;
+  }
+  .scout-list.coral li::before { background: var(--coral); }
+  .scout-list.emerald li::before { background: var(--emerald); }
+
+  /* Courts & SVGs */
+  .court-card {
+    background: var(--surface-solid); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 12px;
+  }
+  .court-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .player-tag { font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+  .dot-ahana { width: 9px; height: 9px; border-radius: 50%; background: var(--volt); display: inline-block; }
+  .dot-opp { width: 9px; height: 9px; border-radius: 50%; background: var(--coral); display: inline-block; }
+  .court-svg-wrap { width: 100%; max-width: 280px; margin: 0 auto; }
+  .court-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+
+  /* Callouts */
+  .pin-callout {
+    background: var(--surface-2); border: 1px solid var(--border-bright);
+    border-left: 3px solid var(--volt); border-radius: var(--radius-sm);
+    padding: 12px 14px; margin-top: 10px;
+  }
+  .pin-callout.opp-accent { border-left-color: var(--coral); }
+  .pin-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+  .pin-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+  .ts-pill {
+    font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums;
+    background: rgba(255,255,255,0.08); color: var(--volt);
+    padding: 3px 8px; border-radius: 6px; text-decoration: none;
+  }
+  .pin-desc { font-size: 12.5px; line-height: 1.45; color: #CBD5E1; margin: 0; }
+
+  /* Rally Duration Bar */
+  .stacked-bar {
+    display: flex; height: 24px; border-radius: 8px; overflow: hidden; margin: 8px 0 10px;
+    font-size: 10.5px; font-weight: 900; color: #080A0F;
+  }
+  .sb-seg { display: flex; align-items: center; justify-content: center; }
+
+  /* Metric Pills & KPIs */
+  .pill-scroll {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .pill-scroll::-webkit-scrollbar { display: none; }
+  .metric-pill {
+    flex-shrink: 0; background: var(--surface-2); border: 1px solid var(--border);
+    color: var(--muted); padding: 7px 12px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .metric-pill.active { background: var(--volt); color: #080A0F; border-color: var(--volt); }
+
+  .kpi-box {
+    background: var(--surface-solid); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 11px; text-align: center;
+  }
+  .kpi-val { font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .kpi-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 3px; }
+
+  .prog-track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 10px 0 6px; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--volt)); border-radius: 999px; }
+
+  /* Ledger Rows */
+  .ledger-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+  }
+  .ledger-row:last-child { border-bottom: none; }
+  .ledger-main { font-size: 13.5px; font-weight: 700; color: var(--text); }
+  .ledger-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  /* Share Card Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(4, 6, 10, 0.86); backdrop-filter: blur(12px);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .share-card-shell {
+    width: 100%; max-width: 390px;
+    background: linear-gradient(160deg, #111827 0%, #080A0F 100%);
+    border: 1.5px solid var(--volt); border-radius: 24px;
+    padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    max-height: 92vh; overflow-y: auto;
+  }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+    background: rgba(12, 15, 23, 0.94);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  }
+  .bottom-nav-inner {
+    max-width: 640px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  }
+  .nav-tab {
+    background: transparent; border: none; color: var(--dim);
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 6px 4px; border-radius: 10px; cursor: pointer;
+    font-size: 10px; font-weight: 700;
+  }
+  .nav-tab svg { width: 20px; height: 20px; stroke-width: 2; }
+  .nav-tab.active { color: var(--volt); }
+
+  .serve-legend { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 10px; font-size: 11px; color: var(--muted); }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .empty-state { text-align: center; padding: 20px 14px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .rematch-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  .rematch-table th { text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  .rematch-table td { padding: 9px 6px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  .delta-pos { color: var(--emerald); font-weight: 800; }
+  .delta-neg { color: var(--coral); font-weight: 800; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-row">
+    <div class="brand">
+      <span class="brand-kicker">Ahana // Scouting Hub</span>
+      <span class="brand-title">Match Intelligence</span>
+    </div>
+    <div class="header-actions">
+      <div class="mode-toggle" id="modeToggle">
+        <button class="mode-btn" data-mode="player">Player</button>
+        <button class="mode-btn" data-mode="coach">Coach</button>
+      </div>
+      <a class="nav-link-btn" href="./index.html">Court Lab ↗</a>
+    </div>
+  </div>
+</header>
+
+<div class="trust-bar" id="globalTrustBar"></div>
+
+<main class="container">
+
+  <!-- TAB 1: PRE-MATCH SCOUT -->
+  <section id="tab-scout" class="tab-panel active">
+    <div class="select-wrap">
+      <label class="select-label" for="scoutOpponentSelect">Select Opponent for Pre-Match Dossier</label>
+      <select id="scoutOpponentSelect" class="modern-select"></select>
+      <span class="select-arrow">▼</span>
+    </div>
+    <div id="scoutContent"></div>
+  </section>
+
+  <!-- TAB 2: 3-LAYER HEAT MAPS & RADAR -->
+  <section id="tab-heatmaps" class="tab-panel">
+    <div class="select-wrap">
+      <label class="select-label" for="matchSelect">Select Analyzed Match</label>
+      <select id="matchSelect" class="modern-select"></select>
+      <span class="select-arrow">▼</span>
+    </div>
+
+    <div class="seg-control" id="layerSeg">
+      <button class="seg-btn active" data-layer="movement">1. Movement</button>
+      <button class="seg-btn" data-layer="striking">2. Striking</button>
+      <button class="seg-btn" data-layer="serves">3. Serves</button>
+      <button class="seg-btn" data-layer="radar">4. Radar</button>
+    </div>
+
+    <div id="heatmapStage"></div>
+    <div id="coachDiagnostics"></div>
+  </section>
+
+  <!-- TAB 3: PROGRESS, PBs & REMATCHES -->
+  <section id="tab-progress" class="tab-panel">
+    <div class="card" id="clubLockerCard"></div>
+    <div class="card" id="badgesCard"></div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Season Longitudinal Trend</span>
+        <span id="matchCountBadge" class="badge volt">1 Match</span>
+      </div>
+      <div class="pill-scroll" id="trendMetricPills"></div>
+      <div id="trendChartWrap"></div>
+      <div class="grid-3" id="trendKpis" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Repeat Opponent Rematch Diff</span>
+        <span class="badge cyan">Ahana & Opponent</span>
+      </div>
+      <div id="rematchContent"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: CLUB LOCKER & SCHEDULE -->
+  <section id="tab-log" class="tab-panel">
+    <div class="card">
+      <div class="card-title">
+        <span>Video-Analyzed Matches</span>
+        <span class="badge emerald" id="logCountBadge">1 Logged</span>
+      </div>
+      <div id="matchLogList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Club Locker Milestones & History</span>
+        <span class="badge volt">US Squash</span>
+      </div>
+      <div id="milestonesList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Deerfield Varsity 2026–27 Schedule</span>
+        <span class="badge">Coach Rich Calhoun</span>
+      </div>
+      <div id="scheduleList"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ONE-TAP SHARE PRE-MATCH CARD MODAL -->
+<div class="modal-backdrop" id="shareModal" onclick="if(event.target===this) closeShareModal()">
+  <div class="share-card-shell" id="shareCardBody"></div>
+</div>
+
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="nav-tab active" data-tab="scout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+      <span>Pre-Match</span>
+    </button>
+    <button class="nav-tab" data-tab="heatmaps">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="4" y1="11" x2="20" y2="11"/><line x1="12" y1="11" x2="12" y2="21"/></svg>
+      <span>Heat Maps</span>
+    </button>
+    <button class="nav-tab" data-tab="progress">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>
+      <span>Progress</span>
+    </button>
+    <button class="nav-tab" data-tab="log">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>Club Locker</span>
+    </button>
+  </div>
+</nav>
+
+<script id="fallback-data" type="application/json">
+{
+  "schema_version": "2.0",
+  "player_profile": {
+    "name": "Ahana Bhansali",
+    "team": "Deerfield Academy Girls Varsity '30",
+    "coach": "Rich Calhoun",
+    "hometown": "New York, NY",
+    "club_locker": {
+      "current_rating": 4.4,
+      "target_rating": 4.8,
+      "verified_date": "2026-12-13",
+      "ranking_update_schedule": "Overnight Tuesday to Wednesday (US Squash)",
+      "recent_milestones": [
+        {
+          "date": "2026-12-05",
+          "event": "Deerfield Varsity @ Hotchkiss School",
+          "note": "Team: 5-2 Win vs Berkshire, 0-7 Loss vs Hotchkiss. Played Eloise Oakley (5.29)."
+        },
+        {
+          "date": "2026-12-02",
+          "event": "GU15 Gold Squash Tigers (Princeton, NJ)",
+          "note": "Official US Squash points posted to Club Locker following successful injury-withdrawal appeal."
+        },
+        {
+          "date": "2026-01-18",
+          "event": "Northeast Regional Gold (Rye, NY)",
+          "note": "Competed at 4.10 rating against Zahra Khan and Emma Hesselsweet."
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-12-13",
+  "matches": [
+    {
+      "match_id": "2026-12-05-eloise-oakley",
+      "date": "2026-12-05",
+      "venue": "Hotchkiss School (Salisbury, CT)",
+      "event": "NEPSAC Girls Varsity Squash",
+      "video_url": "",
+      "data_verification": {
+        "attire_confirmed": true,
+        "ahana_attire": "White dress",
+        "opponent_attire": "Navy dress",
+        "camera_angle": "Back-wall glass (5-6 ft height) \u2014 body-kinematics & zone telemetry",
+        "rating_verified_date": "2026-12-13"
+      },
+      "opponent": {
+        "name": "Eloise Oakley",
+        "team": "Hotchkiss School '27",
+        "rating": 5.29,
+        "handedness": "Right",
+        "hometown": "Brooklyn, NY",
+        "club_locker_notes": "US Squash GU17 Avg. Points ~1989.38; Hotchkiss Varsity (2025-26 High School Nationals runner-up)."
+      },
+      "result": {
+        "status": "Loss",
+        "score": "Varsity Match (Team 0-7)"
+      },
+      "attire": {
+        "ahana": "White dress",
+        "opponent": "Navy dress"
+      },
+      "metrics": {
+        "ahana": {
+          "t_zone_pct": 18,
+          "back_court_pct": 54,
+          "front_court_pct": 12,
+          "mid_perimeter_pct": 16,
+          "volley_rate_pct": 14,
+          "serve_tightness_10": 5.5,
+          "lunge_stability_10": 5.0,
+          "length_depth_10": 5.8
+        },
+        "opponent": {
+          "t_zone_pct": 52,
+          "back_court_pct": 21,
+          "front_court_pct": 15,
+          "mid_perimeter_pct": 12,
+          "volley_rate_pct": 46,
+          "serve_tightness_10": 8.2,
+          "lunge_stability_10": 8.5,
+          "length_depth_10": 8.4
+        }
+      },
+      "fatigue_split": {
+        "early_label": "Early Match (0:00\u20135:30)",
+        "late_label": "Late Match (5:30\u201311:30)",
+        "ahana_t_zone_early": 22,
+        "ahana_t_zone_late": 14,
+        "ahana_lunge_early": 5.8,
+        "ahana_lunge_late": 4.2,
+        "takeaway": "Aerobic endurance stayed strong past 11 mins, but lunge posture and T-recovery dipped in the second half as chest-fold fatigue set in."
+      },
+      "rally_duration_profile": {
+        "short_under_5s_pct": 38,
+        "medium_5_to_15s_pct": 42,
+        "long_over_15s_pct": 20,
+        "insight": "Nearly 4 in 10 rallies ended within 5 seconds on serve/return pressure. Extending rallies past 10 seconds neutralizes Eloise's early-volley edge."
+      },
+      "movement_heat_points": {
+        "ahana": [
+          {
+            "x": 20,
+            "y": 82,
+            "intensity": 0.95
+          },
+          {
+            "x": 80,
+            "y": 80,
+            "intensity": 0.9
+          },
+          {
+            "x": 50,
+            "y": 76,
+            "intensity": 0.72
+          },
+          {
+            "x": 18,
+            "y": 60,
+            "intensity": 0.65
+          },
+          {
+            "x": 82,
+            "y": 58,
+            "intensity": 0.62
+          },
+          {
+            "x": 22,
+            "y": 24,
+            "intensity": 0.48
+          },
+          {
+            "x": 78,
+            "y": 26,
+            "intensity": 0.45
+          },
+          {
+            "x": 50,
+            "y": 55,
+            "intensity": 0.3
+          }
+        ],
+        "opponent": [
+          {
+            "x": 50,
+            "y": 52,
+            "intensity": 1.0
+          },
+          {
+            "x": 48,
+            "y": 46,
+            "intensity": 0.88
+          },
+          {
+            "x": 52,
+            "y": 58,
+            "intensity": 0.8
+          },
+          {
+            "x": 24,
+            "y": 74,
+            "intensity": 0.48
+          },
+          {
+            "x": 76,
+            "y": 72,
+            "intensity": 0.46
+          },
+          {
+            "x": 24,
+            "y": 26,
+            "intensity": 0.5
+          },
+          {
+            "x": 76,
+            "y": 28,
+            "intensity": 0.48
+          }
+        ]
+      },
+      "striking_zones": {
+        "ahana": [
+          {
+            "pin": 1,
+            "x": 20,
+            "y": 83,
+            "timestamp": "00:33",
+            "tag_type": "fix",
+            "label": "Deep Backhand Lunge Collapse",
+            "insight": "Racquet head drops below wrist between shots; chest folds over front knee on deep retrievals, costing ~0.5s on recovery back to the T."
+          },
+          {
+            "pin": 2,
+            "x": 80,
+            "y": 76,
+            "timestamp": "05:31",
+            "tag_type": "fix",
+            "label": "Flat Mid-Pace Exit Drive",
+            "insight": "Under pressure from the deep forehand corner, flat medium-pace drives come off the side wall into the middle third where Eloise steps in to volley."
+          },
+          {
+            "pin": 3,
+            "x": 78,
+            "y": 25,
+            "timestamp": "11:01",
+            "tag_type": "highlight",
+            "label": "Late-Match Retrieval Grit",
+            "insight": "Still chasing down front-right drops past the 11-minute mark. Keeping chest upright on the lunge will turn these saves into instant T-recoveries."
+          }
+        ],
+        "opponent": [
+          {
+            "pin": 1,
+            "x": 50,
+            "y": 48,
+            "timestamp": "00:16",
+            "tag_type": "scout",
+            "label": "High-Racquet T-Zone Fortress",
+            "insight": "Holds racquet cocked at chest-to-shoulder height before moving; cuts off loose cross-courts and medium-pace drives early on the volley."
+          },
+          {
+            "pin": 2,
+            "x": 28,
+            "y": 44,
+            "timestamp": "05:32",
+            "tag_type": "scout",
+            "label": "Attacking Backhand Volley Intercept",
+            "insight": "Steps forward off the T to take Ahana's waist-high drives before they bounce, robbing Ahana of recovery time and pinning her behind the service box."
+          },
+          {
+            "pin": 3,
+            "x": 72,
+            "y": 42,
+            "timestamp": "10:57",
+            "tag_type": "scout",
+            "label": "Early Third-Ball Punish",
+            "insight": "Immediately steps into short service returns on the forehand side, driving hard and tight to force defensive scrambles."
+          }
+        ]
+      },
+      "serve_targets": {
+        "right_box_to_backhand": {
+          "ahana": [
+            {
+              "x": 34,
+              "y": 44,
+              "type": "hard",
+              "note": "Medium-pace serve landing mid-height; occasionally bounces off side wall into Eloise's volley strike zone."
+            },
+            {
+              "x": 28,
+              "y": 36,
+              "type": "lob",
+              "note": "Better height when lifted higher toward the backhand corner, pushing Eloise deeper."
+            },
+            {
+              "x": 38,
+              "y": 48,
+              "type": "body",
+              "note": "Slightly too central on the front wall, allowing an early step-in return."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 22,
+              "y": 38,
+              "type": "hard",
+              "note": "Paced serve aimed tight to the left side wall; punishes an upright, narrow return stance."
+            },
+            {
+              "x": 20,
+              "y": 28,
+              "type": "lob",
+              "note": "High lob serve dying into the back-left nick, forcing Ahana onto her back foot."
+            },
+            {
+              "x": 26,
+              "y": 42,
+              "type": "hard",
+              "note": "Heavy pace straight at the backhand hip, rushing Ahana's backswing."
+            }
+          ]
+        },
+        "left_box_to_forehand": {
+          "ahana": [
+            {
+              "x": 68,
+              "y": 45,
+              "type": "hard",
+              "note": "Crosses too close to the middle of the front wall, letting Eloise attack on the forehand volley."
+            },
+            {
+              "x": 76,
+              "y": 34,
+              "type": "lob",
+              "note": "High forehand-side lob creates much better depth and buys time to settle on the T."
+            },
+            {
+              "x": 72,
+              "y": 42,
+              "type": "hard",
+              "note": "Consistent contact, needs 2 feet more height to clear Eloise's volley reach."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 79,
+              "y": 36,
+              "type": "hard",
+              "note": "Driven high and tight to the right wall, pinning Ahana deep in the forehand corner."
+            },
+            {
+              "x": 82,
+              "y": 29,
+              "type": "lob",
+              "note": "High-arcing serve that clips the side wall late and dies behind the service box."
+            },
+            {
+              "x": 74,
+              "y": 40,
+              "type": "body",
+              "note": "Quick body serve jamming Ahana's forehand prep when she stands square."
+            }
+          ]
+        }
+      },
+      "tactical_summary": {
+        "movement_insight": "Eloise owned 52% of the match on the T-Zone, forcing Ahana into a 54% back-court perimeter U-shape. Closing the half-second recovery pause after back-corner shots is Ahana's #1 lever.",
+        "striking_insight": "Ahana's fitness matched Eloise past the 11-minute mark, but dropping the racquet head between shots and folding her chest on deep lunges cost her early contact and volley chances.",
+        "serve_return_insight": "Standing tall and square on return let Eloise's paced serves jam Ahana into back-foot lunges. A wider, lower, side-angled stance + higher defensive lobs immediately flips third-ball pressure."
+      },
+      "pre_match_plan": {
+        "confidence_cue": "Your fitness hangs with 5.2+ players past 11 minutes \u2014 win the first half-second on the T and the rally is yours.",
+        "opponent_strengths": [
+          "Camped on the T (52%) with a permanently cocked high racquet \u2014 punishes any flat, waist-high ball.",
+          "Steps forward aggressively to volley service returns and medium-pace drives (46% volley rate).",
+          "Driven serves from both boxes aimed tight to the side wall to rush upright receivers."
+        ],
+        "opponent_vulnerabilities": [
+          "High, slow straight lobs over her volley reach force her off the T into the back corners.",
+          "When forced to turn in the deep back corners, her pace drops and opens mid-court volley windows.",
+          "Long rallies past 10+ seconds test her patience if Ahana refuses to feed loose mid-court balls."
+        ],
+        "three_keys_for_ahana": [
+          "Racquet Head High Always: Never drop the racquet below wrist height between shots \u2014 unlocks your volley.",
+          "Low & Side-On Return Stance: Widen your base, drop your hips, and step forward to cut off her serve early.",
+          "Lift High Under Pressure: Swap flat escape drives for slow, high lobs into the back corners to buy 1.5s to reclaim the T."
+        ],
+        "between_games_cues": [
+          "RACQUET UP \u2014 above wrist before you split-step",
+          "HIGH LOB OUT \u2014 clear her volley when pinned deep",
+          "CHEST TALL \u2014 explode out of every corner lunge"
+        ],
+        "court_lab_links": [
+          {
+            "focus": "T-Zone Ownership (18% \u2192 30%)",
+            "drill": "Ghost AI \u2014 6-Corner Racquet-Up Pace",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Volley Rate (14% \u2192 25%)",
+            "drill": "Solo 30 \u2014 100 Continuous Volleys",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Lunge Stability (5.0 \u2192 7.5)",
+            "drill": "Gym 30 \u2014 Upright Split Squats & Skater Bounds",
+            "url": "./index.html"
+          }
+        ]
+      }
+    }
+  ],
+  "club_locker_watchlist": [
+    {
+      "name": "Emma Hesselsweet",
+      "division": "GU15 / Regional Gold",
+      "last_played": "2026-01-18",
+      "events": [
+        "Northeast Regional Gold (Rye, NY - Jan 2026)",
+        "U.S. Junior Open (GU13 - Dec 2024)"
+      ],
+      "status": "Club Locker History \u2014 Upload next match video to unlock 3-layer heat maps."
+    },
+    {
+      "name": "Zahra Khan",
+      "division": "GU15 / Regional Gold",
+      "last_played": "2026-01-18",
+      "events": [
+        "Northeast Regional Gold (Rye, NY - Jan 2026)"
+      ],
+      "status": "Club Locker History \u2014 Upload next match video to unlock 3-layer heat maps."
+    },
+    {
+      "name": "Sloan Vassal",
+      "division": "GU15 Gold",
+      "last_played": "2026-01-01",
+      "events": [
+        "US Squash Gold Division"
+      ],
+      "status": "Club Locker History \u2014 Upload next match video to unlock 3-layer heat maps."
+    },
+    {
+      "name": "Kyra Kaul",
+      "division": "GU15 Gold",
+      "last_played": "2026-01-01",
+      "events": [
+        "US Squash Gold Division"
+      ],
+      "status": "Club Locker History \u2014 Upload next match video to unlock 3-layer heat maps."
+    }
+  ],
+  "season_schedule_2026_27": [
+    {
+      "date": "2026-12-05",
+      "opponent": "Berkshire School",
+      "location": "Away (@ Hotchkiss)",
+      "result": "Win 5-2"
+    },
+    {
+      "date": "2026-12-05",
+      "opponent": "Hotchkiss School",
+      "location": "Away",
+      "result": "Loss 0-7"
+    },
+    {
+      "date": "2026-12-09",
+      "opponent": "Milton Academy",
+      "location": "Away",
+      "result": "Win 6-1"
+    },
+    {
+      "date": "2026-12-12",
+      "opponent": "Groton School",
+      "location": "Away",
+      "result": "Completed"
+    },
+    {
+      "date": "2026-12-16",
+      "opponent": "Groton School",
+      "location": "Home (3:45 PM)",
+      "result": "Upcoming"
+    }
+  ]
+}
+</script>
+
+<script>
+const STATE = {
+  data: null,
+  mode: localStorage.getItem("ahana_scout_mode") || "player", // player | coach
+  selectedMatchIdx: 0,
+  activeLayer: "movement",
+  movementMode: "thermal",
+  serveSide: "right_box_to_backhand",
+  selectedPinAhana: 0,
+  selectedPinOpp: 0,
+  selectedServeNote: null,
+  trendMetric: "t_zone_pct"
+};
+
+const TREND_METRICS = [
+  { key: "t_zone_pct", label: "T-Zone %", unit: "%", higherBetter: true, max: 100 },
+  { key: "back_court_pct", label: "Back-Court Trap %", unit: "%", higherBetter: false, max: 100 },
+  { key: "volley_rate_pct", label: "Volley Rate %", unit: "%", higherBetter: true, max: 100 },
+  { key: "serve_tightness_10", label: "Serve Tightness", unit: "/10", higherBetter: true, max: 10 },
+  { key: "lunge_stability_10", label: "Lunge Stability", unit: "/10", higherBetter: true, max: 10 },
+  { key: "length_depth_10", label: "Length Depth", unit: "/10", higherBetter: true, max: 10 }
+];
+
+async function init() {
+  try {
+    const res = await fetch("./matches.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("fetch failed");
+    STATE.data = await res.json();
+  } catch (e) {
+    STATE.data = JSON.parse(document.getElementById("fallback-data").textContent);
+  }
+  STATE.data.matches.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  wireControls();
+  renderAll();
+}
+
+function wireControls() {
+  document.querySelectorAll(".nav-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  document.querySelectorAll("#modeToggle .mode-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      STATE.mode = btn.dataset.mode;
+      localStorage.setItem("ahana_scout_mode", STATE.mode);
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll("#layerSeg .seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#layerSeg .seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      STATE.activeLayer = btn.dataset.layer;
+      renderHeatmapStage();
+    });
+  });
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeToggle .mode-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.mode === STATE.mode);
+  });
+  renderTrustStrip();
+  populateScoutSelect();
+  populateMatchSelect();
+  renderScoutView();
+  renderHeatmapStage();
+  renderProgressTab();
+  renderLogTab();
+}
+
+function renderTrustStrip() {
+  const cl = STATE.data.player_profile?.club_locker;
+  const m = STATE.data.matches[STATE.selectedMatchIdx] || STATE.data.matches[0];
+  const ver = m?.data_verification;
+  document.getElementById("globalTrustBar").innerHTML = `
+    <div class="trust-strip">
+      <span class="trust-item"><span class="trust-dot"></span>CL Rating: <strong style="color:var(--volt);">${cl?.current_rating?.toFixed(2) || "4.40"}</strong> (Verified ${cl?.verified_date || "2026-12-13"})</span>
+      ${ver?.attire_confirmed ? `<span class="trust-item">✓ Attire Confirmed: <strong>Ahana (${ver.ahana_attire})</strong> vs ${m.opponent.name.split(" ")[0]} (${ver.opponent_attire})</span>` : ""}
+      <span class="trust-item" style="color:var(--muted);">${STATE.mode === "player" ? "Player Mode — Confidence & Cues" : "Coach Mode — Full Kinematics & Splits"}</span>
+    </div>
+  `;
+}
+
+/* ---------------- TAB 1: PRE-MATCH SCOUT ---------------- */
+function populateScoutSelect() {
+  const sel = document.getElementById("scoutOpponentSelect");
+  const prevVal = sel.value;
+  sel.innerHTML = "";
+  const seen = new Set();
+  const og1 = document.createElement("optgroup");
+  og1.label = "Full Video Scouting Dossiers";
+  STATE.data.matches.forEach((m, idx) => {
+    if (!seen.has(m.opponent.name)) {
+      seen.add(m.opponent.name);
+      const opt = document.createElement("option");
+      opt.value = "match:" + idx;
+      opt.textContent = `${m.opponent.name} (${m.opponent.rating || "N/A"}) — ${m.opponent.team}`;
+      og1.appendChild(opt);
+    }
+  });
+  sel.appendChild(og1);
+
+  if (STATE.data.club_locker_watchlist?.length) {
+    const og2 = document.createElement("optgroup");
+    og2.label = "Club Locker Watchlist (Awaiting Video)";
+    STATE.data.club_locker_watchlist.forEach((w, idx) => {
+      if (!seen.has(w.name)) {
+        const opt = document.createElement("option");
+        opt.value = "watch:" + idx;
+        opt.textContent = `${w.name} — ${w.division}`;
+        og2.appendChild(opt);
+      }
+    });
+    sel.appendChild(og2);
+  }
+  if (prevVal) sel.value = prevVal;
+  sel.onchange = () => renderScoutView();
+}
+
+function renderScoutView() {
+  const val = document.getElementById("scoutOpponentSelect").value;
+  const wrap = document.getElementById("scoutContent");
+  if (!val) return;
+
+  if (val.startsWith("watch:")) {
+    const w = STATE.data.club_locker_watchlist[parseInt(val.split(":")[1], 10)];
+    wrap.innerHTML = `
+      <div class="card">
+        <div class="opp-hero">
+          <div>
+            <h2 class="opp-name">${w.name}</h2>
+            <div class="opp-sub">${w.division}</div>
+            <div class="badge-row">
+              <span class="badge cyan">Club Locker History</span>
+              <span class="badge">Last Played: ${w.last_played}</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-title">Recorded Club Locker Events</div>
+        <ul class="scout-list emerald">${w.events.map(ev => `<li>${ev}</li>`).join("")}</ul>
+        <div style="margin-top:14px; padding:12px; border-radius:12px; background:var(--surface-2); font-size:12.5px; color:var(--muted);">
+          <strong style="color:var(--volt);">Ready for Video Telemetry:</strong> ${w.status}
+        </div>
+      </div>`;
+    return;
+  }
+
+  const mIdx = parseInt(val.split(":")[1], 10);
+  const m = STATE.data.matches[mIdx];
+  const ahanaRating = STATE.data.player_profile?.club_locker?.current_rating || 4.40;
+  const ratingGap = m.opponent.rating ? (m.opponent.rating - ahanaRating).toFixed(2) : null;
+  const isPlayer = STATE.mode === "player";
+
+  const betweenGamesHtml = `
+    <div class="between-games-card">
+      <div class="card-title" style="color:var(--volt); margin-bottom:12px;">
+        <span>90-Second Between-Games Card</span>
+        <span class="badge volt">COURT-SIDE</span>
+      </div>
+      ${(m.pre_match_plan.between_games_cues || []).map(c => `<div class="bg-cue">${c}</div>`).join("")}
+    </div>`;
+
+  const courtLabHtml = `
+    <div class="card">
+      <div class="card-title"><span>Closed-Loop Drill Prescription</span><span class="badge volt">Court Lab Sync</span></div>
+      ${(m.pre_match_plan.court_lab_links || []).map(l => `
+        <div class="ledger-row">
+          <div>
+            <div class="ledger-main">${l.focus}</div>
+            <div class="ledger-sub">${l.drill}</div>
+          </div>
+          <a class="mini-btn" href="${l.url}">Train →</a>
+        </div>
+      `).join("")}
+    </div>`;
+
+  wrap.innerHTML = `
+    <div class="card">
+      <div class="opp-hero">
+        <div>
+          <h2 class="opp-name">${m.opponent.name}</h2>
+          <div class="opp-sub">${m.opponent.team} • ${m.opponent.handedness}-Handed</div>
+          <div class="badge-row">
+            <span class="badge volt">Rating: ${m.opponent.rating ?? "TBD"}</span>
+            ${ratingGap !== null ? `<span class="badge coral">${ratingGap > 0 ? "+" : ""}${ratingGap} vs Ahana (${ahanaRating.toFixed(2)})</span>` : ""}
+            <span class="badge emerald">✓ Verified Attire</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="action-btn" onclick="openShareModal(${mIdx})">Share Card</button>
+          <button class="mini-btn" onclick="jumpToMatch(${mIdx})">Heat Maps →</button>
+        </div>
+      </div>
+
+      ${isPlayer && m.pre_match_plan.confidence_cue ? `<div class="confidence-banner">⚡ ${m.pre_match_plan.confidence_cue}</div>` : ""}
+
+      <div class="card-title"><span>3-Key Pre-Match Game Plan</span><span style="color:var(--volt);">READ BEFORE WARM-UP</span></div>
+      ${m.pre_match_plan.three_keys_for_ahana.map((k, i) => `
+        <div class="key-item">
+          <div class="key-num">${i + 1}</div>
+          <div class="key-text">${k}</div>
+        </div>
+      `).join("")}
+    </div>
+
+    ${isPlayer ? betweenGamesHtml : ""}
+
+    ${!isPlayer ? `
+      <div class="card">
+        <div class="card-title"><span>5-Axis Matchup Radar</span><span class="badge">Ahana vs ${m.opponent.name.split(" ")[0]}</span></div>
+        ${buildRadarSVG(m)}
+      </div>
+    ` : ""}
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title" style="color:var(--coral);">Weapons to Neutralize</div>
+        <ul class="scout-list coral">${m.pre_match_plan.opponent_strengths.map(s => `<li>${s}</li>`).join("")}</ul>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--emerald);">Vulnerabilities to Exploit</div>
+        <ul class="scout-list emerald">${m.pre_match_plan.opponent_vulnerabilities.map(v => `<li>${v}</li>`).join("")}</ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Serve Zones to Expect from ${m.opponent.name.split(" ")[0]}</span>
+        <span class="badge coral">Zone Map</span>
+      </div>
+      <div class="grid-2-always">
+        <div>
+          <div style="font-size:11px; font-weight:800; color:var(--muted); text-align:center; margin-bottom:6px;">Right Box → Backhand</div>
+          ${buildFrontWallSVG(m.serve_targets.right_box_to_backhand.opponent, "opp", true)}
+        </div>
+        <div>
+          <div style="font-size:11px; font-weight:800; color:var(--muted); text-align:center; margin-bottom:6px;">Left Box → Forehand</div>
+          ${buildFrontWallSVG(m.serve_targets.left_box_to_forehand.opponent, "opp", true)}
+        </div>
+      </div>
+      <div class="serve-legend">
+        <span class="legend-item"><span class="legend-dot" style="background:var(--coral);"></span>Hard Drive</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--cyan);"></span>High Lob</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--amber);"></span>Body Serve</span>
+      </div>
+    </div>
+
+    ${courtLabHtml}
+  `;
+}
+
+/* ---------------- ONE-TAP SHARE CARD MODAL ---------------- */
+function openShareModal(idx) {
+  const m = STATE.data.matches[idx];
+  const ahanaRating = STATE.data.player_profile?.club_locker?.current_rating || 4.40;
+  document.getElementById("shareCardBody").innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <span style="font-size:10px; font-weight:900; letter-spacing:0.16em; color:var(--volt); text-transform:uppercase;">PRE-MATCH LOCK-SCREEN CARD</span>
+      <button class="mini-btn" onclick="closeShareModal()">✕ Close</button>
+    </div>
+    <h2 style="margin:0; font-size:22px; font-weight:900;">vs ${m.opponent.name}</h2>
+    <div style="font-size:12px; color:var(--muted); margin:3px 0 12px;">${m.opponent.team} • Rating ${m.opponent.rating} (Ahana ${ahanaRating.toFixed(2)})</div>
+
+    <div style="font-size:10px; font-weight:800; letter-spacing:0.12em; color:var(--volt); text-transform:uppercase; margin-bottom:6px;">3 KEYS TO WIN</div>
+    ${m.pre_match_plan.three_keys_for_ahana.map((k, i) => `
+      <div class="key-item" style="padding:10px;">
+        <div class="key-num">${i + 1}</div>
+        <div class="key-text" style="font-size:12.5px;">${k}</div>
+      </div>
+    `).join("")}
+
+    <div style="font-size:10px; font-weight:800; letter-spacing:0.12em; color:var(--coral); text-transform:uppercase; margin:12px 0 6px;">EXPECT THESE SERVES</div>
+    <div class="grid-2-always">
+      <div>
+        <div style="font-size:10px; text-align:center; color:var(--muted); margin-bottom:4px;">Right Box → BH</div>
+        ${buildFrontWallSVG(m.serve_targets.right_box_to_backhand.opponent, "opp", true)}
+      </div>
+      <div>
+        <div style="font-size:10px; text-align:center; color:var(--muted); margin-bottom:4px;">Left Box → FH</div>
+        ${buildFrontWallSVG(m.serve_targets.left_box_to_forehand.opponent, "opp", true)}
+      </div>
+    </div>
+
+    <div style="margin-top:14px; display:flex; gap:8px;">
+      <button class="action-btn" style="flex:1;" onclick="copyPreMatchText(${idx}, this)">Copy Text for Coach / iMessage</button>
+    </div>
+    <div style="text-align:center; font-size:11px; color:var(--muted); margin-top:8px;">Tip: Screenshot this card to save to Ahana's iPhone Lock Screen.</div>
+  `;
+  document.getElementById("shareModal").classList.add("open");
+}
+
+function closeShareModal() {
+  document.getElementById("shareModal").classList.remove("open");
+}
+
+function copyPreMatchText(idx, btn) {
+  const m = STATE.data.matches[idx];
+  const txt = `PRE-MATCH SCOUT: Ahana vs ${m.opponent.name} (${m.opponent.rating})\n\n` +
+    `3 KEYS:\n` + m.pre_match_plan.three_keys_for_ahana.map((k,i)=>`${i+1}. ${k}`).join("\n") +
+    `\n\nBETWEEN GAMES:\n` + (m.pre_match_plan.between_games_cues||[]).map(c=>`• ${c}`).join("\n");
+  navigator.clipboard?.writeText(txt).then(() => {
+    btn.textContent = "✓ Copied!";
+    setTimeout(() => btn.textContent = "Copy Text for Coach / iMessage", 1800);
+  });
+}
+
+function jumpToMatch(idx) {
+  STATE.selectedMatchIdx = idx;
+  document.getElementById("matchSelect").value = idx;
+  STATE.selectedPinAhana = 0;
+  STATE.selectedPinOpp = 0;
+  renderTrustStrip();
+  document.querySelector('.nav-tab[data-tab="heatmaps"]').click();
+  renderHeatmapStage();
+}
+
+/* ---------------- TAB 2: HEAT MAPS & COACH DIAGNOSTICS ---------------- */
+function populateMatchSelect() {
+  const sel = document.getElementById("matchSelect");
+  sel.innerHTML = "";
+  STATE.data.matches.forEach((m, i) => {
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = `${m.date} • vs ${m.opponent.name} (${m.opponent.rating || "N/A"}) — ${m.venue}`;
+    sel.appendChild(opt);
+  });
+  sel.value = STATE.selectedMatchIdx;
+  sel.onchange = () => {
+    STATE.selectedMatchIdx = parseInt(sel.value, 10);
+    STATE.selectedPinAhana = 0;
+    STATE.selectedPinOpp = 0;
+    STATE.selectedServeNote = null;
+    renderTrustStrip();
+    renderHeatmapStage();
+  };
+}
+
+function renderHeatmapStage() {
+  const m = STATE.data.matches[STATE.selectedMatchIdx];
+  const stage = document.getElementById("heatmapStage");
+  if (!m) return;
+
+  if (STATE.activeLayer === "movement") {
+    stage.innerHTML = `
+      <div class="card">
+        <div class="card-title">
+          <span>Court Movement & Ownership</span>
+          <div style="display:flex; gap:6px;">
+            <button class="metric-pill ${STATE.movementMode === 'thermal' ? 'active' : ''}" onclick="setMoveMode('thermal')">Thermal</button>
+            <button class="metric-pill ${STATE.movementMode === 'grid' ? 'active' : ''}" onclick="setMoveMode('grid')">Zone %</button>
+          </div>
+        </div>
+        <div class="grid-2-always">
+          <div class="court-card">
+            <div class="court-header">
+              <span class="player-tag"><span class="dot-ahana"></span>Ahana</span>
+              <span class="badge volt">T: ${m.metrics.ahana.t_zone_pct}%</span>
+            </div>
+            <div class="court-svg-wrap">${buildCourtSVG("ahana", m, "movement")}</div>
+          </div>
+          <div class="court-card">
+            <div class="court-header">
+              <span class="player-tag"><span class="dot-opp"></span>${m.opponent.name.split(" ")[0]}</span>
+              <span class="badge coral">T: ${m.metrics.opponent.t_zone_pct}%</span>
+            </div>
+            <div class="court-svg-wrap">${buildCourtSVG("opponent", m, "movement")}</div>
+          </div>
+        </div>
+      </div>`;
+  } else if (STATE.activeLayer === "striking") {
+    const aPin = m.striking_zones.ahana[STATE.selectedPinAhana] || m.striking_zones.ahana[0];
+    const oPin = m.striking_zones.opponent[STATE.selectedPinOpp] || m.striking_zones.opponent[0];
+    stage.innerHTML = `
+      <div class="card">
+        <div class="card-title">
+          <span>Striking Zones & Tagged Clips (Tap 1–3)</span>
+          <span class="badge">Volley: ${m.metrics.ahana.volley_rate_pct}% vs ${m.metrics.opponent.volley_rate_pct}%</span>
+        </div>
+        <div class="grid-2-always">
+          <div class="court-card">
+            <div class="court-header">
+              <span class="player-tag"><span class="dot-ahana"></span>Ahana</span>
+              <span class="badge volt">Volley ${m.metrics.ahana.volley_rate_pct}%</span>
+            </div>
+            <div class="court-svg-wrap">${buildCourtSVG("ahana", m, "striking")}</div>
+          </div>
+          <div class="court-card">
+            <div class="court-header">
+              <span class="player-tag"><span class="dot-opp"></span>${m.opponent.name.split(" ")[0]}</span>
+              <span class="badge coral">Volley ${m.metrics.opponent.volley_rate_pct}%</span>
+            </div>
+            <div class="court-svg-wrap">${buildCourtSVG("opponent", m, "striking")}</div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="pin-callout">
+            <div class="pin-meta">
+              <span class="pin-title">${aPin.tag_type === 'highlight' ? '★ ' : ''}Ahana #${aPin.pin} — ${aPin.label}</span>
+              ${renderTimestampChip(m.video_url, aPin.timestamp)}
+            </div>
+            <p class="pin-desc">${aPin.insight}</p>
+          </div>
+          <div class="pin-callout opp-accent">
+            <div class="pin-meta">
+              <span class="pin-title">${m.opponent.name.split(" ")[0]} #${oPin.pin} — ${oPin.label}</span>
+              ${renderTimestampChip(m.video_url, oPin.timestamp)}
+            </div>
+            <p class="pin-desc">${oPin.insight}</p>
+          </div>
+        </div>
+      </div>`;
+  } else if (STATE.activeLayer === "serves") {
+    const sideData = m.serve_targets[STATE.serveSide];
+    stage.innerHTML = `
+      <div class="card">
+        <div class="card-title"><span>Front-Wall Serve Zones (Tactical Placement)</span><span class="badge">Tap Any Dot</span></div>
+        <div class="seg-control">
+          <button class="seg-btn ${STATE.serveSide === 'right_box_to_backhand' ? 'active' : ''}" onclick="setServeSide('right_box_to_backhand')">From Right Box (→ BH)</button>
+          <button class="seg-btn ${STATE.serveSide === 'left_box_to_forehand' ? 'active' : ''}" onclick="setServeSide('left_box_to_forehand')">From Left Box (→ FH)</button>
+        </div>
+        <div class="grid-2-always">
+          <div class="court-card">
+            <div class="court-header">
+              <span class="player-tag"><span class="dot-ahana"></span>Ahana Serves</span>
+              <span class="badge volt">${m.metrics.ahana.serve_tightness_10}/10</span>
+            </div>
+            ${buildFrontWallSVG(sideData.ahana, "ahana", false)}
+          </div>
+          <div class="court-card">
+            <div class="court-header">
+              <span class="player-tag"><span class="dot-opp"></span>${m.opponent.name.split(" ")[0]} Serves</span>
+              <span class="badge coral">${m.metrics.opponent.serve_tightness_10}/10</span>
+            </div>
+            ${buildFrontWallSVG(sideData.opponent, "opp", false)}
+          </div>
+        </div>
+        <div class="serve-legend">
+          <span class="legend-item"><span class="legend-dot" style="background:var(--coral);"></span>Hard Drive</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--cyan);"></span>High Lob</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--amber);"></span>Body Serve</span>
+        </div>
+        <div class="pin-callout" style="margin-top:12px;">
+          <div class="pin-title">${STATE.selectedServeNote ? STATE.selectedServeNote.title : "Tap any serve dot above to inspect placement"}</div>
+          <p class="pin-desc">${STATE.selectedServeNote ? STATE.selectedServeNote.note : "Inferred from server swing trajectory and receiver contact zone from back-wall footage."}</p>
+        </div>
+      </div>`;
+  } else {
+    stage.innerHTML = `
+      <div class="card">
+        <div class="card-title"><span>5-Axis Matchup Radar</span><span class="badge volt">Normalized 0–100 Scale</span></div>
+        ${buildRadarSVG(m)}
+      </div>`;
+  }
+
+  // High-confidence diagnostics (Fatigue Split + Rally Duration + Tactical Strip)
+  const f = m.fatigue_split;
+  const r = m.rally_duration_profile;
+  const isCoach = STATE.mode === "coach";
+  document.getElementById("coachDiagnostics").innerHTML = `
+    ${isCoach && f && r ? `
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span>Early vs. Late Fatigue Split</span><span class="badge amber">High-Confidence Kinematics</span></div>
+          <div class="grid-2-always" style="margin-bottom:8px;">
+            <div class="kpi-box">
+              <div class="kpi-val" style="color:var(--volt);">${f.ahana_t_zone_early}% → ${f.ahana_t_zone_late}%</div>
+              <div class="kpi-lbl">T-Zone (Early → Late)</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" style="color:var(--cyan);">${f.ahana_lunge_early} → ${f.ahana_lunge_late}</div>
+              <div class="kpi-lbl">Lunge Stability (/10)</div>
+            </div>
+          </div>
+          <div style="font-size:12px; color:#CBD5E1; line-height:1.45;">${f.takeaway}</div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Rally Duration Profile</span><span class="badge cyan">Clock-Timed</span></div>
+          <div class="stacked-bar">
+            <div class="sb-seg" style="width:${r.short_under_5s_pct}%; background:var(--coral);">&lt;5s (${r.short_under_5s_pct}%)</div>
+            <div class="sb-seg" style="width:${r.medium_5_to_15s_pct}%; background:var(--volt);">5–15s (${r.medium_5_to_15s_pct}%)</div>
+            <div class="sb-seg" style="width:${r.long_over_15s_pct}%; background:var(--emerald);">15s+ (${r.long_over_15s_pct}%)</div>
+          </div>
+          <div style="font-size:12px; color:#CBD5E1; line-height:1.45;">${r.insight}</div>
+        </div>
+      </div>
+    ` : ""}
+
+    <div class="grid-3">
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-title" style="color:var(--volt);">Movement Impact</div>
+        <div style="font-size:12.5px; line-height:1.45; color:#CBD5E1;">${m.tactical_summary.movement_insight}</div>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-title" style="color:var(--emerald);">Striking Impact</div>
+        <div style="font-size:12.5px; line-height:1.45; color:#CBD5E1;">${m.tactical_summary.striking_insight}</div>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-title" style="color:var(--cyan);">Serve & 3rd Ball</div>
+        <div style="font-size:12.5px; line-height:1.45; color:#CBD5E1;">${m.tactical_summary.serve_return_insight}</div>
+      </div>
+    </div>
+  `;
+}
+
+function buildRadarSVG(m) {
+  const axes = [
+    { label: "T-Control", a: Math.min(100, m.metrics.ahana.t_zone_pct * 1.6), o: Math.min(100, m.metrics.opponent.t_zone_pct * 1.6) },
+    { label: "Volleying", a: Math.min(100, m.metrics.ahana.volley_rate_pct * 1.8), o: Math.min(100, m.metrics.opponent.volley_rate_pct * 1.8) },
+    { label: "Serve", a: m.metrics.ahana.serve_tightness_10 * 10, o: m.metrics.opponent.serve_tightness_10 * 10 },
+    { label: "Length", a: m.metrics.ahana.length_depth_10 * 10, o: m.metrics.opponent.length_depth_10 * 10 },
+    { label: "Lunge Bal.", a: m.metrics.ahana.lunge_stability_10 * 10, o: m.metrics.opponent.lunge_stability_10 * 10 }
+  ];
+  const cx = 170, cy = 125, R = 82;
+  const pt = (i, pct) => {
+    const ang = -Math.PI / 2 + (i * 2 * Math.PI) / axes.length;
+    const r = (pct / 100) * R;
+    return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+  };
+  const rings = [25, 50, 75, 100].map(pct => {
+    const pts = axes.map((_, i) => pt(i, pct).join(",")).join(" ");
+    return `<polygon points="${pts}" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>`;
+  }).join("");
+
+  const spokes = axes.map((ax, i) => {
+    const [x2, y2] = pt(i, 100);
+    const [lx, ly] = pt(i, 122);
+    return `
+      <line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="rgba(255,255,255,0.1)"/>
+      <text x="${lx}" y="${ly + 3}" text-anchor="middle" fill="#CBD5E1" font-size="10.5" font-weight="800">${ax.label}</text>
+    `;
+  }).join("");
+
+  const polyA = axes.map((ax, i) => pt(i, ax.a).join(",")).join(" ");
+  const polyO = axes.map((ax, i) => pt(i, ax.o).join(",")).join(" ");
+
+  return `
+    <svg viewBox="0 0 340 250" style="width:100%; max-width:380px; margin:0 auto; display:block;">
+      ${rings}
+      ${spokes}
+      <polygon points="${polyO}" fill="rgba(255,77,109,0.22)" stroke="#FF4D6D" stroke-width="2.2"/>
+      <polygon points="${polyA}" fill="rgba(200,255,0,0.24)" stroke="#C8FF00" stroke-width="2.5"/>
+    </svg>
+    <div class="serve-legend">
+      <span class="legend-item"><span class="legend-dot" style="background:var(--volt);"></span>Ahana</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--coral);"></span>${m.opponent.name}</span>
+    </div>
+  `;
+}
+
+function renderTimestampChip(videoUrl, ts) {
+  if (videoUrl && videoUrl.includes("youtu")) {
+    const parts = ts.split(":").map(Number);
+    const secs = parts.length === 2 ? parts[0] * 60 + parts[1] : 0;
+    const sep = videoUrl.includes("?") ? "&" : "?";
+    return `<a class="ts-pill" href="${videoUrl}${sep}t=${secs}s" target="_blank" rel="noopener">▶ ${ts}</a>`;
+  }
+  return `<span class="ts-pill">@ ${ts}</span>`;
+}
+
+function setMoveMode(mode) { STATE.movementMode = mode; renderHeatmapStage(); }
+function setServeSide(side) { STATE.serveSide = side; STATE.selectedServeNote = null; renderHeatmapStage(); }
+function selectPin(who, idx) { if (who === "ahana") STATE.selectedPinAhana = idx; else STATE.selectedPinOpp = idx; renderHeatmapStage(); }
+function selectServeDot(whoLabel, type, note) { STATE.selectedServeNote = { title: `${whoLabel} — ${type.toUpperCase()} Serve`, note }; renderHeatmapStage(); }
+
+function buildCourtSVG(who, match, mode) {
+  const uid = who + "-" + mode + "-" + Math.floor(Math.random()*9999);
+  const isAhana = who === "ahana";
+  const color = isAhana ? "#C8FF00" : "#FF4D6D";
+  const m = match.metrics[who];
+
+  let overlay = "";
+  if (mode === "movement") {
+    if (STATE.movementMode === "thermal") {
+      const pts = match.movement_heat_points[who] || [];
+      overlay = pts.map((p, i) => `
+        <radialGradient id="g-${uid}-${i}">
+          <stop offset="0%" stop-color="${color}" stop-opacity="${(p.intensity * 0.72).toFixed(2)}"/>
+          <stop offset="60%" stop-color="${color}" stop-opacity="${(p.intensity * 0.25).toFixed(2)}"/>
+          <stop offset="100%" stop-color="${color}" stop-opacity="0"/>
+        </radialGradient>
+        <circle cx="${p.x * 2}" cy="${p.y * 3}" r="${34 + p.intensity * 26}" fill="url(#g-${uid}-${i})"/>
+      `).join("");
+    } else {
+      overlay = `
+        <rect x="4" y="4" width="192" height="104" fill="${color}" fill-opacity="${Math.max(0.08, m.front_court_pct/100)}"/>
+        <text x="100" y="54" text-anchor="middle" fill="#F8FAFC" font-size="14" font-weight="800">${m.front_court_pct}%</text>
+        <text x="100" y="70" text-anchor="middle" fill="#94A3B8" font-size="9" font-weight="700">FRONT</text>
+        <rect x="52" y="110" width="96" height="84" rx="6" fill="${color}" fill-opacity="${Math.max(0.12, m.t_zone_pct/85)}"/>
+        <text x="100" y="150" text-anchor="middle" fill="#F8FAFC" font-size="16" font-weight="900">${m.t_zone_pct}%</text>
+        <text x="100" y="165" text-anchor="middle" fill="#E2E8F0" font-size="9" font-weight="800">T-ZONE</text>
+        <rect x="4" y="110" width="46" height="84" fill="${color}" fill-opacity="${Math.max(0.06, m.mid_perimeter_pct/100)}"/>
+        <rect x="150" y="110" width="46" height="84" fill="${color}" fill-opacity="${Math.max(0.06, m.mid_perimeter_pct/100)}"/>
+        <text x="27" y="154" text-anchor="middle" fill="#CBD5E1" font-size="10" font-weight="800">${Math.round(m.mid_perimeter_pct/2)}%</text>
+        <text x="173" y="154" text-anchor="middle" fill="#CBD5E1" font-size="10" font-weight="800">${Math.round(m.mid_perimeter_pct/2)}%</text>
+        <rect x="4" y="196" width="192" height="100" fill="${color}" fill-opacity="${Math.max(0.08, m.back_court_pct/90)}"/>
+        <text x="100" y="246" text-anchor="middle" fill="#F8FAFC" font-size="16" font-weight="900">${m.back_court_pct}%</text>
+        <text x="100" y="262" text-anchor="middle" fill="#CBD5E1" font-size="9" font-weight="700">BACK COURT</text>
+      `;
+    }
+  } else {
+    const pins = match.striking_zones[who] || [];
+    const activeIdx = isAhana ? STATE.selectedPinAhana : STATE.selectedPinOpp;
+    overlay = pins.map((p, idx) => {
+      const active = idx === activeIdx;
+      const cx = p.x * 2, cy = p.y * 3;
+      return `
+        <g style="cursor:pointer;" onclick="selectPin('${who}', ${idx})">
+          ${active ? `<circle cx="${cx}" cy="${cy}" r="22" fill="${color}" fill-opacity="0.22"/>` : ""}
+          <circle cx="${cx}" cy="${cy}" r="${active ? 14 : 11}" fill="${active ? color : '#121620'}" stroke="${color}" stroke-width="2.5"/>
+          <text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="${active ? '#080A0F' : color}" font-size="11" font-weight="900">${p.pin}</text>
+        </g>`;
+    }).join("");
+  }
+
+  return `
+    <svg class="court-svg" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="200" height="300" rx="8" fill="#0D1119" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+      <line x1="2" y1="3" x2="198" y2="3" stroke="#C8FF00" stroke-opacity="0.5" stroke-width="3"/>
+      <line x1="2" y1="165" x2="198" y2="165" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+      <line x1="100" y1="165" x2="100" y2="298" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+      <rect x="2" y="165" width="48" height="48" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+      <rect x="150" y="165" width="48" height="48" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+      <circle cx="100" cy="165" r="3" fill="rgba(255,255,255,0.45)"/>
+      ${overlay}
+    </svg>`;
+}
+
+function buildFrontWallSVG(serves, who, compact) {
+  const colorMap = { hard: "#FF4D6D", lob: "#38BDF8", body: "#FFB020" };
+  const whoLabel = who === "ahana" ? "Ahana" : "Opponent";
+  const dots = (serves || []).map(s => {
+    const cx = s.x * 2, cy = s.y * 1.4;
+    const col = colorMap[s.type] || "#C8FF00";
+    const escapedNote = (s.note || "").replace(/'/g, "\'");
+    const clickAttr = compact ? "" : `style="cursor:pointer;" onclick="selectServeDot('${whoLabel}', '${s.type}', '${escapedNote}')"`;
+    return `<g ${clickAttr}><circle cx="${cx}" cy="${cy}" r="${compact ? 7 : 9}" fill="${col}" fill-opacity="0.25"/><circle cx="${cx}" cy="${cy}" r="${compact ? 4 : 5.5}" fill="${col}" stroke="#080A0F" stroke-width="1.5"/></g>`;
+  }).join("");
+
+  return `
+    <svg class="court-svg" viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="1" width="198" height="138" rx="6" fill="#0D1119" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+      <line x1="2" y1="14" x2="198" y2="14" stroke="#FF4D6D" stroke-opacity="0.7" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="6" y="11" fill="#FF4D6D" font-size="7" font-weight="700">OUT LINE</text>
+      <line x1="2" y1="82" x2="198" y2="82" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+      <text x="6" y="79" fill="#94A3B8" font-size="7" font-weight="700">SERVICE LINE</text>
+      <line x1="100" y1="14" x2="100" y2="122" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      <rect x="2" y="122" width="196" height="16" fill="rgba(255, 77, 109, 0.14)"/>
+      <line x1="2" y1="122" x2="198" y2="122" stroke="#FF4D6D" stroke-width="2"/>
+      <text x="100" y="133" text-anchor="middle" fill="#FF4D6D" font-size="7.5" font-weight="800">TIN</text>
+      ${dots}
+    </svg>`;
+}
+
+/* ---------------- TAB 3: PROGRESS, PBs & REMATCHES ---------------- */
+function renderProgressTab() {
+  const cl = STATE.data.player_profile.club_locker;
+  const pct = Math.min(100, Math.max(8, Math.round(((cl.current_rating - 4.0) / Math.max(0.1, (cl.target_rating - 4.0))) * 100)));
+  document.getElementById("clubLockerCard").innerHTML = `
+    <div class="card-title">
+      <span>Club Locker Rating Target</span>
+      <span class="badge emerald">Goal: ${cl.target_rating.toFixed(2)}</span>
+    </div>
+    <div style="display:flex; align-items:baseline; justify-content:space-between;">
+      <div>
+        <span style="font-size:32px; font-weight:900; color:var(--volt); font-variant-numeric:tabular-nums;">${cl.current_rating.toFixed(2)}</span>
+        <span style="font-size:12px; color:var(--muted); margin-left:6px;">Verified ${cl.verified_date || "2026-12-13"}</span>
+      </div>
+      <div style="font-size:12px; font-weight:700; color:var(--emerald);">+${(cl.target_rating - cl.current_rating).toFixed(2)} to target</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" style="width:${pct}%;"></div></div>
+    <div style="font-size:11.5px; color:var(--muted);">US Squash rankings refresh: ${cl.ranking_update_schedule}.</div>
+  `;
+
+  // Process Badges & Personal Bests
+  const ms = STATE.data.matches;
+  const bestT = Math.max(...ms.map(x => x.metrics.ahana.t_zone_pct));
+  const bestVolley = Math.max(...ms.map(x => x.metrics.ahana.volley_rate_pct));
+  const bestLunge = Math.max(...ms.map(x => x.metrics.ahana.lunge_stability_10));
+  const bestServe = Math.max(...ms.map(x => x.metrics.ahana.serve_tightness_10));
+
+  const badges = [
+    { icon: "🎯", name: `T-Zone PB: ${bestT}%`, desc: bestT >= 30 ? "Unlocked 30%+ T-Owner!" : "Next Unlock: 30%+ T-Zone", unlocked: true },
+    { icon: "⚡", name: `Volley PB: ${bestVolley}%`, desc: bestVolley >= 25 ? "Unlocked Volley Hunter!" : "Next Unlock: 25%+ Volleys", unlocked: bestVolley >= 25 },
+    { icon: "🦵", name: `Lunge PB: ${bestLunge}/10`, desc: bestLunge >= 7.5 ? "Unlocked Upright Recovery!" : "Next Unlock: 7.5/10 Stability", unlocked: bestLunge >= 7.5 },
+    { icon: "🔥", name: `Serve PB: ${bestServe}/10`, desc: bestServe >= 7.5 ? "Unlocked Wall-Gluer!" : "Next Unlock: 7.5/10 Tightness", unlocked: bestServe >= 7.5 }
+  ];
+
+  document.getElementById("badgesCard").innerHTML = `
+    <div class="card-title"><span>Process Personal Bests & Unlocks</span><span class="badge volt">Win the Process</span></div>
+    <div class="pb-grid">
+      ${badges.map(b => `
+        <div class="pb-chip ${b.unlocked ? 'unlocked' : 'locked'}">
+          <span class="pb-icon">${b.icon}</span>
+          <span class="pb-name">${b.name}</span>
+          <span class="pb-desc">${b.desc}</span>
+        </div>
+      `).join("")}
+    </div>`;
+
+  document.getElementById("matchCountBadge").textContent = `${ms.length} Match${ms.length !== 1 ? "es" : ""}`;
+  document.getElementById("trendMetricPills").innerHTML = TREND_METRICS.map(tm => `
+    <button class="metric-pill ${STATE.trendMetric === tm.key ? 'active' : ''}" onclick="setTrendMetric('${tm.key}')">${tm.label}</button>
+  `).join("");
+
+  renderTrendChart();
+  renderRematchDiff();
+}
+
+function setTrendMetric(key) { STATE.trendMetric = key; renderProgressTab(); }
+
+function renderTrendChart() {
+  const chrono = [...STATE.data.matches].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+  const meta = TREND_METRICS.find(t => t.key === STATE.trendMetric);
+  const vals = chrono.map(m => m.metrics.ahana[meta.key]);
+  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+  const latest = vals[vals.length - 1];
+  const delta = vals.length > 1 ? (latest - vals[0]) : 0;
+
+  const W = 560, H = 170, padL = 36, padR = 24, padT = 20, padB = 30;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const pts = vals.map((v, i) => ({
+    x: vals.length === 1 ? padL + plotW / 2 : padL + (i / (vals.length - 1)) * plotW,
+    y: padT + plotH - (v / meta.max) * plotH,
+    v, label: chrono[i].date.slice(5), opp: chrono[i].opponent.name.split(" ")[0]
+  }));
+  const poly = pts.map(p => `${p.x},${p.y}`).join(" ");
+  const avgY = padT + plotH - (avg / meta.max) * plotH;
+
+  document.getElementById("trendChartWrap").innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block; background:#0D1119; border-radius:12px; border:1px solid var(--border);">
+      <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="rgba(255,255,255,0.06)"/>
+      <line x1="${padL}" y1="${padT + plotH/2}" x2="${W - padR}" y2="${padT + plotH/2}" stroke="rgba(255,255,255,0.06)"/>
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="rgba(255,255,255,0.12)"/>
+      <line x1="${padL}" y1="${avgY}" x2="${W - padR}" y2="${avgY}" stroke="#00E599" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+      <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" fill="#64748B" font-size="10">${meta.max}</text>
+      <text x="${padL - 6}" y="${padT + plotH + 4}" text-anchor="end" fill="#64748B" font-size="10">0</text>
+      ${pts.length > 1 ? `<polyline fill="none" stroke="#C8FF00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>` : ""}
+      ${pts.map(p => `
+        <circle cx="${p.x}" cy="${p.y}" r="5.5" fill="#C8FF00" stroke="#080A0F" stroke-width="2"/>
+        <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="800">${p.v}${meta.unit}</text>
+        <text x="${p.x}" y="${H - 10}" text-anchor="middle" fill="#94A3B8" font-size="9.5">${p.label} (${p.opp})</text>
+      `).join("")}
+    </svg>`;
+
+  const goodDelta = meta.higherBetter ? delta >= 0 : delta <= 0;
+  document.getElementById("trendKpis").innerHTML = `
+    <div class="kpi-box"><div class="kpi-val" style="color:var(--volt);">${latest}${meta.unit}</div><div class="kpi-lbl">Latest Match</div></div>
+    <div class="kpi-box"><div class="kpi-val" style="color:var(--emerald);">${avg.toFixed(1)}${meta.unit}</div><div class="kpi-lbl">Season Avg</div></div>
+    <div class="kpi-box"><div class="kpi-val" style="color:${vals.length > 1 ? (goodDelta ? 'var(--emerald)' : 'var(--coral)') : 'var(--muted)'};">${vals.length > 1 ? (delta > 0 ? '+' : '') + delta.toFixed(1) + meta.unit : 'Baseline'}</div><div class="kpi-lbl">vs Match #1</div></div>
+  `;
+}
+
+function renderRematchDiff() {
+  const byOpp = {};
+  STATE.data.matches.forEach(m => {
+    const n = m.opponent.name;
+    if (!byOpp[n]) byOpp[n] = [];
+    byOpp[n].push(m);
+  });
+  const repeatOpps = Object.keys(byOpp).filter(n => byOpp[n].length >= 2);
+  const wrap = document.getElementById("rematchContent");
+
+  if (!repeatOpps.length) {
+    wrap.innerHTML = `<div class="empty-state"><strong style="color:var(--text);">Rematch Tracking Armed & Ready</strong><br/>Log a second match against <strong>Eloise Oakley</strong> or any repeat opponent to unlock side-by-side Match 1 vs. Latest Match deltas for both players.</div>`;
+    return;
+  }
+
+  const oppName = repeatOpps[0];
+  const list = [...byOpp[oppName]].sort((a, b) => a.date.localeCompare(b.date));
+  const m1 = list[0], m2 = list[list.length - 1];
+  const rows = TREND_METRICS.map(tm => {
+    const a1 = m1.metrics.ahana[tm.key], a2 = m2.metrics.ahana[tm.key], ad = a2 - a1;
+    const o1 = m1.metrics.opponent[tm.key], o2 = m2.metrics.opponent[tm.key], od = o2 - o1;
+    const aGood = tm.higherBetter ? ad >= 0 : ad <= 0;
+    return `<tr><td style="font-weight:700;">${tm.label}</td><td>${a1} → <strong>${a2}</strong> <span class="${aGood ? 'delta-pos' : 'delta-neg'}">(${ad >= 0 ? '+' : ''}${ad.toFixed(1)})</span></td><td>${o1} → <strong>${o2}</strong> <span style="color:var(--muted);">(${od >= 0 ? '+' : ''}${od.toFixed(1)})</span></td></tr>`;
+  }).join("");
+
+  wrap.innerHTML = `
+    <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">Comparing <strong style="color:var(--text);">${oppName}</strong>: ${m1.date} vs ${m2.date} (${list.length} meetings)</div>
+    <table class="rematch-table">
+      <thead><tr><th>Metric</th><th>Ahana (M1 → Latest)</th><th>${oppName.split(" ")[0]}</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+}
+
+/* ---------------- TAB 4: CLUB LOCKER & LOG ---------------- */
+function renderLogTab() {
+  document.getElementById("logCountBadge").textContent = `${STATE.data.matches.length} Logged`;
+  document.getElementById("matchLogList").innerHTML = STATE.data.matches.map((m, idx) => `
+    <div class="ledger-row">
+      <div>
+        <div class="ledger-main">vs ${m.opponent.name} <span class="badge volt" style="margin-left:4px;">${m.opponent.rating || "N/A"}</span></div>
+        <div class="ledger-sub">${m.date} • ${m.venue} • ${m.result.score}</div>
+      </div>
+      <button class="mini-btn" onclick="jumpToMatch(${idx})">Open →</button>
+    </div>
+  `).join("");
+
+  const milestones = STATE.data.player_profile?.club_locker?.recent_milestones || [];
+  document.getElementById("milestonesList").innerHTML = milestones.map(ms => `
+    <div class="ledger-row"><div><div class="ledger-main">${ms.event}</div><div class="ledger-sub">${ms.date} — ${ms.note}</div></div></div>
+  `).join("");
+
+  const sched = STATE.data.season_schedule_2026_27 || [];
+  document.getElementById("scheduleList").innerHTML = sched.map(s => {
+    const cls = s.result.includes("Win") ? "emerald" : (s.result.includes("Loss") ? "coral" : "cyan");
+    return `<div class="ledger-row"><div><div class="ledger-main">${s.opponent}</div><div class="ledger-sub">${s.date} • ${s.location}</div></div><span class="badge ${cls}">${s.result}</span></div>`;
+  }).join("");
+}
+
+init();
+</script>
+</body>
+</html>
