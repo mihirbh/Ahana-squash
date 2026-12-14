@@ -1679,6 +1679,333 @@
       }
     },
     {
+      "match_id": "2026-11-20-claudia-gabel",
+      "date": "2026-11-20",
+      "venue": "Squash Tigers (Princeton, NJ)",
+      "event": "2026 Squash Tigers Junior Gold - GU15 Singles",
+      "video_url": "https://youtu.be/gz_OPT6hP5c",
+      "data_verification": {
+        "attire_confirmed": true,
+        "ahana_attire": "Black tank top, grey shorts/skirt, yellow-frame racquet",
+        "opponent_attire": "Black racerback tank top, mint green shorts, eyewear, blonde bun, dark racquet",
+        "camera_angle": "Back-wall glass (5-6 ft height) — body-kinematics & zone telemetry",
+        "rating_verified_date": "2026-12-13"
+      },
+      "opponent": {
+        "name": "Claudia Gabel",
+        "team": "GU15 Junior Gold",
+        "rating": null,
+        "handedness": "Right",
+        "hometown": "TBD",
+        "club_locker_notes": "US Squash GU15 Gold. Ahana rallied after dropping Game 1 (5-11) to dominate Games 2–4 (11-3, 11-3, 11-8)."
+      },
+      "result": {
+        "status": "Win",
+        "score": "3-1 (5-11, 11-3, 11-3, 11-8)"
+      },
+      "attire": {
+        "ahana": "Black tank top, grey skirt/shorts, yellow racquet",
+        "opponent": "Black tank top, mint green shorts, eyewear, dark racquet"
+      },
+      "metrics": {
+        "ahana": {
+          "t_zone_pct": 39,
+          "back_court_pct": 31,
+          "front_court_pct": 15,
+          "mid_perimeter_pct": 15,
+          "volley_rate_pct": 27,
+          "serve_tightness_10": 7.3,
+          "lunge_stability_10": 6.4,
+          "length_depth_10": 7.5
+        },
+        "opponent": {
+          "t_zone_pct": 27,
+          "back_court_pct": 43,
+          "front_court_pct": 15,
+          "mid_perimeter_pct": 15,
+          "volley_rate_pct": 20,
+          "serve_tightness_10": 6.4,
+          "lunge_stability_10": 5.9,
+          "length_depth_10": 6.3
+        }
+      },
+      "fatigue_split": {
+        "early_label": "Early Match (Game 1: 5-11)",
+        "late_label": "Late Match (Games 2–4: 11-3, 11-3, 11-8)",
+        "ahana_t_zone_early": 25,
+        "ahana_t_zone_late": 44,
+        "ahana_lunge_early": 5.8,
+        "ahana_lunge_late": 6.6,
+        "takeaway": "Massive tactical flip after dropping Game 1 (5-11): Ahana jumped from 25% to 44% T-Zone across Games 2–4 (11-3, 11-3, 11-8), taking complete control of the middle."
+      },
+      "rally_duration_profile": {
+        "short_under_5s_pct": 28,
+        "medium_5_to_15s_pct": 48,
+        "long_over_15s_pct": 24,
+        "insight": "Once Ahana eliminated early Game 1 loose returns, her 5–15s rally construction and sharp drops repeatedly stretched Claudia onto the back-left wall."
+      },
+      "movement_heat_points": {
+        "ahana": [
+          {
+            "x": 50,
+            "y": 48,
+            "intensity": 0.96
+          },
+          {
+            "x": 48,
+            "y": 54,
+            "intensity": 0.84
+          },
+          {
+            "x": 22,
+            "y": 76,
+            "intensity": 0.66
+          },
+          {
+            "x": 78,
+            "y": 74,
+            "intensity": 0.64
+          },
+          {
+            "x": 26,
+            "y": 28,
+            "intensity": 0.56
+          },
+          {
+            "x": 74,
+            "y": 28,
+            "intensity": 0.54
+          },
+          {
+            "x": 50,
+            "y": 62,
+            "intensity": 0.6
+          }
+        ],
+        "opponent": [
+          {
+            "x": 20,
+            "y": 78,
+            "intensity": 0.94
+          },
+          {
+            "x": 78,
+            "y": 76,
+            "intensity": 0.82
+          },
+          {
+            "x": 50,
+            "y": 56,
+            "intensity": 0.66
+          },
+          {
+            "x": 24,
+            "y": 26,
+            "intensity": 0.62
+          },
+          {
+            "x": 76,
+            "y": 56,
+            "intensity": 0.58
+          },
+          {
+            "x": 50,
+            "y": 70,
+            "intensity": 0.58
+          }
+        ]
+      },
+      "striking_zones": {
+        "ahana": [
+          {
+            "pin": 1,
+            "x": 20,
+            "y": 78,
+            "timestamp": "00:42",
+            "tag_type": "fix",
+            "label": "Game 1 Slow-Start Back-Left Bend",
+            "insight": "Dropped Game 1 (5-11) after folding low on back-left (00:42) and deep right (01:57, 02:22) retrievals, letting Claudia step in early."
+          },
+          {
+            "pin": 2,
+            "x": 50,
+            "y": 48,
+            "timestamp": "07:21",
+            "tag_type": "highlight",
+            "label": "Game 2–3 T-Zone Surge",
+            "insight": "Steps forward onto the T with early racquet prep (07:21, 07:39, 10:23), flipping the match into back-to-back 11-3 blowouts."
+          },
+          {
+            "pin": 3,
+            "x": 50,
+            "y": 50,
+            "timestamp": "14:35",
+            "tag_type": "highlight",
+            "label": "Composed Match-Point Finish",
+            "insight": "After Claudia saves three match balls from 10-5 to 10-8, Ahana stays planted on the T and pushes Claudia wide right to close 11-8 (14:37)."
+          }
+        ],
+        "opponent": [
+          {
+            "pin": 1,
+            "x": 22,
+            "y": 78,
+            "timestamp": "05:45",
+            "tag_type": "scout",
+            "label": "Back-Left Knee-Drop Lunge",
+            "insight": "Repeatedly pulled into low backhand knee-drops (05:27, 05:45, 12:02, 12:15) once Ahana locked onto the left side wall."
+          },
+          {
+            "pin": 2,
+            "x": 24,
+            "y": 26,
+            "timestamp": "06:02",
+            "tag_type": "scout",
+            "label": "Front-Left Full-Stretch Collapse",
+            "insight": "Forced all the way to the floor in the front-left corner (06:02, 11:05, 12:19) whenever Ahana follows deep length with a tight drop."
+          },
+          {
+            "pin": 3,
+            "x": 78,
+            "y": 76,
+            "timestamp": "09:32",
+            "tag_type": "scout",
+            "label": "Deep Back-Right Scramble",
+            "insight": "Slow recovery out of the deep right corner (09:32, 10:22, 13:30) opens the entire left half of the court for Ahana's next shot."
+          }
+        ]
+      },
+      "serve_targets": {
+        "right_box_to_backhand": {
+          "ahana": [
+            {
+              "x": 24,
+              "y": 32,
+              "type": "lob",
+              "note": "High right-box lob serve (05:38, 08:16, 12:43) pinned Claudia behind the left service box across Games 2–4."
+            },
+            {
+              "x": 28,
+              "y": 38,
+              "type": "hard",
+              "note": "Driven right-box serve (00:04, 06:09, 10:03) setting up quick third-ball volleys."
+            },
+            {
+              "x": 32,
+              "y": 44,
+              "type": "body",
+              "note": "Occasional central pace; lofting higher kept Claudia from stepping forward."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 28,
+              "y": 40,
+              "type": "hard",
+              "note": "Paced right-box serve (00:51, 01:39, 02:53) that caught Ahana flat-footed early in Game 1."
+            },
+            {
+              "x": 24,
+              "y": 34,
+              "type": "lob",
+              "note": "Higher serve into the back-left (06:32, 09:01, 14:32) handled cleanly by Ahana from Game 2 onward."
+            },
+            {
+              "x": 32,
+              "y": 46,
+              "type": "body",
+              "note": "Mid-height serves allowed Ahana to step in and attack straight down the left wall."
+            }
+          ]
+        },
+        "left_box_to_forehand": {
+          "ahana": [
+            {
+              "x": 76,
+              "y": 34,
+              "type": "lob",
+              "note": "Controlled high left-box serve (05:22, 08:03, 12:29) pushing Claudia deep to her forehand."
+            },
+            {
+              "x": 72,
+              "y": 40,
+              "type": "hard",
+              "note": "Driven serve toward right wall (00:39, 09:49, 13:23) creating weak defensive returns."
+            },
+            {
+              "x": 68,
+              "y": 44,
+              "type": "body",
+              "note": "Body-line variation cramping Claudia's right-side prep."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 76,
+              "y": 36,
+              "type": "hard",
+              "note": "High-contact left-box serve (01:28, 03:11, 13:55) — her best serve when tight to the right wall."
+            },
+            {
+              "x": 80,
+              "y": 32,
+              "type": "lob",
+              "note": "Lofted left-box serve (07:06, 11:58) neutralized once Ahana lowered her return stance."
+            },
+            {
+              "x": 72,
+              "y": 44,
+              "type": "body",
+              "note": "Medium-pace forehand serve that Ahana drove deep to reclaim the T."
+            }
+          ]
+        }
+      },
+      "tactical_summary": {
+        "movement_insight": "After a slow 25% T-Zone Game 1 (5-11), Ahana exploded to 44% T-Zone across Games 2–4 (11-3, 11-3, 11-8), pinning Claudia deep in the back corners (43%).",
+        "striking_insight": "Ahana's left-wall length (7.5/10) + front-left drop combo repeatedly forced Claudia to her knees (05:45, 06:02, 12:02). Eliminating slow Game 1 starts turns this into a clean 3-0.",
+        "serve_return_insight": "Ahana's right-box lob serves (7.3/10) dominated Games 2–4, while dropping into a lower return stance took the sting out of Claudia's Game 1 serves."
+      },
+      "pre_match_plan": {
+        "confidence_cue": "Once you locked in, you outscored Claudia 33-14 over the final three games (11-3, 11-3, 11-8) — start Point 1 with Game 2 energy.",
+        "opponent_strengths": [
+          "Fast starter in Game 1 with brisk, high-contact serves (01:28, 03:11) if you stand upright.",
+          "Never quits down match points (saved three straight from 5-10 to 8-10 in Game 4)."
+        ],
+        "opponent_vulnerabilities": [
+          "Exposed badly on the left side wall — stretched into knee-drops back-left (05:45, 12:02) and full collapses front-left (06:02, 12:19).",
+          "Slow T-recovery out of the deep back-right corner (09:32, 13:30)."
+        ],
+        "three_keys_for_ahana": [
+          "No Game 1 Warmup Lag: Drop low on return and step onto the T from Point 1.",
+          "Hammer the Left-Wall Combo: Pin her back-left with high lobs/drives, then drop front-left to stretch her onto the floor.",
+          "Close Cleanly at 10-5: Stay straight and patient on match points rather than forcing low-percentage kills."
+        ],
+        "between_games_cues": [
+          "GAME 2 ENERGY FROM POINT 1 — claim the T early",
+          "BACK-LEFT → FRONT-LEFT — keep stretching her left side",
+          "STAY STRAIGHT AT 10 — make her earn every match ball"
+        ],
+        "court_lab_links": [
+          {
+            "focus": "Game 1 Intensity (25% → 38% T-Zone)",
+            "drill": "Ghost AI — 3-Min Pre-Match Fast-Start Warmup",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Volley Rate (27% → 32%)",
+            "drill": "Solo 30 — 100 Continuous Volleys",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Lunge Stability (6.4 → 7.5)",
+            "drill": "Gym 30 — Upright Split Squats & Skater Bounds",
+            "url": "./index.html"
+          }
+        ]
+      }
+    },
+    {
       "match_id": "2026-08-30-aalene-e-bilal",
       "date": "2026-08-30",
       "venue": "Arlen Specter US Squash Center (Philadelphia, PA)",
@@ -2326,6 +2653,1640 @@
           },
           {
             "focus": "Serve Tightness (6.4 → 7.5)",
+            "drill": "Solo 30 — High Lob Target Serves",
+            "url": "./index.html"
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "2026-08-29-rachel-gilje",
+      "date": "2026-08-29",
+      "venue": "Arlen Specter US Squash Center (Philadelphia, PA — Court 16)",
+      "event": "2026 Super JCT #1 Philadelphia - GU15 Singles",
+      "video_url": "https://youtu.be/0zd-NqOd8YU",
+      "data_verification": {
+        "attire_confirmed": true,
+        "ahana_attire": "Navy blue tank top, light blue pleated skirt, yellow-frame racquet",
+        "opponent_attire": "Light blue tank top, white skirt, black left knee sleeve, eyewear, white-frame racquet",
+        "camera_angle": "Back-wall glass (5-6 ft height) — body-kinematics & zone telemetry",
+        "rating_verified_date": "2026-12-13"
+      },
+      "opponent": {
+        "name": "Rachel Gilje",
+        "team": "GU15 JCT",
+        "rating": null,
+        "handedness": "Right",
+        "hometown": "TBD",
+        "club_locker_notes": "US Squash Super JCT #1 Philadelphia (GU15). Dominant 3-0 win by Ahana, closing with an 11-0 bagel in Game 3."
+      },
+      "result": {
+        "status": "Win",
+        "score": "3-0 (11-4, 11-4, 11-0)"
+      },
+      "attire": {
+        "ahana": "Navy tank top, light blue skirt, yellow racquet",
+        "opponent": "Light blue tank top, white skirt, black left knee sleeve, white racquet"
+      },
+      "metrics": {
+        "ahana": {
+          "t_zone_pct": 44,
+          "back_court_pct": 26,
+          "front_court_pct": 16,
+          "mid_perimeter_pct": 14,
+          "volley_rate_pct": 30,
+          "serve_tightness_10": 7.8,
+          "lunge_stability_10": 6.8,
+          "length_depth_10": 8.0
+        },
+        "opponent": {
+          "t_zone_pct": 22,
+          "back_court_pct": 48,
+          "front_court_pct": 15,
+          "mid_perimeter_pct": 15,
+          "volley_rate_pct": 16,
+          "serve_tightness_10": 5.8,
+          "lunge_stability_10": 5.4,
+          "length_depth_10": 5.6
+        }
+      },
+      "fatigue_split": {
+        "early_label": "Early Match (Games 1–2: 11-4, 11-4)",
+        "late_label": "Late Match (Game 3: 11-0)",
+        "ahana_t_zone_early": 40,
+        "ahana_t_zone_late": 52,
+        "ahana_lunge_early": 6.6,
+        "ahana_lunge_late": 7.1,
+        "takeaway": "Ruthless wire-to-wire control: Ahana owned 40% T-Zone across Games 1–2 and surged to 52% in Game 3 for a flawless 11-0 bagel."
+      },
+      "rally_duration_profile": {
+        "short_under_5s_pct": 36,
+        "medium_5_to_15s_pct": 44,
+        "long_over_15s_pct": 20,
+        "insight": "Ahana ended over a third of rallies within 5 seconds through aggressive serve/return pressure and early volleys off the T."
+      },
+      "movement_heat_points": {
+        "ahana": [
+          {
+            "x": 50,
+            "y": 48,
+            "intensity": 1.0
+          },
+          {
+            "x": 48,
+            "y": 54,
+            "intensity": 0.88
+          },
+          {
+            "x": 24,
+            "y": 74,
+            "intensity": 0.56
+          },
+          {
+            "x": 76,
+            "y": 74,
+            "intensity": 0.54
+          },
+          {
+            "x": 26,
+            "y": 26,
+            "intensity": 0.62
+          },
+          {
+            "x": 74,
+            "y": 26,
+            "intensity": 0.58
+          },
+          {
+            "x": 50,
+            "y": 60,
+            "intensity": 0.52
+          }
+        ],
+        "opponent": [
+          {
+            "x": 20,
+            "y": 80,
+            "intensity": 0.96
+          },
+          {
+            "x": 80,
+            "y": 78,
+            "intensity": 0.86
+          },
+          {
+            "x": 50,
+            "y": 60,
+            "intensity": 0.56
+          },
+          {
+            "x": 22,
+            "y": 28,
+            "intensity": 0.6
+          },
+          {
+            "x": 78,
+            "y": 58,
+            "intensity": 0.58
+          },
+          {
+            "x": 50,
+            "y": 74,
+            "intensity": 0.62
+          }
+        ]
+      },
+      "striking_zones": {
+        "ahana": [
+          {
+            "pin": 1,
+            "x": 78,
+            "y": 26,
+            "timestamp": "01:37",
+            "tag_type": "fix",
+            "label": "Low Front-Right Lunge Dip",
+            "insight": "Even while dominating, front-right retrievals (01:37, 02:18, 07:29) occasionally fold torso low; keeping chest tall turns these into instant winners."
+          },
+          {
+            "pin": 2,
+            "x": 50,
+            "y": 48,
+            "timestamp": "03:26",
+            "tag_type": "highlight",
+            "label": "High-Racquet T-Zone Command",
+            "insight": "Holds dead-center on the T (03:26, 04:52, 08:30) and volleys loose returns early (30% volley rate), locking Rachel behind the service box."
+          },
+          {
+            "pin": 3,
+            "x": 50,
+            "y": 46,
+            "timestamp": "10:50",
+            "tag_type": "highlight",
+            "label": "Game 3 11-0 Bagel Execution",
+            "insight": "Total discipline through Game 3 (07:44–10:56): zero unforced errors, relentless deep left-wall pressure (10:06, 10:52), and clinical volley finishing."
+          }
+        ],
+        "opponent": [
+          {
+            "pin": 1,
+            "x": 20,
+            "y": 78,
+            "timestamp": "06:51",
+            "tag_type": "scout",
+            "label": "Deep Back-Left Full-Split Stretch",
+            "insight": "Repeatedly pinned into full back-left splits and knee-drops (00:23, 04:29, 06:51, 08:15), producing short defensive pops."
+          },
+          {
+            "pin": 2,
+            "x": 78,
+            "y": 76,
+            "timestamp": "06:22",
+            "tag_type": "scout",
+            "label": "Wide Back-Right Scramble",
+            "insight": "Pulled deep and wide on the forehand side (02:42, 05:30, 06:22, 07:07), leaving the front-left corner wide open."
+          },
+          {
+            "pin": 3,
+            "x": 24,
+            "y": 28,
+            "timestamp": "10:35",
+            "tag_type": "scout",
+            "label": "Front-Left Movement Strain",
+            "insight": "Wearing a left knee sleeve, quick front-back diagonal changes (08:24, 10:35) heavily taxed her deceleration and recovery."
+          }
+        ]
+      },
+      "serve_targets": {
+        "right_box_to_backhand": {
+          "ahana": [
+            {
+              "x": 24,
+              "y": 32,
+              "type": "lob",
+              "note": "Sharp high right-box serves (00:18, 03:41, 07:44, 10:44) that immediately pinned Rachel deep back-left."
+            },
+            {
+              "x": 28,
+              "y": 38,
+              "type": "hard",
+              "note": "Paced serves tight to the left wall (08:49, 09:39) drawing multiple return errors in Game 3."
+            },
+            {
+              "x": 32,
+              "y": 42,
+              "type": "body",
+              "note": "Varied body line kept Rachel off balance."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 32,
+              "y": 46,
+              "type": "hard",
+              "note": "Medium-pace right-box serve (00:00, 01:18, 04:05) sitting up for Ahana's aggressive step-in returns."
+            },
+            {
+              "x": 28,
+              "y": 40,
+              "type": "lob",
+              "note": "Moderate-height serve (05:54) that Ahana volleyed or drove deep cleanly."
+            },
+            {
+              "x": 36,
+              "y": 48,
+              "type": "body",
+              "note": "Central serves immediately punished straight down the left wall."
+            }
+          ]
+        },
+        "left_box_to_forehand": {
+          "ahana": [
+            {
+              "x": 76,
+              "y": 34,
+              "type": "lob",
+              "note": "High left-box lob serves (01:07, 09:00, 10:25) pushing Rachel behind the right service box."
+            },
+            {
+              "x": 72,
+              "y": 40,
+              "type": "hard",
+              "note": "Crisp pace toward the right wall (04:37, 09:24, 09:50) setting up immediate T-volleys."
+            },
+            {
+              "x": 68,
+              "y": 44,
+              "type": "body",
+              "note": "Clean consistency across an 11-point Game 3 serving run."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 74,
+              "y": 44,
+              "type": "hard",
+              "note": "Medium-height left-box serve (00:10, 02:56, 06:06) allowing Ahana to attack early on the forehand."
+            },
+            {
+              "x": 78,
+              "y": 38,
+              "type": "lob",
+              "note": "Lofted serve (04:58) returned deep to the back-right."
+            },
+            {
+              "x": 70,
+              "y": 46,
+              "type": "body",
+              "note": "Short trajectory neutralized by Ahana's early step-in."
+            }
+          ]
+        }
+      },
+      "tactical_summary": {
+        "movement_insight": "Ahana's highest T-Zone ownership on record (44% overall, 52% in Game 3), pinning Rachel in the back court (48%) for an 11-4, 11-4, 11-0 sweep.",
+        "striking_insight": "Depth (8.0/10) and volley rate (30%) peaked together — the exact blueprint of how Ahana plays when she dictates from the front of the T.",
+        "serve_return_insight": "Relentless serve tightness (7.8/10) from both boxes fueled an unbroken 11-0 Game 3 run; use matches like this to groove upright lunge posture (01:37, 02:18)."
+      },
+      "pre_match_plan": {
+        "confidence_cue": "You dominated Rachel 11-4, 11-4, 11-0 with 44% T-Zone ownership — play your standard tight length and volley early.",
+        "opponent_strengths": [
+          "Willing to grind rallies early in Games 1–2 if allowed to stay upright in the middle."
+        ],
+        "opponent_vulnerabilities": [
+          "Repeatedly stretched into back-left splits (06:51, 08:15) and front-left lunges (10:35).",
+          "Medium-height serves from both boxes sit up for immediate attacking straight returns."
+        ],
+        "three_keys_for_ahana": [
+          "Attack Her Serve Early: Step forward on return and drive straight down the side walls to own the T on Shot 2.",
+          "Stay Disciplined for 3 Games: Replicate your zero-error Game 3 (11-0) straight length and early volleys.",
+          "Groove Championship Posture: Keep chest tall on front-right retrievals (01:37, 02:18) to reinforce habits for 5.0+ opponents."
+        ],
+        "between_games_cues": [
+          "STEP IN ON RETURN — own the T by Shot 2",
+          "STRAIGHT & DEEP — keep her pinned behind the service box",
+          "CHEST TALL — stay upright on every front-corner pickup"
+        ],
+        "court_lab_links": [
+          {
+            "focus": "Volley Rate (30% Benchmark)",
+            "drill": "Solo 30 — 100 Continuous Volleys",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Lunge Stability (6.8 → 7.5)",
+            "drill": "Gym 30 — Upright Split Squats & Lateral Lunges",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Serve Tightness (7.8 Benchmark)",
+            "drill": "Solo 30 — High Lob Target Serves",
+            "url": "./index.html"
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "2026-08-28-alice-wang",
+      "date": "2026-08-28",
+      "venue": "Arlen Specter US Squash Center (Philadelphia, PA — Court 16)",
+      "event": "2026 Super JCT #1 Philadelphia - GU15 Singles",
+      "video_url": "https://youtu.be/hKOANwRqZGk",
+      "data_verification": {
+        "attire_confirmed": true,
+        "ahana_attire": "Dark maroon/burgundy tank dress, yellow-frame racquet, long dark ponytail",
+        "opponent_attire": "Red 'USA' t-shirt, dark skirt, white-frame racquet",
+        "camera_angle": "Back-wall glass (5-6 ft height) — body-kinematics & zone telemetry",
+        "rating_verified_date": "2026-12-13"
+      },
+      "opponent": {
+        "name": "Alice Wang",
+        "team": "GU15 Super JCT (Team USA Junior)",
+        "rating": null,
+        "handedness": "Right",
+        "hometown": "TBD",
+        "club_locker_notes": "US Squash Super JCT #1 Philadelphia (GU15). Top-tier JCT opponent in red USA jersey; Ahana bounced back from a tough 1-11 Game 2 to push Game 3 to 9-11."
+      },
+      "result": {
+        "status": "Loss",
+        "score": "0-3 (7-11, 1-11, 9-11)"
+      },
+      "attire": {
+        "ahana": "Dark maroon dress, yellow racquet",
+        "opponent": "Red 'USA' t-shirt, dark skirt, white racquet"
+      },
+      "metrics": {
+        "ahana": {
+          "t_zone_pct": 22,
+          "back_court_pct": 48,
+          "front_court_pct": 14,
+          "mid_perimeter_pct": 16,
+          "volley_rate_pct": 17,
+          "serve_tightness_10": 6.1,
+          "lunge_stability_10": 5.3,
+          "length_depth_10": 6.3
+        },
+        "opponent": {
+          "t_zone_pct": 47,
+          "back_court_pct": 25,
+          "front_court_pct": 14,
+          "mid_perimeter_pct": 14,
+          "volley_rate_pct": 40,
+          "serve_tightness_10": 7.9,
+          "lunge_stability_10": 8.1,
+          "length_depth_10": 7.9
+        }
+      },
+      "fatigue_split": {
+        "early_label": "Early Match (Games 1–2: 7-11, 1-11)",
+        "late_label": "Late Match (Game 3: 9-11)",
+        "ahana_t_zone_early": 19,
+        "ahana_t_zone_late": 27,
+        "ahana_lunge_early": 5.1,
+        "ahana_lunge_late": 5.8,
+        "takeaway": "Huge mental resilience: after getting blown out 1-11 in Game 2 (19% early T-Zone), Ahana raised her T-Zone ownership to 27% in Game 3 and pushed Alice all the way to 9-11."
+      },
+      "rally_duration_profile": {
+        "short_under_5s_pct": 36,
+        "medium_5_to_15s_pct": 44,
+        "long_over_15s_pct": 20,
+        "insight": "Alice's crisp pace and 40% volley rate ended over a third of rallies under 5s in Games 1–2; extending rallies and testing Alice's front corners in Game 3 immediately leveled the match."
+      },
+      "movement_heat_points": {
+        "ahana": [
+          {
+            "x": 20,
+            "y": 82,
+            "intensity": 0.94
+          },
+          {
+            "x": 80,
+            "y": 80,
+            "intensity": 0.9
+          },
+          {
+            "x": 50,
+            "y": 64,
+            "intensity": 0.56
+          },
+          {
+            "x": 22,
+            "y": 58,
+            "intensity": 0.64
+          },
+          {
+            "x": 78,
+            "y": 58,
+            "intensity": 0.62
+          },
+          {
+            "x": 24,
+            "y": 26,
+            "intensity": 0.5
+          },
+          {
+            "x": 76,
+            "y": 26,
+            "intensity": 0.52
+          }
+        ],
+        "opponent": [
+          {
+            "x": 50,
+            "y": 48,
+            "intensity": 0.98
+          },
+          {
+            "x": 48,
+            "y": 54,
+            "intensity": 0.86
+          },
+          {
+            "x": 26,
+            "y": 72,
+            "intensity": 0.52
+          },
+          {
+            "x": 74,
+            "y": 72,
+            "intensity": 0.5
+          },
+          {
+            "x": 24,
+            "y": 26,
+            "intensity": 0.58
+          },
+          {
+            "x": 76,
+            "y": 26,
+            "intensity": 0.56
+          }
+        ]
+      },
+      "striking_zones": {
+        "ahana": [
+          {
+            "pin": 1,
+            "x": 20,
+            "y": 82,
+            "timestamp": "02:20",
+            "tag_type": "fix",
+            "label": "4-Corner Scramble & Back-Left Collapse",
+            "insight": "Forced into consecutive full-stretch lunges (02:17 right, 02:20 back-left, 02:23 front-right; also 06:54, 07:34, 12:49) whenever medium-pace exits sit off the side wall."
+          },
+          {
+            "pin": 2,
+            "x": 80,
+            "y": 78,
+            "timestamp": "03:31",
+            "tag_type": "fix",
+            "label": "Deep Back-Right Torso Fold",
+            "insight": "Folds deeply forward over the front knee in the back-right corner (03:14, 03:31, 15:15), costing recovery time back to the T."
+          },
+          {
+            "pin": 3,
+            "x": 50,
+            "y": 50,
+            "timestamp": "11:46",
+            "tag_type": "highlight",
+            "label": "Game 3 Front-Court Attack Blueprint",
+            "insight": "Steps onto the T and attacks front-left/front-right (09:43, 11:46, 13:19, 15:46), forcing Alice to the floor and turning Game 3 into a 9-11 battle."
+          }
+        ],
+        "opponent": [
+          {
+            "pin": 1,
+            "x": 50,
+            "y": 48,
+            "timestamp": "06:21",
+            "tag_type": "scout",
+            "label": "Relentless T-Zone Volley Pressure",
+            "insight": "Holds the center relentlessly (47% T-Zone, 40% volley rate) — steps right onto Ahana's medium-height serves and drives (00:04, 02:18, 06:21) to run Ahana to all 4 corners."
+          },
+          {
+            "pin": 2,
+            "x": 24,
+            "y": 26,
+            "timestamp": "01:24",
+            "tag_type": "scout",
+            "label": "Front-Left Full-Stretch Vulnerability",
+            "insight": "When Ahana takes the ball early and works the front-left corner (01:24, 09:43, 11:46), Alice gets pulled all the way down onto her hands/knees."
+          },
+          {
+            "pin": 3,
+            "x": 76,
+            "y": 26,
+            "timestamp": "15:46",
+            "tag_type": "scout",
+            "label": "Front-Right Lunge Stretch in Game 3",
+            "insight": "Tight front-right drops and counter-drops (09:59, 13:19, 15:43, 15:46) broke Alice's T rhythm and fueled Ahana's 9-11 Game 3 surge."
+          }
+        ]
+      },
+      "serve_targets": {
+        "right_box_to_backhand": {
+          "ahana": [
+            {
+              "x": 24,
+              "y": 30,
+              "type": "lob",
+              "note": "Higher right-box lob serves in Game 3 (09:38, 11:42, 14:17) pushed Alice off the T and set up front-court chances."
+            },
+            {
+              "x": 32,
+              "y": 44,
+              "type": "hard",
+              "note": "Flatter medium serves in Game 2 (06:18) were stepped on and attacked immediately by Alice."
+            },
+            {
+              "x": 36,
+              "y": 46,
+              "type": "body",
+              "note": "Needs extra height and side-wall tightness to prevent early third-ball attacks."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 22,
+              "y": 36,
+              "type": "hard",
+              "note": "Sharp, fast right-box serve (00:00, 02:08, 05:37, 15:35) tight to the left wall that rushed Ahana's backhand prep."
+            },
+            {
+              "x": 20,
+              "y": 28,
+              "type": "lob",
+              "note": "Deep high lob (07:03, 12:12) pinning Ahana behind the service box."
+            },
+            {
+              "x": 26,
+              "y": 40,
+              "type": "body",
+              "note": "Quick body-line serve jamming upright return stances."
+            }
+          ]
+        },
+        "left_box_to_forehand": {
+          "ahana": [
+            {
+              "x": 76,
+              "y": 32,
+              "type": "lob",
+              "note": "High left-box lobs (01:33, 09:55, 13:15) bought time to settle on the T and neutralize Alice's forehand return."
+            },
+            {
+              "x": 72,
+              "y": 42,
+              "type": "hard",
+              "note": "Medium-pace left-box serves (05:08, 11:09) need more loft to clear Alice's volley reach."
+            },
+            {
+              "x": 68,
+              "y": 45,
+              "type": "body",
+              "note": "Keep tight to the right side wall."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 78,
+              "y": 36,
+              "type": "hard",
+              "note": "Crisp, paced left-box serve (00:16, 02:36, 06:49, 14:56) driving Ahana deep into the forehand corner."
+            },
+            {
+              "x": 80,
+              "y": 30,
+              "type": "lob",
+              "note": "High serve dying deep behind the right service box (03:09, 12:34)."
+            },
+            {
+              "x": 74,
+              "y": 42,
+              "type": "body",
+              "note": "Consistent length keeping Ahana defending from the back perimeter."
+            }
+          ]
+        }
+      },
+      "tactical_summary": {
+        "movement_insight": "Alice controlled 47% of the T-Zone and ran Ahana into 48% back-court scrambling across Games 1–2, yet Ahana showed huge resilience by jumping to 27% T-Zone in Game 3 (9-11).",
+        "striking_insight": "Medium-height exits fed Alice's 40% volley rate, while deep back-left/back-right folds (02:20, 03:31, 07:34) cost recovery time. Pulling Alice into the front corners (09:43, 11:46, 15:46) proved to be the key to breaking her T fortress.",
+        "serve_return_insight": "High lofted serves in Game 3 neutralized Alice's early step-in return; pairing high defensive lobs with low, side-on return stances prevents 1-11 momentum snowballs."
+      },
+      "pre_match_plan": {
+        "confidence_cue": "You pushed a Team USA JCT player to 9-11 in Game 3 right after losing Game 2 — trust your Game 3 height and front-court attacks from Point 1.",
+        "opponent_strengths": [
+          "Camps on the T (47%) with a crisp 40% volley rate — turns any flat, mid-height ball into a 4-corner drill.",
+          "Fast, tight serves from both boxes (00:00, 05:37, 14:56) that punish upright return stances."
+        ],
+        "opponent_vulnerabilities": [
+          "Forced all the way to the floor in the front-left (01:24, 11:46) and front-right (09:59, 15:46) corners when you hold the T and drop tight.",
+          "High, slow lob serves and lifts over her volley reach break her early-take rhythm."
+        ],
+        "three_keys_for_ahana": [
+          "Lob High to Clear Her Volley: Lift serves (09:38, 11:42) and defensive exits high above her strike zone so she cannot camp on the T.",
+          "Attack Both Front Corners When Ahead in the Rally: Use your Game 3 blueprint (09:43, 11:46, 15:46) to pull her off the T.",
+          "Stay Tall Out of Back-Corner Saves: Eliminate horizontal torso folds (02:20, 03:31) to recover half a second faster."
+        ],
+        "between_games_cues": [
+          "HIGH LOBS OUT — clear her volley when pinned deep",
+          "PULL HER FRONT — test her front-left and front-right corners",
+          "LOW RETURN STANCE — step forward against her paced serve"
+        ],
+        "court_lab_links": [
+          {
+            "focus": "T-Zone Ownership (22% → 32%)",
+            "drill": "Ghost AI — 6-Corner Racquet-Up Pace",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Lunge Stability (5.3 → 7.5)",
+            "drill": "Gym 30 — Upright Split Squats & Skater Bounds",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Serve Tightness (6.1 → 7.5)",
+            "drill": "Solo 30 — High Lob Target Serves",
+            "url": "./index.html"
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "2026-05-17-eliza-haines",
+      "date": "2026-05-17",
+      "venue": "Arlen Specter US Squash Center (Philadelphia, PA — Court 8)",
+      "event": "2026 Arlen Specter Junior Gold - GU15 Singles",
+      "video_url": "https://youtu.be/dkO1WKuHMz8",
+      "data_verification": {
+        "attire_confirmed": true,
+        "ahana_attire": "Navy tank top, white pleated skirt, yellow-frame racquet, eyewear",
+        "opponent_attire": "Black athletic racerback dress, blonde ponytail, eyewear, white/mint-green racquet",
+        "camera_angle": "Back-wall glass (5-6 ft height) — body-kinematics & zone telemetry",
+        "rating_verified_date": "2026-12-13"
+      },
+      "opponent": {
+        "name": "Eliza Haines",
+        "team": "GU15 Junior Gold",
+        "rating": null,
+        "handedness": "Right",
+        "hometown": "TBD",
+        "club_locker_notes": "US Squash GU15 Gold. Career H2H: Ahana 3-0 (rallied from 0-1 down and saved Game 2 game balls at 8-10 to win 14-12, 11-5, 11-9)."
+      },
+      "result": {
+        "status": "Win",
+        "score": "3-1 (7-11, 14-12, 11-5, 11-9)"
+      },
+      "attire": {
+        "ahana": "Navy tank top, white pleated skirt, yellow racquet",
+        "opponent": "Black athletic dress, eyewear, white/mint racquet"
+      },
+      "metrics": {
+        "ahana": {
+          "t_zone_pct": 35,
+          "back_court_pct": 35,
+          "front_court_pct": 15,
+          "mid_perimeter_pct": 15,
+          "volley_rate_pct": 24,
+          "serve_tightness_10": 7.1,
+          "lunge_stability_10": 6.2,
+          "length_depth_10": 7.3
+        },
+        "opponent": {
+          "t_zone_pct": 32,
+          "back_court_pct": 38,
+          "front_court_pct": 15,
+          "mid_perimeter_pct": 15,
+          "volley_rate_pct": 23,
+          "serve_tightness_10": 6.8,
+          "lunge_stability_10": 6.2,
+          "length_depth_10": 6.8
+        }
+      },
+      "fatigue_split": {
+        "early_label": "Early Match (Games 1–2: 7-11, 14-12)",
+        "late_label": "Late Match (Games 3–4: 11-5, 11-9)",
+        "ahana_t_zone_early": 30,
+        "ahana_t_zone_late": 40,
+        "ahana_lunge_early": 5.9,
+        "ahana_lunge_late": 6.5,
+        "takeaway": "Huge clutch turnaround: after dropping Game 1 (7-11) and trailing 8-10 in Game 2, Ahana stole Game 2 (14-12) and surged from 30% to 40% T-Zone across Games 3–4 (11-5, 11-9), even shaking off a brief knock at 25:44 to win match point cleanly."
+      },
+      "rally_duration_profile": {
+        "short_under_5s_pct": 25,
+        "medium_5_to_15s_pct": 47,
+        "long_over_15s_pct": 28,
+        "insight": "Long, physical 15s+ rallies in Game 2 deuce (12:18–12:35, 13:28–13:40) and Game 3 broke Eliza's rhythm and flipped control permanently to Ahana."
+      },
+      "movement_heat_points": {
+        "ahana": [
+          {
+            "x": 50,
+            "y": 50,
+            "intensity": 0.94
+          },
+          {
+            "x": 48,
+            "y": 46,
+            "intensity": 0.8
+          },
+          {
+            "x": 20,
+            "y": 78,
+            "intensity": 0.76
+          },
+          {
+            "x": 78,
+            "y": 76,
+            "intensity": 0.7
+          },
+          {
+            "x": 24,
+            "y": 28,
+            "intensity": 0.56
+          },
+          {
+            "x": 76,
+            "y": 28,
+            "intensity": 0.52
+          },
+          {
+            "x": 50,
+            "y": 64,
+            "intensity": 0.62
+          }
+        ],
+        "opponent": [
+          {
+            "x": 20,
+            "y": 78,
+            "intensity": 0.9
+          },
+          {
+            "x": 78,
+            "y": 76,
+            "intensity": 0.82
+          },
+          {
+            "x": 50,
+            "y": 52,
+            "intensity": 0.78
+          },
+          {
+            "x": 24,
+            "y": 28,
+            "intensity": 0.58
+          },
+          {
+            "x": 76,
+            "y": 30,
+            "intensity": 0.54
+          },
+          {
+            "x": 50,
+            "y": 68,
+            "intensity": 0.6
+          }
+        ]
+      },
+      "striking_zones": {
+        "ahana": [
+          {
+            "pin": 1,
+            "x": 20,
+            "y": 78,
+            "timestamp": "00:11",
+            "tag_type": "fix",
+            "label": "Early Back-Left Knee-Drop Lunge",
+            "insight": "Dropped onto her left knee on deep backhand saves in Games 1–2 (00:11, 05:39, 06:38) and front-left lunges (23:41), giving Eliza early pace windows."
+          },
+          {
+            "pin": 2,
+            "x": 50,
+            "y": 50,
+            "timestamp": "13:34",
+            "tag_type": "highlight",
+            "label": "Game 2 Deuce Takeover (14-12)",
+            "insight": "Saved two game balls at 8-10 (11:18), held the T relentlessly through extra points (12:04, 13:34), and broke Eliza open back-left to steal Game 2 14-12."
+          },
+          {
+            "pin": 3,
+            "x": 50,
+            "y": 48,
+            "timestamp": "27:06",
+            "tag_type": "highlight",
+            "label": "Match-Point Composure After Injury Check",
+            "insight": "Returned from a brief hit/stoppage at 10-9 (25:44–26:40), stepped right back onto the T (27:05–27:09), and sealed her 3rd straight career win over Eliza."
+          }
+        ],
+        "opponent": [
+          {
+            "pin": 1,
+            "x": 20,
+            "y": 78,
+            "timestamp": "12:04",
+            "tag_type": "scout",
+            "label": "Repeated Back-Left Lunge Stretch",
+            "insight": "Stretched very low in the backhand corner across Games 2–4 (10:39, 12:04, 18:26, 19:33, 19:49, 21:16), slowing her T recovery."
+          },
+          {
+            "pin": 2,
+            "x": 80,
+            "y": 72,
+            "timestamp": "08:46",
+            "tag_type": "scout",
+            "label": "Wide-Right Full-Split Scramble",
+            "insight": "Pulled into a full lateral split on the right wall (08:46, 13:21) whenever Ahana hits deep straight forehand length."
+          },
+          {
+            "pin": 3,
+            "x": 24,
+            "y": 28,
+            "timestamp": "20:41",
+            "tag_type": "scout",
+            "label": "Front-Left Lunge Under Fatigue",
+            "insight": "After breaking a string in Game 3 (15:39) and grinding long rallies, front-left lunges (20:41) left her unable to recover to the T."
+          }
+        ]
+      },
+      "serve_targets": {
+        "right_box_to_backhand": {
+          "ahana": [
+            {
+              "x": 24,
+              "y": 32,
+              "type": "lob",
+              "note": "High right-box lob serves (08:08, 14:00, 19:14, 24:12) pinned Eliza deep and drove Ahana's Games 3–4 surge."
+            },
+            {
+              "x": 28,
+              "y": 38,
+              "type": "hard",
+              "note": "Driven right-box serve (00:04, 11:44) setting up straight backhand rallies."
+            },
+            {
+              "x": 32,
+              "y": 44,
+              "type": "body",
+              "note": "Occasional central pace; lifting higher maximized depth."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 26,
+              "y": 38,
+              "type": "hard",
+              "note": "High-contact paced serve from right box (01:14, 05:15, 11:22, 21:04) aimed toward Ahana's backhand."
+            },
+            {
+              "x": 24,
+              "y": 32,
+              "type": "lob",
+              "note": "Higher lob serve (03:54, 17:48) handled comfortably by Ahana in Games 3–4."
+            },
+            {
+              "x": 30,
+              "y": 44,
+              "type": "body",
+              "note": "Paced body serve neutralized once Ahana dropped her return stance."
+            }
+          ]
+        },
+        "left_box_to_forehand": {
+          "ahana": [
+            {
+              "x": 76,
+              "y": 34,
+              "type": "lob",
+              "note": "Controlled high left-box serves (06:45, 15:13, 23:16) forcing Eliza deep into her forehand corner."
+            },
+            {
+              "x": 72,
+              "y": 40,
+              "type": "hard",
+              "note": "Solid pace toward right wall (00:23, 13:28) creating third-ball T ownership."
+            },
+            {
+              "x": 68,
+              "y": 44,
+              "type": "body",
+              "note": "Tight depth kept Eliza from stepping forward to attack."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 76,
+              "y": 38,
+              "type": "hard",
+              "note": "Driven left-box serve (02:56, 07:43, 17:00, 27:00) tight to the right wall."
+            },
+            {
+              "x": 80,
+              "y": 32,
+              "type": "lob",
+              "note": "Lofted left-box serve (10:12, 21:46) setting up deep exchanges."
+            },
+            {
+              "x": 72,
+              "y": 44,
+              "type": "body",
+              "note": "Ahana returned her 27:00 match-point serve cleanly deep to claim the T and win."
+            }
+          ]
+        }
+      },
+      "tactical_summary": {
+        "movement_insight": "Ahana improved to 3-0 against Eliza by climbing from 30% T-Zone early to 40% across Games 3–4, winning the pivotal 14-12 Game 2 deuce battle.",
+        "striking_insight": "Working Eliza's back-left corner relentlessly (12:04, 18:26, 19:33, 19:49) wore down her legs and unlocked Ahana's front-left finishes (20:41).",
+        "serve_return_insight": "High right-box lobs (7.1/10) consistently turned the tide after Game 1; starting Game 1 with the same intensity prevents falling behind 0-1."
+      },
+      "pre_match_plan": {
+        "confidence_cue": "You are 3-0 against Eliza and out-clutched her 14-12 in Game 2 — bring your Game 3 T-ownership (40%) from Point 1.",
+        "opponent_strengths": [
+          "Strong Game 1 starter with high-contact paced serves from both boxes (01:14, 02:56).",
+          "Fights hard when down match points (closed from 5-10 to 9-10 in Game 4)."
+        ],
+        "opponent_vulnerabilities": [
+          "Repeatedly stretched into low back-left lunges (12:04, 18:26, 19:33, 21:16) by tight left-wall length.",
+          "Front-left drops (20:41) and deep right splits (08:46) expose her recovery speed late in long rallies."
+        ],
+        "three_keys_for_ahana": [
+          "Start Game 1 Like Game 3: Claim the T immediately instead of spotting her an early lead.",
+          "Camp on Her Back-Left Wall: High right-box lob serves and deep left-wall drives repeatedly stretch her low.",
+          "Stay Tall & Close Out Cleanly: Keep chest upright on back-left saves (00:11, 05:39) and stay straight at 10 points."
+        ],
+        "between_games_cues": [
+          "ATTACK BACK-LEFT — pin her behind the left service box",
+          "OWN THE T EARLY — bring 40% T-control to Game 1",
+          "CHEST TALL — stay upright out of back-left lunges"
+        ],
+        "court_lab_links": [
+          {
+            "focus": "Lunge Stability (6.2 → 7.5)",
+            "drill": "Gym 30 — Upright Split Squats & Skater Bounds",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Game 1 Intensity (30% → 40% T-Zone)",
+            "drill": "Ghost AI — 3-Min Pre-Match Fast-Start Warmup",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Volley Rate (24% → 30%)",
+            "drill": "Solo 30 — 100 Continuous Volleys",
+            "url": "./index.html"
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "2026-05-16-celina-chen",
+      "date": "2026-05-16",
+      "venue": "Arlen Specter US Squash Center (Philadelphia, PA — Court 5)",
+      "event": "2026 Arlen Specter Junior Gold - GU15 Singles",
+      "video_url": "https://youtu.be/4icocNsDjWs",
+      "data_verification": {
+        "attire_confirmed": true,
+        "ahana_attire": "Maroon sleeveless tank top, white pleated skirt, yellow-frame racquet, eyewear",
+        "opponent_attire": "Navy blue t-shirt, white athletic shorts, eyewear, dark ponytail, white-frame racquet",
+        "camera_angle": "Back-wall glass (5-6 ft height) — body-kinematics & zone telemetry (recording covers Games 2–4)",
+        "rating_verified_date": "2026-12-13"
+      },
+      "opponent": {
+        "name": "Celina Chen",
+        "team": "GU15 Junior Gold",
+        "rating": null,
+        "handedness": "Right",
+        "hometown": "TBD",
+        "club_locker_notes": "US Squash GU15 Gold. Tight 4-game battle — Ahana won Game 1 (11-4) and pushed Games 3–4 to 9-11 and 8-11."
+      },
+      "result": {
+        "status": "Loss",
+        "score": "1-3 (11-4, 5-11, 9-11, 8-11)"
+      },
+      "attire": {
+        "ahana": "Maroon tank top, white pleated skirt, yellow racquet",
+        "opponent": "Navy blue t-shirt, white shorts, eyewear, white racquet"
+      },
+      "metrics": {
+        "ahana": {
+          "t_zone_pct": 29,
+          "back_court_pct": 40,
+          "front_court_pct": 15,
+          "mid_perimeter_pct": 16,
+          "volley_rate_pct": 21,
+          "serve_tightness_10": 6.6,
+          "lunge_stability_10": 5.8,
+          "length_depth_10": 6.8
+        },
+        "opponent": {
+          "t_zone_pct": 40,
+          "back_court_pct": 30,
+          "front_court_pct": 15,
+          "mid_perimeter_pct": 15,
+          "volley_rate_pct": 33,
+          "serve_tightness_10": 7.3,
+          "lunge_stability_10": 7.4,
+          "length_depth_10": 7.4
+        }
+      },
+      "fatigue_split": {
+        "early_label": "Early Footage (Game 2: 5-11)",
+        "late_label": "Late Footage (Games 3–4: 9-11, 8-11)",
+        "ahana_t_zone_early": 26,
+        "ahana_t_zone_late": 31,
+        "ahana_lunge_early": 5.6,
+        "ahana_lunge_late": 5.9,
+        "takeaway": "After taking Game 1 (11-4) and dipping in Game 2 (5-11, 26% T-Zone), Ahana fought hard in Games 3–4 (31% T-Zone, 9-11 and 8-11), coming just two points shy of forcing a 5th game."
+      },
+      "rally_duration_profile": {
+        "short_under_5s_pct": 26,
+        "medium_5_to_15s_pct": 46,
+        "long_over_15s_pct": 28,
+        "insight": "Very physical match with 28% long 15s+ rallies (like 14:47–15:02, 16:18–16:48, and 23:17–23:33) — razor-thin margins decided Games 3 and 4."
+      },
+      "movement_heat_points": {
+        "ahana": [
+          {
+            "x": 20,
+            "y": 80,
+            "intensity": 0.88
+          },
+          {
+            "x": 80,
+            "y": 78,
+            "intensity": 0.82
+          },
+          {
+            "x": 50,
+            "y": 54,
+            "intensity": 0.74
+          },
+          {
+            "x": 24,
+            "y": 28,
+            "intensity": 0.58
+          },
+          {
+            "x": 76,
+            "y": 28,
+            "intensity": 0.56
+          },
+          {
+            "x": 22,
+            "y": 56,
+            "intensity": 0.62
+          },
+          {
+            "x": 78,
+            "y": 56,
+            "intensity": 0.6
+          }
+        ],
+        "opponent": [
+          {
+            "x": 50,
+            "y": 50,
+            "intensity": 0.94
+          },
+          {
+            "x": 48,
+            "y": 46,
+            "intensity": 0.8
+          },
+          {
+            "x": 22,
+            "y": 76,
+            "intensity": 0.68
+          },
+          {
+            "x": 78,
+            "y": 74,
+            "intensity": 0.62
+          },
+          {
+            "x": 24,
+            "y": 26,
+            "intensity": 0.62
+          },
+          {
+            "x": 76,
+            "y": 28,
+            "intensity": 0.56
+          }
+        ]
+      },
+      "striking_zones": {
+        "ahana": [
+          {
+            "pin": 1,
+            "x": 24,
+            "y": 28,
+            "timestamp": "04:39",
+            "tag_type": "fix",
+            "label": "Front-Left Full-Extension Lunge",
+            "insight": "Pulled deep into the front-left corner (04:39, 06:25, 11:31) by Celina's straight drops; chest folds low, leaving the back-right open."
+          },
+          {
+            "pin": 2,
+            "x": 20,
+            "y": 80,
+            "timestamp": "13:37",
+            "tag_type": "fix",
+            "label": "Game 3 Back-Left Knee-Drop Dip",
+            "insight": "Drops low onto her knee during Celina's Game 3 surge (13:37, 14:53, 20:44), surrendering the T at 3-5 → 3-8 before clawing back to 9-10."
+          },
+          {
+            "pin": 3,
+            "x": 50,
+            "y": 50,
+            "timestamp": "23:25",
+            "tag_type": "highlight",
+            "label": "Game 4 Match-Ball Grit (6-10 → 8-10)",
+            "insight": "Refuses to fold down 6-10 in Game 4: digs out a 16-second rally (23:17–23:33), stretches Celina front-right (23:30) and back-left (23:31), and climbs to 8-10."
+          }
+        ],
+        "opponent": [
+          {
+            "pin": 1,
+            "x": 24,
+            "y": 26,
+            "timestamp": "02:41",
+            "tag_type": "scout",
+            "label": "Front-Left Stretch Vulnerability",
+            "insight": "Stretched all the way down in the front-left corner (02:41, 03:51, 10:08, 14:52, 17:32) whenever Ahana holds the T and drops tight."
+          },
+          {
+            "pin": 2,
+            "x": 50,
+            "y": 50,
+            "timestamp": "13:35",
+            "tag_type": "scout",
+            "label": "Patient T-Zone Anchor & Counter-Drop",
+            "insight": "Stays compact and balanced on the T (40% T-Zone, 33% volley rate), patiently waiting for loose mid-court balls to attack front-left."
+          },
+          {
+            "pin": 3,
+            "x": 76,
+            "y": 28,
+            "timestamp": "23:30",
+            "tag_type": "scout",
+            "label": "Late-Rally Front-Right Strain",
+            "insight": "In 15s+ rallies (07:10, 23:30), forcing Celina into the front-right corner after deep backhand drives breaks her rhythm."
+          }
+        ]
+      },
+      "serve_targets": {
+        "right_box_to_backhand": {
+          "ahana": [
+            {
+              "x": 24,
+              "y": 32,
+              "type": "lob",
+              "note": "High right-box lob serves (02:03, 14:09, 20:57) pushed Celina deep and started Ahana's best rallies."
+            },
+            {
+              "x": 30,
+              "y": 42,
+              "type": "hard",
+              "note": "Medium-height right-box serves (05:39, 10:18, 18:50) let Celina step forward to attack on return."
+            },
+            {
+              "x": 34,
+              "y": 46,
+              "type": "body",
+              "note": "Extra height and side-wall tightness needed to keep Celina off the T."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 24,
+              "y": 36,
+              "type": "hard",
+              "note": "Clean, consistent right-box serve (00:00, 12:30, 19:29, 23:05) glued to the left wall."
+            },
+            {
+              "x": 22,
+              "y": 30,
+              "type": "lob",
+              "note": "Lofted backhand serve (04:15, 16:59) pushing Ahana behind the service box."
+            },
+            {
+              "x": 28,
+              "y": 42,
+              "type": "body",
+              "note": "Steady depth creating third-ball T control."
+            }
+          ]
+        },
+        "left_box_to_forehand": {
+          "ahana": [
+            {
+              "x": 76,
+              "y": 34,
+              "type": "lob",
+              "note": "Good high left-box lob (03:43, 16:18, 23:53) pushing Celina deep to her forehand."
+            },
+            {
+              "x": 72,
+              "y": 40,
+              "type": "hard",
+              "note": "Solid pace toward right wall (01:49, 11:18, 20:29)."
+            },
+            {
+              "x": 68,
+              "y": 44,
+              "type": "body",
+              "note": "Keep height above Celina's forehand volley reach."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 76,
+              "y": 36,
+              "type": "hard",
+              "note": "Controlled paced left-box serve (00:37, 13:15, 21:13) targeting Ahana's forehand."
+            },
+            {
+              "x": 80,
+              "y": 30,
+              "type": "lob",
+              "note": "High forehand-side lob (06:18, 17:55) pinning Ahana deep right."
+            },
+            {
+              "x": 72,
+              "y": 42,
+              "type": "body",
+              "note": "Few free points — consistent depth from both boxes."
+            }
+          ]
+        }
+      },
+      "tactical_summary": {
+        "movement_insight": "Razor-close 4-game match (won Game 1 11-4, lost Games 3–4 9-11 and 8-11) where Celina's 40% vs. 29% T-Zone edge was the narrow difference.",
+        "striking_insight": "Mid-game back-left knee-drop lunges (13:37, 14:53) and front-left stretches (04:39, 11:31) let Celina build mid-game cushions. When Ahana attacked Celina's front-left (02:41, 14:52) and front-right (23:30), she controlled rallies.",
+        "serve_return_insight": "Swapping flat medium right-box serves for high lobs glued to the left wall prevents Celina from stepping in early on Shot 2."
+      },
+      "pre_match_plan": {
+        "confidence_cue": "You crushed Celina 11-4 in Game 1 and were two points away in Games 3–4 (9-11, 8-11) — you are right there to flip this match.",
+        "opponent_strengths": [
+          "Patient, balanced T-Zone anchor (40% T-Zone, 33% volley rate) who punishes loose mid-court balls with front-left drops.",
+          "Consistent serves from both boxes with very few unforced errors."
+        ],
+        "opponent_vulnerabilities": [
+          "Stretched low into both front corners (front-left 02:41, 14:52; front-right 07:10, 23:30) when pushed deep first.",
+          "Vulnerable to high-tempo straight length + early volley pressure (your 11-4 Game 1 blueprint)."
+        ],
+        "three_keys_for_ahana": [
+          "Lob High From the Right Box: Keep right-box serves lofted tight to the left wall so Celina can't step in early.",
+          "Stop Mid-Game Runs Early: Stay upright on back-left saves (13:37, 14:53) and lift high to reset whenever she strings 2 points together.",
+          "Work Deep-Back → Front-Left/Right: Push her behind the service box first, then attack her front corners (02:41, 23:30)."
+        ],
+        "between_games_cues": [
+          "NO MID-GAME DIPS — lift high to reset after 2 lost points",
+          "DEEP FIRST, THEN FRONT — stretch her front corners",
+          "CHEST TALL — stay upright out of back-left lunges"
+        ],
+        "court_lab_links": [
+          {
+            "focus": "T-Zone Ownership (29% → 38%)",
+            "drill": "Ghost AI — 6-Corner Racquet-Up Pace",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Lunge Stability (5.8 → 7.5)",
+            "drill": "Gym 30 — Upright Split Squats & Skater Bounds",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Volley Rate (21% → 28%)",
+            "drill": "Solo 30 — 100 Continuous Volleys",
+            "url": "./index.html"
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "2026-05-16-shirley-chen",
+      "date": "2026-05-16",
+      "venue": "Arlen Specter US Squash Center (Philadelphia, PA — Court 6)",
+      "event": "2026 Arlen Specter Junior Gold - GU15 Singles",
+      "video_url": "https://youtu.be/nGjvhLS4mIM",
+      "data_verification": {
+        "attire_confirmed": true,
+        "ahana_attire": "Black athletic dress, yellow-frame racquet, long dark ponytail, eyewear",
+        "opponent_attire": "Red-to-white ombre 'SQUASH' t-shirt, lavender/grey shorts, eyewear, tall build, black-frame racquet",
+        "camera_angle": "Back-wall glass (5-6 ft height) — body-kinematics & zone telemetry",
+        "rating_verified_date": "2026-12-13"
+      },
+      "opponent": {
+        "name": "Shirley Chen",
+        "team": "GU15 Junior Gold",
+        "rating": null,
+        "handedness": "Right",
+        "hometown": "TBD",
+        "club_locker_notes": "US Squash GU15 Gold (labeled 'Shirley Chin' on video). Tall opponent with strong reach; Ahana started hot to win Game 1 (11-5) before Shirley took Games 2–4."
+      },
+      "result": {
+        "status": "Loss",
+        "score": "1-3 (11-5, 7-11, 6-11, 5-11)"
+      },
+      "attire": {
+        "ahana": "Black athletic dress, yellow racquet",
+        "opponent": "Red-to-white ombre t-shirt, grey shorts, eyewear, black racquet"
+      },
+      "metrics": {
+        "ahana": {
+          "t_zone_pct": 28,
+          "back_court_pct": 42,
+          "front_court_pct": 14,
+          "mid_perimeter_pct": 16,
+          "volley_rate_pct": 20,
+          "serve_tightness_10": 6.5,
+          "lunge_stability_10": 5.7,
+          "length_depth_10": 6.7
+        },
+        "opponent": {
+          "t_zone_pct": 42,
+          "back_court_pct": 28,
+          "front_court_pct": 15,
+          "mid_perimeter_pct": 15,
+          "volley_rate_pct": 35,
+          "serve_tightness_10": 7.4,
+          "lunge_stability_10": 7.3,
+          "length_depth_10": 7.5
+        }
+      },
+      "fatigue_split": {
+        "early_label": "Early Match (Games 1–2: 11-5, 7-11)",
+        "late_label": "Late Match (Games 3–4: 6-11, 5-11)",
+        "ahana_t_zone_early": 34,
+        "ahana_t_zone_late": 22,
+        "ahana_lunge_early": 6.1,
+        "ahana_lunge_late": 5.3,
+        "takeaway": "Explosive Game 1 win (11-5) owning 34% early T-Zone before Shirley adjusted with deeper pace and tall T-Zone volleys, pushing Ahana down to 22% T-Zone across Games 3–4."
+      },
+      "rally_duration_profile": {
+        "short_under_5s_pct": 31,
+        "medium_5_to_15s_pct": 45,
+        "long_over_15s_pct": 24,
+        "insight": "Once Shirley settled on the T in Game 2, her long wingspan cut off medium-height drives early, ending nearly a third of rallies under 5s."
+      },
+      "movement_heat_points": {
+        "ahana": [
+          {
+            "x": 20,
+            "y": 80,
+            "intensity": 0.9
+          },
+          {
+            "x": 80,
+            "y": 78,
+            "intensity": 0.84
+          },
+          {
+            "x": 50,
+            "y": 54,
+            "intensity": 0.7
+          },
+          {
+            "x": 22,
+            "y": 58,
+            "intensity": 0.62
+          },
+          {
+            "x": 78,
+            "y": 56,
+            "intensity": 0.6
+          },
+          {
+            "x": 24,
+            "y": 28,
+            "intensity": 0.52
+          },
+          {
+            "x": 76,
+            "y": 28,
+            "intensity": 0.5
+          }
+        ],
+        "opponent": [
+          {
+            "x": 50,
+            "y": 50,
+            "intensity": 0.95
+          },
+          {
+            "x": 48,
+            "y": 46,
+            "intensity": 0.82
+          },
+          {
+            "x": 22,
+            "y": 76,
+            "intensity": 0.68
+          },
+          {
+            "x": 78,
+            "y": 74,
+            "intensity": 0.58
+          },
+          {
+            "x": 24,
+            "y": 28,
+            "intensity": 0.56
+          },
+          {
+            "x": 76,
+            "y": 26,
+            "intensity": 0.54
+          }
+        ]
+      },
+      "striking_zones": {
+        "ahana": [
+          {
+            "pin": 1,
+            "x": 50,
+            "y": 50,
+            "timestamp": "04:05",
+            "tag_type": "highlight",
+            "label": "Game 1 11-5 T-Zone Domination",
+            "insight": "Dictated the entire first game from the T (00:13, 02:27, 04:05), keeping length tight down the left wall and stretching Shirley repeatedly."
+          },
+          {
+            "pin": 2,
+            "x": 20,
+            "y": 80,
+            "timestamp": "12:36",
+            "tag_type": "fix",
+            "label": "Late-Match Back-Left Lunge Collapse",
+            "insight": "As Shirley ramped up pace in Games 2–4, deep back-left lunges collapsed low (09:20, 12:36, 16:57), opening mid-court volleys for Shirley."
+          },
+          {
+            "pin": 3,
+            "x": 80,
+            "y": 78,
+            "timestamp": "18:28",
+            "tag_type": "fix",
+            "label": "Deep Back-Right Exit Under Pressure",
+            "insight": "Flat medium-pace exits from the right corner (14:31, 18:28) gave Shirley's long wingspan easy volley intercepts from the T."
+          }
+        ],
+        "opponent": [
+          {
+            "pin": 1,
+            "x": 22,
+            "y": 76,
+            "timestamp": "01:50",
+            "tag_type": "scout",
+            "label": "Tall Frame Stretched Low Back-Left",
+            "insight": "Whenever Ahana hit tight, high length down the left wall (01:50, 07:03, 10:41, 15:03), Shirley's tall frame had to bend awkwardly low."
+          },
+          {
+            "pin": 2,
+            "x": 50,
+            "y": 48,
+            "timestamp": "09:57",
+            "tag_type": "scout",
+            "label": "Long-Reach T-Zone Volley Clamp",
+            "insight": "Adjusted after Game 1 by parking squarely on the T (42% T-Zone, 35% volley rate) and cutting off medium-height drives early."
+          },
+          {
+            "pin": 3,
+            "x": 76,
+            "y": 26,
+            "timestamp": "12:18",
+            "tag_type": "scout",
+            "label": "Front-Corner Stretch Vulnerability",
+            "insight": "Full-stretch lunges in the front-right (12:18) and front-left (12:40) corners disrupted her rhythm whenever Ahana got in front of her."
+          }
+        ]
+      },
+      "serve_targets": {
+        "right_box_to_backhand": {
+          "ahana": [
+            {
+              "x": 24,
+              "y": 30,
+              "type": "lob",
+              "note": "High right-box lob serves in Game 1 (00:36, 02:06, 04:35) cleared Shirley's reach and set up an 11-5 opener."
+            },
+            {
+              "x": 32,
+              "y": 42,
+              "type": "hard",
+              "note": "Lower serves in Games 3–4 (10:15, 13:50) sat right in Shirley's tall backhand strike zone."
+            },
+            {
+              "x": 34,
+              "y": 46,
+              "type": "body",
+              "note": "Keep height well above the service line to deny early volleys."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 22,
+              "y": 34,
+              "type": "hard",
+              "note": "High-contact driven right-box serve (00:07, 07:15, 11:08, 17:11) aimed tight to the left wall."
+            },
+            {
+              "x": 20,
+              "y": 28,
+              "type": "lob",
+              "note": "Deep lofted serve (05:07, 13:31) pinning Ahana behind the service box."
+            },
+            {
+              "x": 26,
+              "y": 40,
+              "type": "body",
+              "note": "Rushed Ahana's backhand return prep in Games 3–4."
+            }
+          ]
+        },
+        "left_box_to_forehand": {
+          "ahana": [
+            {
+              "x": 76,
+              "y": 32,
+              "type": "lob",
+              "note": "High left-box lobs (01:46, 06:04, 15:13) pushed Shirley behind the right service box."
+            },
+            {
+              "x": 72,
+              "y": 42,
+              "type": "hard",
+              "note": "Flatter left-box serves (12:27, 17:58) allowed Shirley to step in on her forehand."
+            },
+            {
+              "x": 68,
+              "y": 44,
+              "type": "body",
+              "note": "Needs extra loft over Shirley's wingspan."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 78,
+              "y": 36,
+              "type": "hard",
+              "note": "Driven left-box serve tight to the right wall (03:26, 08:57, 14:22, 18:50) creating immediate third-ball T ownership."
+            },
+            {
+              "x": 80,
+              "y": 30,
+              "type": "lob",
+              "note": "High forehand-side lob (06:31, 16:33) dying deep behind the service box."
+            },
+            {
+              "x": 74,
+              "y": 42,
+              "type": "body",
+              "note": "Consistent depth throughout Games 2–4."
+            }
+          ]
+        }
+      },
+      "tactical_summary": {
+        "movement_insight": "Ahana came out firing (11-5, 34% early T-Zone) before Shirley's tall T-Zone adjustment (42%) pushed Ahana back to 22% T-Zone across Games 3–4.",
+        "striking_insight": "Classic tall-opponent pattern: high, tight left-wall length stretched Shirley low in Game 1 (01:50, 07:03, 10:41), while flatter mid-match exits fed her 35% volley rate.",
+        "serve_return_insight": "Maintaining Game 1's high-arcing lob serves across all four games is critical so tall opponents like Shirley cannot camp on the T."
+      },
+      "pre_match_plan": {
+        "confidence_cue": "You blitzed Shirley 11-5 in Game 1 — keep lifting high over her reach and she cannot stay on the T.",
+        "opponent_strengths": [
+          "Tall frame with a long volley wingspan (42% T-Zone, 35% volley rate) — clamps down on flat medium-height balls.",
+          "High-contact paced serves from both boxes (07:15, 14:22, 18:50)."
+        ],
+        "opponent_vulnerabilities": [
+          "Tall build bends awkwardly low on high, tight left-wall length (01:50, 07:03, 10:41, 15:03).",
+          "Stretched out in both front corners (12:18, 12:40) whenever you clear her volley and take the T."
+        ],
+        "three_keys_for_ahana": [
+          "Never Drop Serve Height After Game 1: Keep your 00:36 / 04:35 high lob serves going in Games 2–4 to clear her reach.",
+          "Swap Flat Exits for High Lobs: When pinned deep right (18:28) or back-left (12:36), lift high to reset rather than feeding her volley.",
+          "Stretch Her Low Back-Left & Front-Right: Work the back-left corner first (01:50, 10:41), then attack the front corners (12:18, 12:40)."
+        ],
+        "between_games_cues": [
+          "KEEP LOBBING HIGH — don't drop your height in Games 2–4",
+          "MAKE HER BEND — tight left-wall length + front drops",
+          "CHEST TALL — stay upright out of deep corner saves"
+        ],
+        "court_lab_links": [
+          {
+            "focus": "T-Zone Ownership (28% → 36%)",
+            "drill": "Ghost AI — 6-Corner Racquet-Up Pace",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Lunge Stability (5.7 → 7.5)",
+            "drill": "Gym 30 — Upright Split Squats & Skater Bounds",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Serve Tightness (6.5 → 7.5)",
             "drill": "Solo 30 — High Lob Target Serves",
             "url": "./index.html"
           }
