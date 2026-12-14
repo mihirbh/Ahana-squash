@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0",
+  "schema_version": "2.1",
   "player_profile": {
     "name": "Ahana Bhansali",
     "team": "Deerfield Academy Girls Varsity '30",
@@ -35,7 +35,7 @@
       "match_id": "2026-12-05-eloise-oakley",
       "date": "2026-12-05",
       "venue": "Hotchkiss School (Salisbury, CT)",
-      "event": "NEPSAC Girls Varsity Squash",
+      "event": "Girls Varsity - Hotchkiss School / Deerfield Academy (3S)",
       "video_url": "",
       "data_verification": {
         "attire_confirmed": true,
@@ -54,7 +54,7 @@
       },
       "result": {
         "status": "Loss",
-        "score": "Varsity Match (Team 0-7)"
+        "score": "0-3 (5-11, 4-11, 3-11)"
       },
       "attire": {
         "ahana": "White dress",
@@ -373,73 +373,2208 @@
   ],
   "club_locker_watchlist": [
     {
-      "name": "Emma Hesselsweet",
-      "division": "GU15 / Regional Gold",
-      "last_played": "2026-01-18",
+      "name": "Lilianna Fan",
+      "division": "H2H: 0-7 (7 career matches)",
+      "last_played": "2026-02-28",
       "events": [
-        "Northeast Regional Gold (Rye, NY - Jan 2026)",
-        "U.S. Junior Open (GU13 - Dec 2024)"
+        "Last meeting: 2026-02-28 \u2014 (L) 11-7, 11-4, 11-8"
       ],
-      "status": "Club Locker History \u2014 Upload next match video to unlock 3-layer heat maps."
-    },
-    {
-      "name": "Zahra Khan",
-      "division": "GU15 / Regional Gold",
-      "last_played": "2026-01-18",
-      "events": [
-        "Northeast Regional Gold (Rye, NY - Jan 2026)"
-      ],
-      "status": "Club Locker History \u2014 Upload next match video to unlock 3-layer heat maps."
-    },
-    {
-      "name": "Sloan Vassal",
-      "division": "GU15 Gold",
-      "last_played": "2026-01-01",
-      "events": [
-        "US Squash Gold Division"
-      ],
-      "status": "Club Locker History \u2014 Upload next match video to unlock 3-layer heat maps."
+      "status": "Priority Repeat Opponent \u2014 Upload video to unlock 3-layer heat maps & rematch diff."
     },
     {
       "name": "Kyra Kaul",
-      "division": "GU15 Gold",
-      "last_played": "2026-01-01",
+      "division": "H2H: 7-0 (7 career matches)",
+      "last_played": "2026-11-21",
       "events": [
-        "US Squash Gold Division"
+        "Last meeting: 2026-11-21 \u2014 (W) 6-11, 11-7, 11-9, 12-10"
       ],
-      "status": "Club Locker History \u2014 Upload next match video to unlock 3-layer heat maps."
+      "status": "Priority Repeat Opponent \u2014 Upload video to unlock 3-layer heat maps & rematch diff."
+    },
+    {
+      "name": "Blake King",
+      "division": "H2H: 2-4 (6 career matches)",
+      "last_played": "2024-12-08",
+      "events": [
+        "Last meeting: 2024-12-08 \u2014 (L) 11-5, 11-2, 14-12"
+      ],
+      "status": "Priority Repeat Opponent \u2014 Upload video to unlock 3-layer heat maps & rematch diff."
+    },
+    {
+      "name": "Brooke Erickson",
+      "division": "H2H: 1-4 (5 career matches)",
+      "last_played": "2026-08-29",
+      "events": [
+        "Last meeting: 2026-08-29 \u2014 (L) 10-12, 11-6, 11-2, 11-9"
+      ],
+      "status": "Priority Repeat Opponent \u2014 Upload video to unlock 3-layer heat maps & rematch diff."
+    },
+    {
+      "name": "Emma Watkins",
+      "division": "H2H: 1-4 (5 career matches)",
+      "last_played": "2026-11-21",
+      "events": [
+        "Last meeting: 2026-11-21 \u2014 (L) 11-6, 11-4, 11-7"
+      ],
+      "status": "Priority Repeat Opponent \u2014 Upload video to unlock 3-layer heat maps & rematch diff."
+    },
+    {
+      "name": "Julie Ye",
+      "division": "H2H: 1-4 (5 career matches)",
+      "last_played": "2025-02-15",
+      "events": [
+        "Last meeting: 2025-02-15 \u2014 (L) 9-11, 11-7, 11-6, 11-8"
+      ],
+      "status": "Priority Repeat Opponent \u2014 Upload video to unlock 3-layer heat maps & rematch diff."
+    },
+    {
+      "name": "Malhaar Sethi",
+      "division": "H2H: 5-0 (5 career matches)",
+      "last_played": "2023-04-28",
+      "events": [
+        "Last meeting: 2023-04-28 \u2014 (W) 11-3, 11-9, 11-1"
+      ],
+      "status": "Priority Repeat Opponent \u2014 Upload video to unlock 3-layer heat maps & rematch diff."
+    },
+    {
+      "name": "Penelope Liu",
+      "division": "H2H: 5-0 (5 career matches)",
+      "last_played": "2025-11-30",
+      "events": [
+        "Last meeting: 2025-11-30 \u2014 (W) 11-6, 6-11, 11-3, 11-8"
+      ],
+      "status": "Priority Repeat Opponent \u2014 Upload video to unlock 3-layer heat maps & rematch diff."
+    },
+    {
+      "name": "Camille Captain",
+      "division": "H2H: 0-4 (4 career matches)",
+      "last_played": "2024-09-22",
+      "events": [
+        "Last meeting: 2024-09-22 \u2014 (L) 12-10, 6-11, 12-10, 11-9"
+      ],
+      "status": "Priority Repeat Opponent \u2014 Upload video to unlock 3-layer heat maps & rematch diff."
+    },
+    {
+      "name": "Emma Hesselsweet",
+      "division": "H2H: 0-4 (4 career matches)",
+      "last_played": "2026-02-27",
+      "events": [
+        "Last meeting: 2026-02-27 \u2014 (L) 11-7, 11-7, 11-7"
+      ],
+      "status": "Priority Repeat Opponent \u2014 Upload video to unlock 3-layer heat maps & rematch diff."
+    },
+    {
+      "name": "Katia Dreyfus",
+      "division": "H2H: 0-4 (4 career matches)",
+      "last_played": "2026-01-10",
+      "events": [
+        "Last meeting: 2026-01-10 \u2014 (L) 11-3, 11-4, 11-3"
+      ],
+      "status": "Priority Repeat Opponent \u2014 Upload video to unlock 3-layer heat maps & rematch diff."
+    },
+    {
+      "name": "Ella Zhang",
+      "division": "H2H: 1-3 (4 career matches)",
+      "last_played": "2025-11-28",
+      "events": [
+        "Last meeting: 2025-11-28 \u2014 (L) 11-4, 9-11, 11-6, 11-8"
+      ],
+      "status": "Priority Repeat Opponent \u2014 Upload video to unlock 3-layer heat maps & rematch diff."
+    },
+    {
+      "name": "Medha Kothapalli",
+      "division": "H2H: 1-3 (4 career matches)",
+      "last_played": "2026-11-22",
+      "events": [
+        "Last meeting: 2026-11-22 \u2014 (W) 11-3, 11-6, 8-11, 11-8"
+      ],
+      "status": "Priority Repeat Opponent \u2014 Upload video to unlock 3-layer heat maps & rematch diff."
+    },
+    {
+      "name": "Anya Ray",
+      "division": "H2H: 3-1 (4 career matches)",
+      "last_played": "2026-11-22",
+      "events": [
+        "Last meeting: 2026-11-22 \u2014 (L) 11-5 RE"
+      ],
+      "status": "Priority Repeat Opponent \u2014 Upload video to unlock 3-layer heat maps & rematch diff."
+    },
+    {
+      "name": "Lilly Lake",
+      "division": "H2H: 3-1 (4 career matches)",
+      "last_played": "2026-05-02",
+      "events": [
+        "Last meeting: 2026-05-02 \u2014 (W) 11-6, 11-9, 11-3"
+      ],
+      "status": "Priority Repeat Opponent \u2014 Upload video to unlock 3-layer heat maps & rematch diff."
     }
   ],
   "season_schedule_2026_27": [
     {
       "date": "2026-12-05",
-      "opponent": "Berkshire School",
+      "opponent": "Berkshire School (Ellie Ryder, 3S)",
       "location": "Away (@ Hotchkiss)",
-      "result": "Win 5-2"
+      "result": "Win 3-0 (12-10, 11-8, 11-5)"
     },
     {
       "date": "2026-12-05",
-      "opponent": "Hotchkiss School",
+      "opponent": "Hotchkiss School (Eloise Oakley, 3S)",
       "location": "Away",
-      "result": "Loss 0-7"
+      "result": "Loss 0-3 (5-11, 4-11, 3-11)"
     },
     {
       "date": "2026-12-09",
-      "opponent": "Milton Academy",
+      "opponent": "Milton Academy (Alisha Xu, 3S)",
       "location": "Away",
-      "result": "Win 6-1"
-    },
-    {
-      "date": "2026-12-12",
-      "opponent": "Groton School",
-      "location": "Away",
-      "result": "Completed"
+      "result": "Loss RE (2-11, 11-8 RE)"
     },
     {
       "date": "2026-12-16",
       "opponent": "Groton School",
-      "location": "Home (3:45 PM)",
+      "location": "Home \u2014 Deerfield Academy (3:45 PM)",
       "result": "Upcoming"
+    },
+    {
+      "date": "2027-01-09",
+      "opponent": "Phillips Exeter Academy",
+      "location": "Home \u2014 Deerfield Academy (1:00 PM)",
+      "result": "Upcoming"
+    },
+    {
+      "date": "2027-01-16",
+      "opponent": "Choate Rosemary Hall",
+      "location": "Home \u2014 Deerfield Academy (1:00 PM)",
+      "result": "Upcoming"
+    },
+    {
+      "date": "2027-01-20",
+      "opponent": "Westover School",
+      "location": "Away \u2014 Westover School (4:00 PM)",
+      "result": "Upcoming"
+    },
+    {
+      "date": "2027-01-23",
+      "opponent": "Sacred Heart Greenwich",
+      "location": "Neutral \u2014 Westminster School (1:30 PM)",
+      "result": "Upcoming"
+    }
+  ],
+  "career_summary": {
+    "since": "2021-05-01",
+    "total_matches": 225,
+    "wins": 125,
+    "losses": 100,
+    "win_pct": 55.6,
+    "five_game_wins": 28,
+    "five_game_losses": 14,
+    "five_game_win_pct": 66.7,
+    "comeback_wins_down_0_1": 32,
+    "reverse_sweeps_down_0_2": 7,
+    "by_year": [
+      {
+        "year": "2021",
+        "w": 3,
+        "l": 13
+      },
+      {
+        "year": "2022",
+        "w": 22,
+        "l": 11
+      },
+      {
+        "year": "2023",
+        "w": 27,
+        "l": 21
+      },
+      {
+        "year": "2024",
+        "w": 34,
+        "l": 25
+      },
+      {
+        "year": "2025",
+        "w": 12,
+        "l": 11
+      },
+      {
+        "year": "2026",
+        "w": 27,
+        "l": 19
+      }
+    ]
+  },
+  "head_to_head": [
+    {
+      "name": "Lilianna Fan",
+      "w": 0,
+      "l": 7,
+      "total": 7,
+      "last_date": "2026-02-28",
+      "last_result": "L",
+      "last_score": "11-7, 11-4, 11-8"
+    },
+    {
+      "name": "Kyra Kaul",
+      "w": 7,
+      "l": 0,
+      "total": 7,
+      "last_date": "2026-11-21",
+      "last_result": "W",
+      "last_score": "6-11, 11-7, 11-9, 12-10"
+    },
+    {
+      "name": "Blake King",
+      "w": 2,
+      "l": 4,
+      "total": 6,
+      "last_date": "2024-12-08",
+      "last_result": "L",
+      "last_score": "11-5, 11-2, 14-12"
+    },
+    {
+      "name": "Brooke Erickson",
+      "w": 1,
+      "l": 4,
+      "total": 5,
+      "last_date": "2026-08-29",
+      "last_result": "L",
+      "last_score": "10-12, 11-6, 11-2, 11-9"
+    },
+    {
+      "name": "Emma Watkins",
+      "w": 1,
+      "l": 4,
+      "total": 5,
+      "last_date": "2026-11-21",
+      "last_result": "L",
+      "last_score": "11-6, 11-4, 11-7"
+    },
+    {
+      "name": "Julie Ye",
+      "w": 1,
+      "l": 4,
+      "total": 5,
+      "last_date": "2025-02-15",
+      "last_result": "L",
+      "last_score": "9-11, 11-7, 11-6, 11-8"
+    },
+    {
+      "name": "Malhaar Sethi",
+      "w": 5,
+      "l": 0,
+      "total": 5,
+      "last_date": "2023-04-28",
+      "last_result": "W",
+      "last_score": "11-3, 11-9, 11-1"
+    },
+    {
+      "name": "Penelope Liu",
+      "w": 5,
+      "l": 0,
+      "total": 5,
+      "last_date": "2025-11-30",
+      "last_result": "W",
+      "last_score": "11-6, 6-11, 11-3, 11-8"
+    },
+    {
+      "name": "Camille Captain",
+      "w": 0,
+      "l": 4,
+      "total": 4,
+      "last_date": "2024-09-22",
+      "last_result": "L",
+      "last_score": "12-10, 6-11, 12-10, 11-9"
+    },
+    {
+      "name": "Emma Hesselsweet",
+      "w": 0,
+      "l": 4,
+      "total": 4,
+      "last_date": "2026-02-27",
+      "last_result": "L",
+      "last_score": "11-7, 11-7, 11-7"
+    },
+    {
+      "name": "Katia Dreyfus",
+      "w": 0,
+      "l": 4,
+      "total": 4,
+      "last_date": "2026-01-10",
+      "last_result": "L",
+      "last_score": "11-3, 11-4, 11-3"
+    },
+    {
+      "name": "Ella Zhang",
+      "w": 1,
+      "l": 3,
+      "total": 4,
+      "last_date": "2025-11-28",
+      "last_result": "L",
+      "last_score": "11-4, 9-11, 11-6, 11-8"
+    },
+    {
+      "name": "Medha Kothapalli",
+      "w": 1,
+      "l": 3,
+      "total": 4,
+      "last_date": "2026-11-22",
+      "last_result": "W",
+      "last_score": "11-3, 11-6, 8-11, 11-8"
+    },
+    {
+      "name": "Anya Ray",
+      "w": 3,
+      "l": 1,
+      "total": 4,
+      "last_date": "2026-11-22",
+      "last_result": "L",
+      "last_score": "11-5 RE"
+    },
+    {
+      "name": "Lilly Lake",
+      "w": 3,
+      "l": 1,
+      "total": 4,
+      "last_date": "2026-05-02",
+      "last_result": "W",
+      "last_score": "11-6, 11-9, 11-3"
+    },
+    {
+      "name": "Sloan Vassel",
+      "w": 1,
+      "l": 2,
+      "total": 3,
+      "last_date": "2025-02-17",
+      "last_result": "L",
+      "last_score": "11-6, 9-11, 12-10, 11-8"
+    },
+    {
+      "name": "Grace Foley",
+      "w": 2,
+      "l": 1,
+      "total": 3,
+      "last_date": "2024-02-02",
+      "last_result": "W",
+      "last_score": "11-9, 11-7, 11-4"
+    },
+    {
+      "name": "Kayin Ackah",
+      "w": 2,
+      "l": 1,
+      "total": 3,
+      "last_date": "2024-03-02",
+      "last_result": "L",
+      "last_score": "11-5, 11-8, 11-7"
+    },
+    {
+      "name": "Sophie Vadasdi",
+      "w": 2,
+      "l": 1,
+      "total": 3,
+      "last_date": "2023-09-24",
+      "last_result": "W",
+      "last_score": "11-8, 11-9, 8-11, 7-11, 11-4"
+    },
+    {
+      "name": "Eliza Haines",
+      "w": 3,
+      "l": 0,
+      "total": 3,
+      "last_date": "2026-05-17",
+      "last_result": "W",
+      "last_score": "7-11, 14-12, 11-5, 11-9"
+    },
+    {
+      "name": "Margot Jennings",
+      "w": 3,
+      "l": 0,
+      "total": 3,
+      "last_date": "2025-02-16",
+      "last_result": "W",
+      "last_score": "8-11, 11-7, 11-9, 6-11, 11-6"
+    },
+    {
+      "name": "Maya Voccola",
+      "w": 3,
+      "l": 0,
+      "total": 3,
+      "last_date": "2023-04-16",
+      "last_result": "W",
+      "last_score": "11-9, 14-12, 13-11"
+    },
+    {
+      "name": "Aiden Zhao",
+      "w": 0,
+      "l": 2,
+      "total": 2,
+      "last_date": "2026-02-11",
+      "last_result": "L",
+      "last_score": "11-8, 11-4, 14-12"
+    },
+    {
+      "name": "Anneka Patel",
+      "w": 0,
+      "l": 2,
+      "total": 2,
+      "last_date": "2024-12-14",
+      "last_result": "L",
+      "last_score": "11-2, 11-6, 11-3"
+    },
+    {
+      "name": "Audrey Demong",
+      "w": 0,
+      "l": 2,
+      "total": 2,
+      "last_date": "2023-09-23",
+      "last_result": "L",
+      "last_score": "11-9, 11-4, 11-8"
+    },
+    {
+      "name": "Ayla Rahim",
+      "w": 0,
+      "l": 2,
+      "total": 2,
+      "last_date": "2024-05-04",
+      "last_result": "L",
+      "last_score": "8-11, 11-6, 11-8, 11-9"
+    },
+    {
+      "name": "Charles Boller-Malik",
+      "w": 0,
+      "l": 2,
+      "total": 2,
+      "last_date": "2022-04-30",
+      "last_result": "L",
+      "last_score": "11-8, 11-5, 11-9"
+    },
+    {
+      "name": "Claire O'mara",
+      "w": 0,
+      "l": 2,
+      "total": 2,
+      "last_date": "2021-11-13",
+      "last_result": "L",
+      "last_score": "11-5, 11-5, 11-6"
+    },
+    {
+      "name": "Eva Soldatovich",
+      "w": 0,
+      "l": 2,
+      "total": 2,
+      "last_date": "2023-11-04",
+      "last_result": "L",
+      "last_score": "11-9, 11-7, 11-8"
+    },
+    {
+      "name": "Faye Mo",
+      "w": 0,
+      "l": 2,
+      "total": 2,
+      "last_date": "2025-11-29",
+      "last_result": "L",
+      "last_score": "8-11, 11-1, 11-4, 11-4"
+    },
+    {
+      "name": "Faye-Mimi Purtuc",
+      "w": 0,
+      "l": 2,
+      "total": 2,
+      "last_date": "2026-05-02",
+      "last_result": "L",
+      "last_score": "11-3, 11-3, 11-7"
+    },
+    {
+      "name": "Caroline Masucci",
+      "w": 1,
+      "l": 1,
+      "total": 2,
+      "last_date": "2024-05-05",
+      "last_result": "W",
+      "last_score": "11-9, 13-11, 11-6"
+    },
+    {
+      "name": "Cecilia Wurtz",
+      "w": 1,
+      "l": 1,
+      "total": 2,
+      "last_date": "2024-05-03",
+      "last_result": "W",
+      "last_score": "11-6, 11-2, 11-3"
+    },
+    {
+      "name": "Gemma Cooper",
+      "w": 1,
+      "l": 1,
+      "total": 2,
+      "last_date": "2026-02-28",
+      "last_result": "W",
+      "last_score": "11-6, 11-4, 11-5"
+    },
+    {
+      "name": "Olivia Chung",
+      "w": 1,
+      "l": 1,
+      "total": 2,
+      "last_date": "2026-04-04",
+      "last_result": "L",
+      "last_score": "8-11, 11-9, 11-7, 7-11, 15-13"
+    },
+    {
+      "name": "Siddhi Mhaske",
+      "w": 1,
+      "l": 1,
+      "total": 2,
+      "last_date": "2024-04-19",
+      "last_result": "L",
+      "last_score": "8-11, 11-6, 11-7, 11-9"
+    },
+    {
+      "name": "Sydney Hellinger",
+      "w": 1,
+      "l": 1,
+      "total": 2,
+      "last_date": "2023-05-10",
+      "last_result": "W",
+      "last_score": "11-7, 12-14, 11-8, 11-8"
+    },
+    {
+      "name": "Aalene E Bilal",
+      "w": 2,
+      "l": 0,
+      "total": 2,
+      "last_date": "2026-08-30",
+      "last_result": "W",
+      "last_score": "10-12, 11-3, 6-11, 11-7, 11-9"
+    },
+    {
+      "name": "Akira Gaddam",
+      "w": 2,
+      "l": 0,
+      "total": 2,
+      "last_date": "2023-04-15",
+      "last_result": "W",
+      "last_score": "11-4, 11-0, 11-0"
+    },
+    {
+      "name": "Astrid Clark",
+      "w": 2,
+      "l": 0,
+      "total": 2,
+      "last_date": "2024-09-21",
+      "last_result": "W",
+      "last_score": "11-4, 11-4, 11-7"
+    },
+    {
+      "name": "Circe Weber",
+      "w": 2,
+      "l": 0,
+      "total": 2,
+      "last_date": "2023-10-07",
+      "last_result": "W",
+      "last_score": "11-1, 11-0, 11-1"
+    },
+    {
+      "name": "Clare Miner",
+      "w": 2,
+      "l": 0,
+      "total": 2,
+      "last_date": "2024-02-04",
+      "last_result": "W",
+      "last_score": "11-2, 11-1, 11-2"
+    },
+    {
+      "name": "Eira Kashyap",
+      "w": 2,
+      "l": 0,
+      "total": 2,
+      "last_date": "2023-02-20",
+      "last_result": "W",
+      "last_score": "11-8, 11-4, 11-5"
+    },
+    {
+      "name": "Kaitlyn Kwun",
+      "w": 2,
+      "l": 0,
+      "total": 2,
+      "last_date": "2022-12-03",
+      "last_result": "W",
+      "last_score": "11-8, 11-3, 11-6"
+    }
+  ],
+  "career_matches": [
+    {
+      "result": "L",
+      "opponent": "Alisha Xu",
+      "score": "2-11, 11-8 RE",
+      "date": "2026-12-09",
+      "type": "LEAGUE"
+    },
+    {
+      "result": "L",
+      "opponent": "Eloise Oakley",
+      "score": "11-5, 11-4, 11-3",
+      "date": "2026-12-05",
+      "type": "LEAGUE"
+    },
+    {
+      "result": "W",
+      "opponent": "Ellie Ryder",
+      "score": "12-10, 11-8, 11-5",
+      "date": "2026-12-05",
+      "type": "LEAGUE"
+    },
+    {
+      "result": "L",
+      "opponent": "Anya Ray",
+      "score": "11-5 RE",
+      "date": "2026-11-22",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Medha Kothapalli",
+      "score": "11-3, 11-6, 8-11, 11-8",
+      "date": "2026-11-22",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Emma Watkins",
+      "score": "11-6, 11-4, 11-7",
+      "date": "2026-11-21",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Kyra Kaul",
+      "score": "6-11, 11-7, 11-9, 12-10",
+      "date": "2026-11-21",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Claudia Gabel",
+      "score": "5-11, 11-3, 11-3, 11-8",
+      "date": "2026-11-20",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Chloe Li",
+      "score": "7-11, 11-7, 11-8, 8-11, 11-9",
+      "date": "2026-08-30",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Aalene E Bilal",
+      "score": "10-12, 11-3, 6-11, 11-7, 11-9",
+      "date": "2026-08-30",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Rachel Gilje",
+      "score": "11-4, 11-4, 11-0",
+      "date": "2026-08-29",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Brooke Erickson",
+      "score": "10-12, 11-6, 11-2, 11-9",
+      "date": "2026-08-29",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Alice Wang",
+      "score": "11-7, 11-1, 11-9",
+      "date": "2026-08-28",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Neil Seoni",
+      "score": "7-11, 11-9, 11-8, 11-4",
+      "date": "2026-06-13",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Arjun Gill",
+      "score": "11-7, 3-11, 11-9, 11-5",
+      "date": "2026-06-10",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Brady Yang",
+      "score": "11-8, 11-6, 11-3",
+      "date": "2026-05-31",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Anna Krason",
+      "score": "11-6, 11-3, 12-10",
+      "date": "2026-05-19",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Keziah A Ahondo",
+      "score": "11-1, 11-3, 11-1",
+      "date": "2026-05-17",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Eliza Haines",
+      "score": "7-11, 14-12, 11-5, 11-9",
+      "date": "2026-05-17",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Celina Chen",
+      "score": "4-11, 11-5, 11-9, 11-8",
+      "date": "2026-05-16",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Tara Kanumuru",
+      "score": "11-9, 11-5, 11-8",
+      "date": "2026-05-16",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Shirley Chen",
+      "score": "5-11, 11-7, 11-6, 11-5",
+      "date": "2026-05-16",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Angela Lu",
+      "score": "11-1, 11-4, 11-1",
+      "date": "2026-05-15",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Emma Watkins",
+      "score": "11-4, 11-1, 11-5",
+      "date": "2026-05-02",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Lilly Lake",
+      "score": "11-6, 11-9, 11-3",
+      "date": "2026-05-02",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Faye-Mimi Purtuc",
+      "score": "11-3, 11-3, 11-7",
+      "date": "2026-05-02",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Kyra Kaul",
+      "score": "8-11, 12-10, 5-11, 11-5, 11-6",
+      "date": "2026-05-01",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Anya Mundi",
+      "score": "6-11, 11-5, 11-7, 11-4",
+      "date": "2026-04-05",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Kyra Kaul",
+      "score": "10-12, 11-4, 11-5, 11-1",
+      "date": "2026-04-05",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Olivia Chung",
+      "score": "8-11, 11-9, 11-7, 7-11, 15-13",
+      "date": "2026-04-04",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Ava Yang",
+      "score": "11-4, 11-5, 14-12",
+      "date": "2026-04-04",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Laura Techar",
+      "score": "11-13, 11-3, 14-12, 11-3",
+      "date": "2026-04-04",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Miranda Zhou",
+      "score": "11-5, 11-1, 11-0",
+      "date": "2026-04-03",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Claire Stienes",
+      "score": "11-2, 11-2, 11-3",
+      "date": "2026-03-22",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Aria Khandelwal",
+      "score": "11-7, 11-1, 11-5",
+      "date": "2026-03-22",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Analisa Caracciolo",
+      "score": "11-2, 11-4, 11-5",
+      "date": "2026-03-21",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Ashley Wen",
+      "score": "11-3, 11-2, 11-3",
+      "date": "2026-03-21",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Alexa Miller",
+      "score": "11-2, 11-1, 11-4",
+      "date": "2026-03-20",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Lilianna Fan",
+      "score": "11-7, 11-4, 11-8",
+      "date": "2026-02-28",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Gemma Cooper",
+      "score": "11-6, 11-4, 11-5",
+      "date": "2026-02-28",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Emma Hesselsweet",
+      "score": "11-7, 11-7, 11-7",
+      "date": "2026-02-27",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Aiden Zhao",
+      "score": "11-8, 11-4, 14-12",
+      "date": "2026-02-11",
+      "type": "LADDER"
+    },
+    {
+      "result": "L",
+      "opponent": "Emma Hesselsweet",
+      "score": "11-6, 11-9, 11-3",
+      "date": "2026-01-10",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Jamila Morsy",
+      "score": "11-6, 12-10, 11-3",
+      "date": "2026-01-10",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Katia Dreyfus",
+      "score": "11-3, 11-4, 11-3",
+      "date": "2026-01-10",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Zahra Khan",
+      "score": "8-11, 11-9, 4-11, 11-9, 11-7",
+      "date": "2026-01-09",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Aiden Zhao",
+      "score": "11-5, 7-11, 11-4, 11-3",
+      "date": "2025-12-15",
+      "type": "LADDER"
+    },
+    {
+      "result": "W",
+      "opponent": "Lyla Yoo",
+      "score": "11-3, 8-11, 11-4, 9-11, 11-8",
+      "date": "2025-11-30",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Penelope Liu",
+      "score": "11-6, 6-11, 11-3, 11-8",
+      "date": "2025-11-30",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Angelina Wen",
+      "score": "11-5, 11-4, 11-2",
+      "date": "2025-11-29",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Faye Mo",
+      "score": "8-11, 11-1, 11-4, 11-4",
+      "date": "2025-11-29",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Ella Zhang",
+      "score": "11-4, 9-11, 11-6, 11-8",
+      "date": "2025-11-28",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Grace H. Handy",
+      "score": "11-9, 12-10, 11-9",
+      "date": "2025-04-06",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "SaiAmulya Vedartham",
+      "score": "11-13, 11-9, 6-11, 11-9, 11-4",
+      "date": "2025-04-06",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Zenia Khan",
+      "score": "11-7, 11-8, 11-5",
+      "date": "2025-04-05",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Angelina Xin",
+      "score": "11-2, 11-3, 11-5",
+      "date": "2025-04-05",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Zushmalene M Bilal",
+      "score": "7-11, 11-7, 11-6, 14-12",
+      "date": "2025-03-15",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Asha Ponnuru",
+      "score": "11-6, 2-11, 15-13, 11-3",
+      "date": "2025-03-15",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Medha Kothapalli",
+      "score": "11-3, 7-11, 11-8, 11-5",
+      "date": "2025-03-14",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Amrita Swaminathan",
+      "score": "11-2, 11-4, 11-1",
+      "date": "2025-03-14",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Sloan Vassel",
+      "score": "11-6, 9-11, 12-10, 11-8",
+      "date": "2025-02-17",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Margot Jennings",
+      "score": "8-11, 11-7, 11-9, 6-11, 11-6",
+      "date": "2025-02-16",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Shreya Pant",
+      "score": "11-1, 11-0, 11-7",
+      "date": "2025-02-16",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Katia Dreyfus",
+      "score": "5-11, 11-6, 13-11, 11-4",
+      "date": "2025-02-15",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Julie Ye",
+      "score": "9-11, 11-7, 11-6, 11-8",
+      "date": "2025-02-15",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Penelope Liu",
+      "score": "11-6, 11-6, 9-11, 11-4",
+      "date": "2025-01-12",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Alison Zhou",
+      "score": "7-11, 9-11, 11-7, 11-5, 11-5",
+      "date": "2025-01-12",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Brooke Erickson",
+      "score": "11-7, 8-11, 11-7, 4-11, 12-10",
+      "date": "2025-01-11",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Olivia Chung",
+      "score": "3-11, 7-11, 11-7, 11-7, 13-11",
+      "date": "2025-01-11",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Emma Hesselsweet",
+      "score": "12-10, 11-4, 11-9",
+      "date": "2024-12-17",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Anya Ray",
+      "score": "5-11, 12-10, 11-3, 11-6",
+      "date": "2024-12-16",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Brooke Erickson",
+      "score": "11-5, 3-11, 6-11, 11-8, 11-8",
+      "date": "2024-12-16",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Aalene E Bilal",
+      "score": "11-8, 11-2, 11-9",
+      "date": "2024-12-15",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Amira Ahluwalia",
+      "score": "11-3, 11-1, 11-1",
+      "date": "2024-12-15",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Anneka Patel",
+      "score": "11-2, 11-6, 11-3",
+      "date": "2024-12-14",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Emily C Concha",
+      "score": "11-3, 11-4, 11-4",
+      "date": "2024-12-14",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Blake King",
+      "score": "11-5, 11-2, 14-12",
+      "date": "2024-12-08",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Lilianna Fan",
+      "score": "11-7, 11-3, 11-5",
+      "date": "2024-12-07",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Katherine S. Brookshire",
+      "score": "11-7, 11-5, 11-5",
+      "date": "2024-12-07",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Medha Kothapalli",
+      "score": "11-4, 11-3, 11-5",
+      "date": "2024-11-10",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Megha Ravichandran",
+      "score": "11-4, 12-10, 11-6",
+      "date": "2024-11-09",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Anneka Patel",
+      "score": "13-11, 11-3, 11-5",
+      "date": "2024-11-09",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Lilianna Fan",
+      "score": "12-10, 11-3, 9-11, 11-6",
+      "date": "2024-10-20",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Anaya Bhandari",
+      "score": "7-11, 11-8, 11-6, 11-7",
+      "date": "2024-10-20",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Anya Ray",
+      "score": "11-5, 11-4, 9-11, 11-5",
+      "date": "2024-10-19",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Blake King",
+      "score": "7-11, 11-4, 11-5, 11-6",
+      "date": "2024-10-19",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Camille Captain",
+      "score": "12-10, 6-11, 12-10, 11-9",
+      "date": "2024-09-22",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Anna Chen",
+      "score": "11-3, 11-5, 11-3",
+      "date": "2024-09-22",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Eliza Haines",
+      "score": "11-1, 10-12, 11-8, 11-6",
+      "date": "2024-09-21",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Astrid Clark",
+      "score": "11-4, 11-4, 11-7",
+      "date": "2024-09-21",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Emma Watkins",
+      "score": "11-9, 9-11, 11-8, 8-11, 11-6",
+      "date": "2024-09-08",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Siena Wen",
+      "score": "11-2, 11-5, 11-3",
+      "date": "2024-09-08",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Ella Zhang",
+      "score": "1-11, 12-10, 11-9, 11-6",
+      "date": "2024-09-07",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Kyra Kaul",
+      "score": "11-3, 11-4, 8-11, 6-11, 11-4",
+      "date": "2024-09-07",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Josh Clark",
+      "score": "11-7, 11-4, 11-6",
+      "date": "2024-05-11",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Aidan Fausto",
+      "score": "11-6, 11-8, 11-9",
+      "date": "2024-05-10",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Sanya Dhanani",
+      "score": "11-3, 11-6, 11-5",
+      "date": "2024-05-06",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Kyra Kaul",
+      "score": "11-8, 11-6, 11-6",
+      "date": "2024-05-05",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Caroline Masucci",
+      "score": "11-9, 13-11, 11-6",
+      "date": "2024-05-05",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Ayla Rahim",
+      "score": "8-11, 11-6, 11-8, 11-9",
+      "date": "2024-05-04",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Penelope Liu",
+      "score": "11-5, 11-3, 11-7",
+      "date": "2024-05-04",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Katia Dreyfus",
+      "score": "11-8, 11-6, 11-6",
+      "date": "2024-05-04",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Cecilia Wurtz",
+      "score": "11-6, 11-2, 11-3",
+      "date": "2024-05-03",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Mira Nirmul",
+      "score": "11-6, 11-2, 11-0",
+      "date": "2024-04-21",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Shona Ray",
+      "score": "7-11, 10-12, 11-7, 11-6, 11-5",
+      "date": "2024-04-21",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Clara Riggio",
+      "score": "11-2, 11-1, 11-0",
+      "date": "2024-04-20",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Emma Watkins",
+      "score": "11-5, 9-11, 11-9, 10-12, 11-9",
+      "date": "2024-04-20",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Siddhi Mhaske",
+      "score": "8-11, 11-6, 11-7, 11-9",
+      "date": "2024-04-19",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Yvonne Liu",
+      "score": "11-1, 11-3, 11-3",
+      "date": "2024-04-06",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Camille Captain",
+      "score": "11-7, 11-6, 7-11, 11-9",
+      "date": "2024-03-23",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Siddhi Mhaske",
+      "score": "13-11, 11-7, 8-11, 11-7",
+      "date": "2024-03-23",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Kyra Kaul",
+      "score": "11-13, 11-6, 17-15, 8-11, 11-8",
+      "date": "2024-03-23",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Medha Kothapalli",
+      "score": "11-5, 11-7, 12-10",
+      "date": "2024-03-22",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Margaret Rowland",
+      "score": "11-7, 11-5, 11-4",
+      "date": "2024-03-22",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Gemma Cooper",
+      "score": "6-11, 6-11, 11-8, 12-10, 11-6",
+      "date": "2024-03-02",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Kayin Ackah",
+      "score": "11-5, 11-8, 11-7",
+      "date": "2024-03-02",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Faye-Mimi Purtuc",
+      "score": "11-3, 11-5, 11-4",
+      "date": "2024-03-02",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Kyra Kaul",
+      "score": "11-7, 14-12, 11-5",
+      "date": "2024-03-01",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Emma Watkins",
+      "score": "11-5, 11-4, 7-11, 5-11, 11-6",
+      "date": "2024-02-18",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Penelope Liu",
+      "score": "11-8, 11-6, 11-5",
+      "date": "2024-02-18",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Eliza Haines",
+      "score": "11-5, 11-2, 11-6",
+      "date": "2024-02-17",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Nicola Cameo",
+      "score": "11-0, 11-2, 11-2",
+      "date": "2024-02-17",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Lilly Lake",
+      "score": "11-13, 11-7, 7-11, 11-7, 11-9",
+      "date": "2024-02-04",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Clare Miner",
+      "score": "11-2, 11-1, 11-2",
+      "date": "2024-02-04",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Maclane Auerbach",
+      "score": "8-11, 11-9, 11-5, 11-3",
+      "date": "2024-02-03",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Ayla Rahim",
+      "score": "11-5, 11-7, 12-10",
+      "date": "2024-02-03",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Lilianna Fan",
+      "score": "11-8, 11-6, 11-8",
+      "date": "2024-02-03",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Grace Foley",
+      "score": "11-9, 11-7, 11-4",
+      "date": "2024-02-02",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Camille Captain",
+      "score": "DF",
+      "date": "2023-12-10",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Sanvi Jain",
+      "score": "9-11, 17-15, 7-11, 11-7, 11-4",
+      "date": "2023-12-10",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Lilianna Fan",
+      "score": "11-8, 11-5, 11-8",
+      "date": "2023-12-09",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Kayin Ackah",
+      "score": "1-11, 11-13, 11-5, 11-6, 11-9",
+      "date": "2023-12-09",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Faye Mo",
+      "score": "11-7, 11-7, 9-11, 8-11, 11-3",
+      "date": "2023-12-08",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Georgia Cossrow",
+      "score": "12-10, 11-6, 11-7",
+      "date": "2023-11-05",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Anya Ray",
+      "score": "9-11, 11-9, 7-11, 11-5, 11-5",
+      "date": "2023-11-05",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Eva Soldatovich",
+      "score": "11-9, 11-7, 11-8",
+      "date": "2023-11-04",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Julie Ye",
+      "score": "11-3, 11-3, 11-2",
+      "date": "2023-11-03",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Blake King",
+      "score": "11-8, 12-10, 6-11, 8-11, 11-3",
+      "date": "2023-10-08",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Brooke Erickson",
+      "score": "11-6, 11-6, 13-11",
+      "date": "2023-10-07",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Grace Foley",
+      "score": "11-4, 11-6, 8-11, 11-6",
+      "date": "2023-10-07",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Circe Weber",
+      "score": "11-1, 11-0, 11-1",
+      "date": "2023-10-07",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Sophie Vadasdi",
+      "score": "11-8, 11-9, 8-11, 7-11, 11-4",
+      "date": "2023-09-24",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Angelica Wang",
+      "score": "11-9, 11-7, 12-10",
+      "date": "2023-09-24",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Audrey Demong",
+      "score": "11-9, 11-4, 11-8",
+      "date": "2023-09-23",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Emma Hesselsweet",
+      "score": "11-7, 11-3, 11-6",
+      "date": "2023-09-23",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Sophie Vadasdi",
+      "score": "11-7, 8-11, 11-2, 11-5",
+      "date": "2023-09-23",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Sydney Hellinger",
+      "score": "11-7, 12-14, 11-8, 11-8",
+      "date": "2023-05-10",
+      "type": "LADDER"
+    },
+    {
+      "result": "W",
+      "opponent": "Anysa Bickici",
+      "score": "11-8, 9-11, 7-11, 13-11, 11-6",
+      "date": "2023-05-09",
+      "type": "LADDER"
+    },
+    {
+      "result": "L",
+      "opponent": "Esme Suslak",
+      "score": "11-5, 11-4, 11-6",
+      "date": "2023-05-08",
+      "type": "LADDER"
+    },
+    {
+      "result": "L",
+      "opponent": "Lila Gottlieb",
+      "score": "11-3, 7-11, 11-9, 8-11, 11-7",
+      "date": "2023-05-01",
+      "type": "LADDER"
+    },
+    {
+      "result": "L",
+      "opponent": "Julie Ye",
+      "score": "13-11, 6-11, 7-11, 11-9, 11-9",
+      "date": "2023-04-30",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Maya Barenbaum",
+      "score": "11-2, 11-7, 11-1",
+      "date": "2023-04-29",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Camille Captain",
+      "score": "11-6, 11-1, 11-4",
+      "date": "2023-04-29",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Sydney Hellinger",
+      "score": "11-7, 11-4, 11-9",
+      "date": "2023-04-29",
+      "type": "CLUB"
+    },
+    {
+      "result": "W",
+      "opponent": "Malhaar Sethi",
+      "score": "11-3, 11-9, 11-1",
+      "date": "2023-04-28",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Maya Voccola",
+      "score": "11-9, 14-12, 13-11",
+      "date": "2023-04-16",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Margot Jennings",
+      "score": "9-11, 11-5, 11-4, 8-11, 11-7",
+      "date": "2023-04-16",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Akira Gaddam",
+      "score": "11-4, 11-0, 11-0",
+      "date": "2023-04-15",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Lilianna Fan",
+      "score": "8-11, 11-7, 11-4, 11-6",
+      "date": "2023-04-15",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Lilianna Fan",
+      "score": "11-6, 11-6, 13-11",
+      "date": "2023-03-12",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Maya Voccola",
+      "score": "11-7, 4-11, 8-11, 11-7, 11-6",
+      "date": "2023-03-11",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Ella Zhang",
+      "score": "11-9, 11-9, 11-5",
+      "date": "2023-03-11",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Kayin Ackah",
+      "score": "5-11, 1-11, 12-10, 12-10, 11-9",
+      "date": "2023-03-11",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Maya Voccola",
+      "score": "11-2, 6-11, 13-11, 11-8",
+      "date": "2023-02-20",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Eira Kashyap",
+      "score": "11-8, 11-4, 11-5",
+      "date": "2023-02-20",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Ella Zhang",
+      "score": "11-8, 11-9, 11-7",
+      "date": "2023-02-19",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Ariana Valerio",
+      "score": "11-4, 7-11, 11-3, 11-4",
+      "date": "2023-02-18",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Hunter Fung",
+      "score": "11-2, 11-3, 11-6",
+      "date": "2023-02-15",
+      "type": "LADDER"
+    },
+    {
+      "result": "L",
+      "opponent": "Sloan Vassel",
+      "score": "11-6, 11-9, 10-12, 11-8",
+      "date": "2023-02-14",
+      "type": "LADDER"
+    },
+    {
+      "result": "W",
+      "opponent": "Rohan Soni",
+      "score": "10-12, 13-11, 12-10, 11-4",
+      "date": "2023-02-14",
+      "type": "LADDER"
+    },
+    {
+      "result": "L",
+      "opponent": "Brooke Erickson",
+      "score": "11-8, 11-5, 11-1",
+      "date": "2023-01-28",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Clare Miner",
+      "score": "DF",
+      "date": "2023-01-28",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Eva Hernas",
+      "score": "11-2, 11-8, 11-5",
+      "date": "2023-01-28",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Eira Kashyap",
+      "score": "11-2, 11-8, 11-5",
+      "date": "2023-01-21",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Margot Jennings",
+      "score": "3-11, 11-5, 11-5, 8-11, 11-9",
+      "date": "2023-01-21",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Akira Gaddam",
+      "score": "11-0, 11-1, 11-1",
+      "date": "2023-01-21",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Julie Ye",
+      "score": "11-9, 11-6, 11-5",
+      "date": "2022-12-04",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Ava Apostolatos",
+      "score": "11-0, 11-4, 11-4",
+      "date": "2022-12-03",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Blake King",
+      "score": "4-11, 12-10, 11-6, 11-5",
+      "date": "2022-12-03",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Kaitlyn Kwun",
+      "score": "11-8, 11-3, 11-6",
+      "date": "2022-12-03",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Penelope Liu",
+      "score": "11-6, 11-1, 11-4",
+      "date": "2022-11-19",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Carter Sweeney",
+      "score": "11-1, 11-0, 11-1",
+      "date": "2022-11-19",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Pippa Totman",
+      "score": "11-2, 11-2, 11-4",
+      "date": "2022-11-19",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Vivian Antrim",
+      "score": "11-2, 11-2, 11-2",
+      "date": "2022-11-19",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Sophie Vadasdi",
+      "score": "8-11, 11-8, 10-12, 11-7, 16-14",
+      "date": "2022-11-13",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Sloan Vassel",
+      "score": "11-8, 2-11, 5-11, 11-8, 11-4",
+      "date": "2022-11-13",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Malhaar Sethi",
+      "score": "6-11, 7-11, 11-5, 11-5, 11-8",
+      "date": "2022-11-12",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Tess Takian",
+      "score": "11-6, 11-1, 11-2",
+      "date": "2022-11-12",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Malhaar Sethi",
+      "score": "11-4, 5-11, 11-5, 11-4",
+      "date": "2022-10-09",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Astrid Clark",
+      "score": "11-6, 11-5, 11-4",
+      "date": "2022-10-09",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Hser Paw Moo",
+      "score": "11-1, 11-0, 11-0",
+      "date": "2022-10-09",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Katia Dreyfus",
+      "score": "11-9, 11-8, 11-4",
+      "date": "2022-06-11",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Julie Ye",
+      "score": "12-10, 11-8, 11-6",
+      "date": "2022-06-11",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Abigail Zhang",
+      "score": "11-7, 11-8, 11-6",
+      "date": "2022-06-11",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Malhaar Sethi",
+      "score": "11-5, 11-7, 4-11, 11-6",
+      "date": "2022-05-15",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Annabelle B Birch",
+      "score": "9-11, 9-11, 11-0, 11-1, 11-8",
+      "date": "2022-05-15",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Luisa Horwitz",
+      "score": "11-1, 11-6, 11-3",
+      "date": "2022-05-15",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Cecilia Wurtz",
+      "score": "11-1, 12-10, 3-11, 2-11, 11-9",
+      "date": "2022-05-15",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Anabella Jacobovicz",
+      "score": "7-11, 7-11, 11-7, 11-7, 11-7",
+      "date": "2022-05-07",
+      "type": "CLUB"
+    },
+    {
+      "result": "L",
+      "opponent": "Charles Boller-Malik",
+      "score": "11-8, 11-5, 11-9",
+      "date": "2022-04-30",
+      "type": "CLUB"
+    },
+    {
+      "result": "L",
+      "opponent": "Lucy Vinnakota",
+      "score": "7-11, 11-7, 11-7, 11-7",
+      "date": "2022-04-15",
+      "type": "CLUB"
+    },
+    {
+      "result": "W",
+      "opponent": "Shira Hirsch",
+      "score": "7-11, 11-7, 11-7, 11-7",
+      "date": "2022-04-10",
+      "type": "CLUB"
+    },
+    {
+      "result": "W",
+      "opponent": "Nikki Restrepo",
+      "score": "11-7, 11-7, 11-7",
+      "date": "2022-04-09",
+      "type": "CLUB"
+    },
+    {
+      "result": "W",
+      "opponent": "Lila Patel",
+      "score": "11-5, 11-2, 11-1",
+      "date": "2022-03-12",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Lilly Lake",
+      "score": "11-7, 3-11, 5-11, 11-9, 11-5",
+      "date": "2022-03-12",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Shehrzad Khan",
+      "score": "11-5, 11-0, 11-1",
+      "date": "2022-03-12",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Audrey Demong",
+      "score": "7-11, 11-3, 10-12, 11-6, 11-9",
+      "date": "2022-02-05",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Blake King",
+      "score": "11-4, 11-1, 11-4",
+      "date": "2022-02-05",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Lilly Lake",
+      "score": "11-13, 11-6, 11-4, 11-4",
+      "date": "2022-02-05",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Claire O'mara",
+      "score": "11-5, 11-5, 11-6",
+      "date": "2021-11-13",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Caroline Masucci",
+      "score": "11-8, 11-4, 11-6",
+      "date": "2021-11-13",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Blake King",
+      "score": "11-3, 11-3, 11-4",
+      "date": "2021-11-13",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Merritt MacColl",
+      "score": "11-5, 11-5, 11-1",
+      "date": "2021-11-13",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Charles Boller-Malik",
+      "score": "11-7, 11-5, 11-6",
+      "date": "2021-11-06",
+      "type": "CLUB"
+    },
+    {
+      "result": "W",
+      "opponent": "Malhaar Sethi",
+      "score": "11-8, 11-7, 11-7",
+      "date": "2021-10-30",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Kaitlyn Kwun",
+      "score": "11-8, 10-12, 10-12, 11-4, 11-5",
+      "date": "2021-10-30",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Claire O'mara",
+      "score": "11-4, 11-9, 11-6",
+      "date": "2021-10-30",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "W",
+      "opponent": "Circe Weber",
+      "score": "11-3, 11-3, 11-3",
+      "date": "2021-10-09",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Isabella Kumail",
+      "score": "11-2, 11-3, 11-3",
+      "date": "2021-10-09",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Grace Foley",
+      "score": "11-9, 11-4, 11-3",
+      "date": "2021-10-09",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Eva Soldatovich",
+      "score": "11-2, 11-1, 11-4",
+      "date": "2021-06-19",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Amelia Rutherford",
+      "score": "11-1, 11-2, 11-1",
+      "date": "2021-06-19",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Nora T Afzali",
+      "score": "12-10, 11-0, 11-4",
+      "date": "2021-05-01",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Safiya Lunat",
+      "score": "11-2, 11-0, 11-0",
+      "date": "2021-05-01",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Elise Carpenter",
+      "score": "11-0, 11-2, 11-0",
+      "date": "2021-05-01",
+      "type": "TOURNAMENT"
     }
   ]
 }
