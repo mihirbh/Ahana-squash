@@ -12,6 +12,11 @@
       "ranking_update_schedule": "Overnight Tuesday to Wednesday (US Squash)",
       "recent_milestones": [
         {
+          "date": "2026-12-21",
+          "event": "2026 U.S. Junior Open Squash Championships (Philadelphia, PA)",
+          "note": "GU15 Singles: Pushed Malaysian Asian Junior seed Avantikashrii Seenivasagam to 5 games (2-3 after 2-0 lead), took a game off England's French Junior Open finalist Maya Goel (1-3 on Penn show court), and won Game 1 vs. Anya Ray (1-3)."
+        },
+        {
           "date": "2026-12-05",
           "event": "Deerfield Varsity @ Hotchkiss School",
           "note": "Team: 5-2 Win vs Berkshire, 0-7 Loss vs Hotchkiss. Played Eloise Oakley (5.29)."
@@ -29,8 +34,989 @@
       ]
     }
   },
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-22",
   "matches": [
+    {
+      "match_id": "2026-12-21-anya-ray",
+      "date": "2026-12-21",
+      "venue": "Arlen Specter US Squash Center (Philadelphia, PA — Fuhrman Family Court 5)",
+      "event": "2026 U.S. Junior Open Squash Championships - GU15 Singles",
+      "video_url": "https://youtu.be/zuA6_RTEIxU",
+      "data_verification": {
+        "attire_confirmed": true,
+        "ahana_attire": "White athletic dress, yellow-frame racquet, dark ponytail",
+        "opponent_attire": "Black short-sleeve t-shirt, dark blue athletic shorts, eyewear, black-frame racquet",
+        "camera_angle": "Back-wall glass (5-6 ft height) — body-kinematics & zone telemetry",
+        "rating_verified_date": "2026-12-22"
+      },
+      "opponent": {
+        "name": "Anya Ray",
+        "team": "GU15 US Junior Open (Newtown, PA)",
+        "rating": null,
+        "handedness": "Right",
+        "hometown": "Newtown, PA",
+        "club_locker_notes": "US Squash GU15 (~1427.5 avg. points). Career H2H: Ahana 3-2 (Ahana won Game 1 11-6 before heavy 3-match tournament fatigue hit in Games 2–4)."
+      },
+      "result": {
+        "status": "Loss",
+        "score": "1-3 (11-6, 4-11, 3-11, 4-11)"
+      },
+      "attire": {
+        "ahana": "White dress, yellow racquet",
+        "opponent": "Black t-shirt, dark blue shorts, eyewear, black racquet"
+      },
+      "metrics": {
+        "ahana": {
+          "t_zone_pct": 24,
+          "back_court_pct": 46,
+          "front_court_pct": 14,
+          "mid_perimeter_pct": 16,
+          "volley_rate_pct": 17,
+          "serve_tightness_10": 6.1,
+          "lunge_stability_10": 5.3,
+          "length_depth_10": 6.2
+        },
+        "opponent": {
+          "t_zone_pct": 45,
+          "back_court_pct": 27,
+          "front_court_pct": 14,
+          "mid_perimeter_pct": 14,
+          "volley_rate_pct": 36,
+          "serve_tightness_10": 7.5,
+          "lunge_stability_10": 7.5,
+          "length_depth_10": 7.5
+        }
+      },
+      "fatigue_split": {
+        "early_label": "Early Match (Game 1: 11-6)",
+        "late_label": "Late Match (Games 2–4: 4-11, 3-11, 4-11)",
+        "ahana_t_zone_early": 38,
+        "ahana_t_zone_late": 19,
+        "ahana_lunge_early": 6.4,
+        "ahana_lunge_late": 4.9,
+        "takeaway": "Sharpest early-to-late fatigue split on record: Ahana jumped out 8-2 to cruise Game 1 (11-6, 38% T-Zone) before cumulative US Junior Open fatigue (her 13th game in ~28 hours after Avantikashrii and Maya Goel) dropped her T-Zone to 19% across Games 2–4."
+      },
+      "rally_duration_profile": {
+        "short_under_5s_pct": 35,
+        "medium_5_to_15s_pct": 45,
+        "long_over_15s_pct": 20,
+        "insight": "Anya's aggressive step-in volleys and tight front-corner drops ended over a third of rallies under 5s once Ahana's length shortened in Games 2–4."
+      },
+      "movement_heat_points": {
+        "ahana": [
+          {
+            "x": 20,
+            "y": 82,
+            "intensity": 0.94
+          },
+          {
+            "x": 80,
+            "y": 80,
+            "intensity": 0.88
+          },
+          {
+            "x": 50,
+            "y": 60,
+            "intensity": 0.62
+          },
+          {
+            "x": 22,
+            "y": 58,
+            "intensity": 0.64
+          },
+          {
+            "x": 78,
+            "y": 58,
+            "intensity": 0.6
+          },
+          {
+            "x": 22,
+            "y": 26,
+            "intensity": 0.56
+          },
+          {
+            "x": 78,
+            "y": 26,
+            "intensity": 0.52
+          }
+        ],
+        "opponent": [
+          {
+            "x": 50,
+            "y": 48,
+            "intensity": 0.96
+          },
+          {
+            "x": 48,
+            "y": 54,
+            "intensity": 0.86
+          },
+          {
+            "x": 24,
+            "y": 76,
+            "intensity": 0.58
+          },
+          {
+            "x": 78,
+            "y": 76,
+            "intensity": 0.62
+          },
+          {
+            "x": 24,
+            "y": 28,
+            "intensity": 0.56
+          },
+          {
+            "x": 76,
+            "y": 28,
+            "intensity": 0.54
+          }
+        ]
+      },
+      "striking_zones": {
+        "ahana": [
+          {
+            "pin": 1,
+            "x": 50,
+            "y": 50,
+            "timestamp": "01:36",
+            "tag_type": "highlight",
+            "label": "Game 1 8–2 T-Zone Domination",
+            "insight": "Owned the middle across Game 1 (00:10, 01:36, 02:29), driving deep down the right wall and stretching Anya front-left to cruise 11-6."
+          },
+          {
+            "pin": 2,
+            "x": 20,
+            "y": 80,
+            "timestamp": "05:28",
+            "tag_type": "fix",
+            "label": "Game 2 0–7 Start & Fatigue Lunge Fold",
+            "insight": "Heavy legs showed immediately in Game 2 (05:25, 05:28, 08:14); deep knee-drops and short defensive exits handed Anya a 7-0 burst."
+          },
+          {
+            "pin": 3,
+            "x": 22,
+            "y": 26,
+            "timestamp": "15:03",
+            "tag_type": "fix",
+            "label": "Late-Match Front-Left Collapse",
+            "insight": "After battling to 4-4 in Game 4, low front-left and back-left lunges (13:51, 15:03, 16:37) slowed T-recovery and fueled Anya's closing 7-0 run."
+          }
+        ],
+        "opponent": [
+          {
+            "pin": 1,
+            "x": 80,
+            "y": 78,
+            "timestamp": "01:41",
+            "tag_type": "scout",
+            "label": "Game 1 Deep Back-Right Scramble",
+            "insight": "Repeatedly stretched awkwardly in the deep right corner (00:12, 01:41, 02:29) whenever Ahana kept forehand length tight and deep."
+          },
+          {
+            "pin": 2,
+            "x": 50,
+            "y": 48,
+            "timestamp": "05:27",
+            "tag_type": "scout",
+            "label": "Games 2–4 T-Zone Clamp & Drop Finish",
+            "insight": "Stepped forward onto the T from Game 2 onward (45% T-Zone, 36% volley rate), punishing short drives with crisp front-left and front-right kills (05:27, 10:20, 16:36)."
+          },
+          {
+            "pin": 3,
+            "x": 22,
+            "y": 78,
+            "timestamp": "09:18",
+            "tag_type": "scout",
+            "label": "Back-Left Stretch Under High Length",
+            "insight": "Even while ahead in Games 3–4 (09:18, 13:23, 15:46), high straight balls glued to the left wall forced Anya into low defensive lunges."
+          }
+        ]
+      },
+      "serve_targets": {
+        "right_box_to_backhand": {
+          "ahana": [
+            {
+              "x": 24,
+              "y": 32,
+              "type": "lob",
+              "note": "High right-box lobs in Game 1 (00:22, 01:52) pushed Anya deep and fueled an 8-2 start."
+            },
+            {
+              "x": 32,
+              "y": 44,
+              "type": "hard",
+              "note": "Flatter medium serves in Games 2–4 (06:40, 09:05) sat up for Anya's early step-in returns."
+            },
+            {
+              "x": 34,
+              "y": 46,
+              "type": "body",
+              "note": "Lift higher when legs feel heavy to buy 1.5s to reclaim the T."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 22,
+              "y": 36,
+              "type": "hard",
+              "note": "Driven right-box serves tight to the left wall (00:00, 04:49, 06:15, 12:18, 15:12) that jammed Ahana's tired backhand return."
+            },
+            {
+              "x": 20,
+              "y": 28,
+              "type": "lob",
+              "note": "Deep backhand lob (09:57) pinning Ahana behind the service box."
+            },
+            {
+              "x": 26,
+              "y": 40,
+              "type": "body",
+              "note": "Consistent side-wall tightness across Games 2–4."
+            }
+          ]
+        },
+        "left_box_to_forehand": {
+          "ahana": [
+            {
+              "x": 76,
+              "y": 34,
+              "type": "lob",
+              "note": "Good left-box depth in Game 1 (00:44, 04:20) keeping Anya behind the service box."
+            },
+            {
+              "x": 72,
+              "y": 42,
+              "type": "hard",
+              "note": "Shorter left-box serves in Games 2–4 (07:16, 11:55, 14:22) invited early forehand attacks."
+            },
+            {
+              "x": 68,
+              "y": 45,
+              "type": "body",
+              "note": "Add loft to clear Anya's step-in reach."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 78,
+              "y": 36,
+              "type": "hard",
+              "note": "Crisp left-box pace tight to the right wall (00:59, 05:37, 11:10, 14:46, 16:26) setting up immediate third-ball drops."
+            },
+            {
+              "x": 80,
+              "y": 30,
+              "type": "lob",
+              "note": "High forehand-side lob (03:13, 08:40) dying deep right."
+            },
+            {
+              "x": 74,
+              "y": 42,
+              "type": "body",
+              "note": "Punished upright return stances when fatigue set in."
+            }
+          ]
+        }
+      },
+      "tactical_summary": {
+        "movement_insight": "Ahana still owns the tactical blueprint against Anya (3-2 H2H, cruised Game 1 11-6 at 38% T-Zone), but back-to-back US Junior Open fatigue dropped her T-Zone to 19% in Games 2–4.",
+        "striking_insight": "When fresh in Game 1, Ahana's deep right-wall drives stretched Anya badly (01:41, 02:29). Once fatigue shortened Ahana's exits in Games 2–4, Anya camped on the T (45%) and dropped tight to the front corners (05:27, 15:03).",
+        "serve_return_insight": "When playing tired in tournament back-to-backs, switching to slow, high lob serves and high defensive exits slows Anya's tempo and protects T-recovery."
+      },
+      "pre_match_plan": {
+        "confidence_cue": "You lead Anya 3-2 career and blitzed her 11-6 in Game 1 — on fresh legs your straight length beats her.",
+        "opponent_strengths": [
+          "Steps aggressively onto the T (45%) with tight front-corner drops (05:27, 10:20, 16:36) whenever your length falls short.",
+          "Streaky momentum player (opened Game 2 with a 7-0 run and closed Game 4 with a 7-0 run)."
+        ],
+        "opponent_vulnerabilities": [
+          "Stretched awkwardly in the deep back-right (01:41, 02:29) and back-left (09:18, 13:23) by crisp, high straight length.",
+          "Struggles to dictate when you keep her behind the service box from Point 1 (your 8-2 Game 1 start)."
+        ],
+        "three_keys_for_ahana": [
+          "Slow the Tempo When Tired: Swap flat exits for slow, high lobs down both side walls to buy recovery time and stop 7-0 runs.",
+          "Keep Attacking Her Back-Right Corner: Replicate your Game 1 length (01:36, 01:41) to deny her front-court drop windows.",
+          "Reset Hard After Game 1: Never drop your serve height in Game 2 — start Point 1 of Game 2 with high, tight lob serves."
+        ],
+        "between_games_cues": [
+          "HIGH LOBS TO RESET — stop momentum runs after 2 points",
+          "DEEP BACK-RIGHT — keep her behind the service box",
+          "CHEST TALL — stay upright on front-left pickups"
+        ],
+        "court_lab_links": [
+          {
+            "focus": "Late-Match T-Zone (19% → 34%)",
+            "drill": "Ghost AI — 6-Corner Racquet-Up Pace",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Lunge Stability (5.3 → 7.5)",
+            "drill": "Gym 30 — Upright Split Squats & Skater Bounds",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Serve Tightness (6.1 → 7.5)",
+            "drill": "Solo 30 — High Lob Target Serves",
+            "url": "./index.html"
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "2026-12-21-maya-goel",
+      "date": "2026-12-21",
+      "venue": "Penn Squash Center (University of Pennsylvania — Show Court, Philadelphia, PA)",
+      "event": "2026 U.S. Junior Open Squash Championships - GU15 Singles (Qualifying Round 1)",
+      "video_url": "https://youtu.be/hcGMsfqdMkU",
+      "data_verification": {
+        "attire_confirmed": true,
+        "ahana_attire": "All-white athletic dress, yellow-frame racquet, dark ponytail",
+        "opponent_attire": "Black tank top, white skirt/shorts, mint-green/teal-frame racquet, dark ponytail",
+        "camera_angle": "All-glass show court back-wall view — body-kinematics & zone telemetry",
+        "rating_verified_date": "2026-12-22"
+      },
+      "opponent": {
+        "name": "Maya Goel",
+        "team": "England Junior Squash (GU15)",
+        "rating": null,
+        "handedness": "Right",
+        "hometown": "Surrey, England",
+        "club_locker_notes": "2026 French Junior Open GU15 finalist (England). High-level international matchup on Penn's glass show court; Ahana won Game 2 (11-8) and pushed Games 1 & 4 to 9-11."
+      },
+      "result": {
+        "status": "Loss",
+        "score": "1-3 (9-11, 11-8, 6-11, 9-11)"
+      },
+      "attire": {
+        "ahana": "White dress, yellow racquet",
+        "opponent": "Black tank top, white shorts/skirt, mint-green racquet"
+      },
+      "metrics": {
+        "ahana": {
+          "t_zone_pct": 30,
+          "back_court_pct": 39,
+          "front_court_pct": 15,
+          "mid_perimeter_pct": 16,
+          "volley_rate_pct": 22,
+          "serve_tightness_10": 6.8,
+          "lunge_stability_10": 6.0,
+          "length_depth_10": 7.0
+        },
+        "opponent": {
+          "t_zone_pct": 38,
+          "back_court_pct": 32,
+          "front_court_pct": 15,
+          "mid_perimeter_pct": 15,
+          "volley_rate_pct": 31,
+          "serve_tightness_10": 7.4,
+          "lunge_stability_10": 7.4,
+          "length_depth_10": 7.3
+        }
+      },
+      "fatigue_split": {
+        "early_label": "Early Match (Games 1–2: 9-11, 11-8)",
+        "late_label": "Late Match (Games 3–4: 6-11, 9-11)",
+        "ahana_t_zone_early": 33,
+        "ahana_t_zone_late": 27,
+        "ahana_lunge_early": 6.3,
+        "ahana_lunge_late": 5.7,
+        "takeaway": "Matched a top European finalist toe-to-toe across Games 1–2 (33% T-Zone, winning Game 2 11-8). Grueling 30s+ glass-court rallies taxed her legs in Game 4 (brief breathers at 18:14 & 20:18), yet she still fought to 9-11."
+      },
+      "rally_duration_profile": {
+        "short_under_5s_pct": 22,
+        "medium_5_to_15s_pct": 46,
+        "long_over_15s_pct": 32,
+        "insight": "Nearly a third of all rallies lasted 15–36 seconds on the slower glass show court (including a 36s war at 15:15–15:51), proving Ahana's rally tolerance competes at international junior level."
+      },
+      "movement_heat_points": {
+        "ahana": [
+          {
+            "x": 20,
+            "y": 80,
+            "intensity": 0.88
+          },
+          {
+            "x": 80,
+            "y": 78,
+            "intensity": 0.84
+          },
+          {
+            "x": 50,
+            "y": 54,
+            "intensity": 0.78
+          },
+          {
+            "x": 24,
+            "y": 28,
+            "intensity": 0.58
+          },
+          {
+            "x": 76,
+            "y": 28,
+            "intensity": 0.56
+          },
+          {
+            "x": 22,
+            "y": 56,
+            "intensity": 0.62
+          },
+          {
+            "x": 78,
+            "y": 56,
+            "intensity": 0.6
+          }
+        ],
+        "opponent": [
+          {
+            "x": 50,
+            "y": 50,
+            "intensity": 0.94
+          },
+          {
+            "x": 48,
+            "y": 46,
+            "intensity": 0.82
+          },
+          {
+            "x": 22,
+            "y": 76,
+            "intensity": 0.72
+          },
+          {
+            "x": 78,
+            "y": 76,
+            "intensity": 0.68
+          },
+          {
+            "x": 24,
+            "y": 26,
+            "intensity": 0.6
+          },
+          {
+            "x": 76,
+            "y": 28,
+            "intensity": 0.54
+          }
+        ]
+      },
+      "striking_zones": {
+        "ahana": [
+          {
+            "pin": 1,
+            "x": 50,
+            "y": 50,
+            "timestamp": "09:38",
+            "tag_type": "highlight",
+            "label": "Game 2 19-Second Rally T Control",
+            "insight": "Held center court cleanly during a huge Game 2 rally (09:25–09:44), driving Maya deep back-left (09:39) to take Game 2 11-8."
+          },
+          {
+            "pin": 2,
+            "x": 80,
+            "y": 78,
+            "timestamp": "14:37",
+            "tag_type": "fix",
+            "label": "Deep Corner Torso Fold on Glass",
+            "insight": "Horizontal chest-fold on stretched right-wall (02:08, 08:49, 14:37) and back-left (21:21 match point) retrievals handed Maya early volley windows."
+          },
+          {
+            "pin": 3,
+            "x": 50,
+            "y": 52,
+            "timestamp": "15:46",
+            "tag_type": "highlight",
+            "label": "Game 4 36-Second Grind & 9–11 Push",
+            "insight": "Sustained a 36-second rally (15:15–15:51) on the Penn show court and forced Maya onto her knee front-left (20:44) to push an international finalist to 9-11."
+          }
+        ],
+        "opponent": [
+          {
+            "pin": 1,
+            "x": 50,
+            "y": 48,
+            "timestamp": "05:38",
+            "tag_type": "scout",
+            "label": "Compact T-Zone Volley Redirect",
+            "insight": "Holds the T compactly (38% T-Zone, 31% volley rate), stepping onto any ball popping off the side glass to drop short (05:38, 11:34, 13:29)."
+          },
+          {
+            "pin": 2,
+            "x": 78,
+            "y": 78,
+            "timestamp": "00:15",
+            "tag_type": "scout",
+            "label": "Deep Back-Right Crouch Stretch",
+            "insight": "Pulled low in the deep forehand corner (00:15, 04:43, 11:34, 15:33) whenever Ahana glues straight length to the right glass wall."
+          },
+          {
+            "pin": 3,
+            "x": 24,
+            "y": 26,
+            "timestamp": "20:44",
+            "tag_type": "scout",
+            "label": "Front-Left Knee-Drop Vulnerability",
+            "insight": "Forced all the way onto her left knee in the front-left corner (08:27, 15:38, 20:44) when Ahana follows deep length with a tight drop."
+          }
+        ]
+      },
+      "serve_targets": {
+        "right_box_to_backhand": {
+          "ahana": [
+            {
+              "x": 24,
+              "y": 32,
+              "type": "lob",
+              "note": "High right-box lobs (08:42, 12:20, 20:56) pinned Maya behind the left service box and started Ahana's best rallies."
+            },
+            {
+              "x": 32,
+              "y": 42,
+              "type": "hard",
+              "note": "Flatter medium serves (01:19, 14:22) bounced off the side glass into Maya's volley zone."
+            },
+            {
+              "x": 34,
+              "y": 46,
+              "type": "body",
+              "note": "Keep height well above the service line on slower glass courts."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 22,
+              "y": 34,
+              "type": "hard",
+              "note": "Crisp, tight right-box serves glued to the left glass (00:05, 05:04, 14:48, 21:06) forcing deep backhand digs."
+            },
+            {
+              "x": 20,
+              "y": 28,
+              "type": "lob",
+              "note": "High lob dying into the back-left corner (01:46, 11:00, 17:53)."
+            },
+            {
+              "x": 26,
+              "y": 40,
+              "type": "body",
+              "note": "Consistent tightness yielding very few free return points."
+            }
+          ]
+        },
+        "left_box_to_forehand": {
+          "ahana": [
+            {
+              "x": 76,
+              "y": 34,
+              "type": "lob",
+              "note": "High left-box lobs (06:04, 10:05) gave Ahana time to claim the T in Game 2."
+            },
+            {
+              "x": 72,
+              "y": 40,
+              "type": "hard",
+              "note": "Solid pace toward right glass (00:40, 16:12, 18:53)."
+            },
+            {
+              "x": 68,
+              "y": 44,
+              "type": "body",
+              "note": "Extra loft prevents Maya from stepping in on her forehand."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 78,
+              "y": 36,
+              "type": "hard",
+              "note": "High-contact left-box serves tight to the right glass (01:05, 06:51, 14:04, 20:37) jamming upright forehand returns."
+            },
+            {
+              "x": 80,
+              "y": 30,
+              "type": "lob",
+              "note": "Lofted serve pinning Ahana deep right (03:50, 11:15, 16:54)."
+            },
+            {
+              "x": 74,
+              "y": 42,
+              "type": "body",
+              "note": "Disciplined depth throughout all four games."
+            }
+          ]
+        }
+      },
+      "tactical_summary": {
+        "movement_insight": "Huge benchmark match: Ahana took Game 2 (11-8) and lost Games 1 & 4 by just two points (9-11, 9-11) against England's French Junior Open finalist, holding 33% T-Zone early before dipping to 27% late.",
+        "striking_insight": "Ahana's length depth (7.0/10) and 32% long-rally resilience matched Maya on the glass show court; tightening deep corner lunges (14:37, 21:21) and cutting 2–3 loose middle feeds flips a 9-11 game into 11-9.",
+        "serve_return_insight": "High right-box lob serves (08:42, 12:20, 20:56) consistently neutralized Maya's compact volley return; keep every glass-court ball tight to the side wall."
+      },
+      "pre_match_plan": {
+        "confidence_cue": "You pushed England's French Junior Open finalist to 9-11, 11-8, 6-11, 9-11 on Penn's show court — you belong at this level.",
+        "opponent_strengths": [
+          "Compact, disciplined T-Zone player (38% T-Zone, 31% volley rate) who punishes any ball drifting off the side wall.",
+          "Tight, error-free serves from both boxes that force deep corner returns."
+        ],
+        "opponent_vulnerabilities": [
+          "Pulled low into the deep back-right (00:15, 15:33) by tight straight forehand length.",
+          "Forced onto her knee in the front-left corner (08:27, 15:38, 20:44) when you hold the T and drop tight after deep length."
+        ],
+        "three_keys_for_ahana": [
+          "Glue Length to the Side Wall: Deny her compact volley redirects by keeping drives tight and lifting high when stretched.",
+          "Work Deep Back-Right → Front-Left Drop: Push her into low right-corner crouches (00:15, 15:33), then drop front-left (20:44).",
+          "Hold Upright Posture at 8–8+: Keep your chest tall on deep lunges in crunch time (14:37, 21:21) to turn 9-11 games into wins."
+        ],
+        "between_games_cues": [
+          "TIGHT TO THE GLASS — no loose mid-court feeds",
+          "DEEP RIGHT → FRONT LEFT — stretch her onto her knee",
+          "CHEST TALL AT 8-8 — win the final 3 points with posture"
+        ],
+        "court_lab_links": [
+          {
+            "focus": "T-Zone Ownership (30% → 36%)",
+            "drill": "Ghost AI — 6-Corner Racquet-Up Pace",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Lunge Stability (6.0 → 7.5)",
+            "drill": "Gym 30 — Upright Split Squats & Skater Bounds",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Volley Rate (22% → 28%)",
+            "drill": "Solo 30 — 100 Continuous Volleys",
+            "url": "./index.html"
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "2026-12-20-avantikashrii-seenivasagam",
+      "date": "2026-12-20",
+      "venue": "2026 U.S. Junior Open Venue (Philadelphia, PA)",
+      "event": "2026 U.S. Junior Open Squash Championships - GU15 Singles (Final / Main Draw)",
+      "video_url": "https://youtu.be/TUYMYyy2TGg",
+      "data_verification": {
+        "attire_confirmed": true,
+        "ahana_attire": "Maroon/burgundy sleeveless tank top, white pleated skirt, yellow-frame racquet",
+        "opponent_attire": "Black short-sleeve Malaysia t-shirt, white pleated skirt, protective eyewear, white/mint racquet",
+        "camera_angle": "Back-wall glass (5-6 ft height) — body-kinematics & zone telemetry",
+        "rating_verified_date": "2026-12-22"
+      },
+      "opponent": {
+        "name": "Avantikashrii Seenivasagam",
+        "team": "Malaysia Junior Squash (GU15)",
+        "rating": null,
+        "handedness": "Right",
+        "hometown": "Malaysia",
+        "club_locker_notes": "Malaysian international junior (2026 Asian Junior Championships 9/16 seed; former Dutch Junior Open U11 champion). Ahana stormed to a 2-0 lead (11-8, 11-9) before Avantikashrii rallied in five."
+      },
+      "result": {
+        "status": "Loss",
+        "score": "2-3 (11-8, 11-9, 7-11, 6-11, 6-11)"
+      },
+      "attire": {
+        "ahana": "Maroon tank top, white pleated skirt, yellow racquet",
+        "opponent": "Black t-shirt, white pleated skirt, eyewear, white/mint racquet"
+      },
+      "metrics": {
+        "ahana": {
+          "t_zone_pct": 29,
+          "back_court_pct": 40,
+          "front_court_pct": 16,
+          "mid_perimeter_pct": 15,
+          "volley_rate_pct": 21,
+          "serve_tightness_10": 6.7,
+          "lunge_stability_10": 5.8,
+          "length_depth_10": 6.9
+        },
+        "opponent": {
+          "t_zone_pct": 40,
+          "back_court_pct": 30,
+          "front_court_pct": 15,
+          "mid_perimeter_pct": 15,
+          "volley_rate_pct": 34,
+          "serve_tightness_10": 7.4,
+          "lunge_stability_10": 7.5,
+          "length_depth_10": 7.4
+        }
+      },
+      "fatigue_split": {
+        "early_label": "Early Match (Games 1–2: 11-8, 11-9)",
+        "late_label": "Late Match (Games 3–5: 7-11, 6-11, 6-11)",
+        "ahana_t_zone_early": 35,
+        "ahana_t_zone_late": 24,
+        "ahana_lunge_early": 6.3,
+        "ahana_lunge_late": 5.4,
+        "takeaway": "Tremendous 2-0 opening against a seeded Asian Junior international (35% T-Zone across Games 1–2); as Avantikashrii tightened her T-control and front-left drops in Games 3–5, Ahana's T-Zone dipped to 24%, though she still saved 3 match points from 3-10 to 6-10 in Game 5."
+      },
+      "rally_duration_profile": {
+        "short_under_5s_pct": 24,
+        "medium_5_to_15s_pct": 46,
+        "long_over_15s_pct": 30,
+        "insight": "A 28-minute physical showcase with 30% long 15s+ rallies (including a 30s war at 10:25–10:55); Ahana dominated the early long exchanges before Avantikashrii started cutting rallies short with front-left kills in Games 4–5."
+      },
+      "movement_heat_points": {
+        "ahana": [
+          {
+            "x": 20,
+            "y": 80,
+            "intensity": 0.88
+          },
+          {
+            "x": 80,
+            "y": 78,
+            "intensity": 0.84
+          },
+          {
+            "x": 50,
+            "y": 54,
+            "intensity": 0.76
+          },
+          {
+            "x": 22,
+            "y": 24,
+            "intensity": 0.68
+          },
+          {
+            "x": 76,
+            "y": 28,
+            "intensity": 0.56
+          },
+          {
+            "x": 22,
+            "y": 58,
+            "intensity": 0.62
+          },
+          {
+            "x": 78,
+            "y": 56,
+            "intensity": 0.58
+          }
+        ],
+        "opponent": [
+          {
+            "x": 50,
+            "y": 48,
+            "intensity": 0.94
+          },
+          {
+            "x": 48,
+            "y": 54,
+            "intensity": 0.82
+          },
+          {
+            "x": 22,
+            "y": 76,
+            "intensity": 0.68
+          },
+          {
+            "x": 78,
+            "y": 76,
+            "intensity": 0.68
+          },
+          {
+            "x": 24,
+            "y": 26,
+            "intensity": 0.62
+          },
+          {
+            "x": 76,
+            "y": 26,
+            "intensity": 0.58
+          }
+        ]
+      },
+      "striking_zones": {
+        "ahana": [
+          {
+            "pin": 1,
+            "x": 50,
+            "y": 50,
+            "timestamp": "14:15",
+            "tag_type": "highlight",
+            "label": "Clutch 2–0 Lead Over Asian Junior Seed",
+            "insight": "Held the T cleanly on Game 1 set point (06:10) and Game 2 set point (14:15), forcing Avantikashrii into full stretches to build an 11-8, 11-9 lead."
+          },
+          {
+            "pin": 2,
+            "x": 22,
+            "y": 24,
+            "timestamp": "19:03",
+            "tag_type": "fix",
+            "label": "Front-Left Full-Floor Collapse on Drop",
+            "insight": "Pulled all the way to the floor in the front-left corner four times (10:55, 19:03, 21:57, 27:25) whenever slightly short drives let Avantikashrii step forward to drop."
+          },
+          {
+            "pin": 3,
+            "x": 80,
+            "y": 78,
+            "timestamp": "21:35",
+            "tag_type": "fix",
+            "label": "Games 4–5 Corner Recovery Dip",
+            "insight": "Deep corner folds (16:04, 20:25, 21:35) cost half a second returning to the T as Avantikashrii jumped to early leads in Games 4 (5-1) and 5 (9-2)."
+          }
+        ],
+        "opponent": [
+          {
+            "pin": 1,
+            "x": 78,
+            "y": 26,
+            "timestamp": "01:13",
+            "tag_type": "scout",
+            "label": "Early Front-Right Stretch Vulnerability",
+            "insight": "In Games 1–2, Ahana's tight front-right and deep-right pressure pulled Avantikashrii onto the floor (01:13, 02:34, 06:14)."
+          },
+          {
+            "pin": 2,
+            "x": 24,
+            "y": 28,
+            "timestamp": "17:56",
+            "tag_type": "scout",
+            "label": "Relentless Retrieval & Game 3 Pivot",
+            "insight": "Dives to keep rallies alive (17:56), then clamps down on the T from late Game 3 onward (40% overall, 44%+ in Games 4–5)."
+          },
+          {
+            "pin": 3,
+            "x": 26,
+            "y": 38,
+            "timestamp": "21:56",
+            "tag_type": "scout",
+            "label": "Deadly Front-Left Kill Off Short Length",
+            "insight": "Her primary comeback weapon in Games 4–5: stepping forward off the T to drop sharply into the front-left corner (19:02, 21:56, 25:23, 27:24)."
+          }
+        ]
+      },
+      "serve_targets": {
+        "right_box_to_backhand": {
+          "ahana": [
+            {
+              "x": 24,
+              "y": 30,
+              "type": "lob",
+              "note": "High right-box lob serves in Games 1–2 (02:26, 09:24) kept Avantikashrii deep and fueled a 2-0 lead."
+            },
+            {
+              "x": 32,
+              "y": 44,
+              "type": "hard",
+              "note": "Flatter medium serves in Games 4–5 (21:14, 21:51) let Avantikashrii step in early to dictate."
+            },
+            {
+              "x": 34,
+              "y": 46,
+              "type": "body",
+              "note": "Maintain Game 1–2 serve height when leading 2-0."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 22,
+              "y": 34,
+              "type": "hard",
+              "note": "Tight, smooth right-box serves aimed straight into the left wall (00:01, 04:56, 17:07, 25:19, 27:38)."
+            },
+            {
+              "x": 20,
+              "y": 28,
+              "type": "lob",
+              "note": "High lob dying deep back-left (01:33, 13:56, 20:54)."
+            },
+            {
+              "x": 26,
+              "y": 40,
+              "type": "body",
+              "note": "Increased tightness in Games 4–5 jammed Ahana's backhand return."
+            }
+          ]
+        },
+        "left_box_to_forehand": {
+          "ahana": [
+            {
+              "x": 76,
+              "y": 32,
+              "type": "lob",
+              "note": "High left-box lobs (05:59, 13:07) set up strong Games 1–2 T ownership."
+            },
+            {
+              "x": 72,
+              "y": 42,
+              "type": "hard",
+              "note": "Flatter left-box serves in Games 4–5 (22:50, 28:03) gave Avantikashrii forehand attack windows."
+            },
+            {
+              "x": 68,
+              "y": 44,
+              "type": "body",
+              "note": "Keep height up to prevent early step-in forehand returns."
+            }
+          ],
+          "opponent": [
+            {
+              "x": 78,
+              "y": 36,
+              "type": "hard",
+              "note": "Paced left-box serves tight to the right wall (02:18, 07:47, 20:00, 24:34) pushing Ahana deep right."
+            },
+            {
+              "x": 80,
+              "y": 30,
+              "type": "lob",
+              "note": "High forehand-side lob (04:03, 15:51, 26:46) pinning Ahana behind the service box."
+            },
+            {
+              "x": 74,
+              "y": 42,
+              "type": "body",
+              "note": "Consistent length fueling fast starts in Games 4 and 5."
+            }
+          ]
+        }
+      },
+      "tactical_summary": {
+        "movement_insight": "Statement performance taking a 2-0 lead (11-8, 11-9, 35% early T-Zone) over a seeded Malaysian international; closing the Game 3–5 drop to 24% T-Zone is the difference between a 5-game heartbreaker and a signature upset.",
+        "striking_insight": "Once Ahana's length shortened slightly in Games 4–5, Avantikashrii repeatedly punished the front-left corner (19:03, 21:57, 27:25). Keeping length deep and lifting high under pressure denies that kill shot.",
+        "serve_return_insight": "Ahana's high lob serves in Games 1–2 neutralized Avantikashrii's return speed; keeping that exact height in Game 3 prevents opponents from climbing back into 2-0 leads."
+      },
+      "pre_match_plan": {
+        "confidence_cue": "You led a seeded Malaysian Asian Junior player 2-0 (11-8, 11-9) and saved 3 match points in Game 5 — keep your Game 1–2 depth in Game 3 and you close her out.",
+        "opponent_strengths": [
+          "Deadly front-left drop off any short or mid-court ball (19:02, 21:56, 25:23, 27:24).",
+          "Relentless 5-game retrieval grit and sharp fast starts in Games 4 (5-1) and 5 (9-2)."
+        ],
+        "opponent_vulnerabilities": [
+          "Stretched onto the floor in the front-right and deep-right corners (01:13, 02:34, 06:14) when you own the T and hit deep.",
+          "Cannot unleash her front-left drop if you pin her behind the service box with high, tight length."
+        ],
+        "three_keys_for_ahana": [
+          "Guard the Front-Left by Hitting Deep: Never feed waist-high mid-court balls — lift high and deep so she can't step forward to drop (19:03, 21:57).",
+          "Treat Game 3 Like 0–0: Keep your high lob serves (02:26, 05:59) and 35%+ T-Zone intensity going at 2-0 up to slam the door.",
+          "Stop Early Game 4–5 Runs: Lift high straight lobs immediately if she takes the first 2 points of a game to reset the tempo."
+        ],
+        "between_games_cues": [
+          "NO SHORT BALLS — keep her behind the service box",
+          "PROTECT FRONT-LEFT — stay forward on the T, expect her drop",
+          "GAME 3 = GAME 1 — keep lobbing high at 2-0 up"
+        ],
+        "court_lab_links": [
+          {
+            "focus": "Late-Match T-Zone (24% → 35%)",
+            "drill": "Ghost AI — 6-Corner Racquet-Up Pace",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Lunge Stability (5.8 → 7.5)",
+            "drill": "Gym 30 — Upright Split Squats & Skater Bounds",
+            "url": "./index.html"
+          },
+          {
+            "focus": "Serve Tightness (6.7 → 7.5)",
+            "drill": "Solo 30 — High Lob Target Serves",
+            "url": "./index.html"
+          }
+        ]
+      }
+    },
     {
       "match_id": "2026-12-05-eloise-oakley",
       "date": "2026-12-05",
@@ -4414,12 +5400,12 @@
     },
     {
       "name": "Anya Ray",
-      "division": "H2H: 3-1 (4 career matches)",
-      "last_played": "2026-11-22",
+      "division": "H2H: 3-2 (5 career matches)",
+      "last_played": "2026-12-21",
       "events": [
-        "Last meeting: 2026-11-22 — (L) 11-5 RE"
+        "Last meeting: 2026-12-21 — (L) 6-11, 11-4, 11-3, 11-4"
       ],
-      "status": "Priority Repeat Opponent — Upload video to unlock 3-layer heat maps & rematch diff."
+      "status": "1 Match Analyzed (2026-12-21) — Upload next match video to unlock rematch diff."
     },
     {
       "name": "Lilly Lake",
@@ -4483,13 +5469,13 @@
   ],
   "career_summary": {
     "since": "2021-05-01",
-    "total_matches": 225,
+    "total_matches": 228,
     "wins": 125,
-    "losses": 100,
-    "win_pct": 55.6,
+    "losses": 103,
+    "win_pct": 54.8,
     "five_game_wins": 28,
-    "five_game_losses": 14,
-    "five_game_win_pct": 66.7,
+    "five_game_losses": 15,
+    "five_game_win_pct": 65.1,
     "comeback_wins_down_0_1": 32,
     "reverse_sweeps_down_0_2": 7,
     "by_year": [
@@ -4521,20 +5507,11 @@
       {
         "year": "2026",
         "w": 27,
-        "l": 19
+        "l": 22
       }
     ]
   },
   "head_to_head": [
-    {
-      "name": "Lilianna Fan",
-      "w": 0,
-      "l": 7,
-      "total": 7,
-      "last_date": "2026-02-28",
-      "last_result": "L",
-      "last_score": "11-7, 11-4, 11-8"
-    },
     {
       "name": "Kyra Kaul",
       "w": 7,
@@ -4545,6 +5522,15 @@
       "last_score": "6-11, 11-7, 11-9, 12-10"
     },
     {
+      "name": "Lilianna Fan",
+      "w": 0,
+      "l": 7,
+      "total": 7,
+      "last_date": "2026-02-28",
+      "last_result": "L",
+      "last_score": "11-7, 11-4, 11-8"
+    },
+    {
       "name": "Blake King",
       "w": 2,
       "l": 4,
@@ -4552,6 +5538,15 @@
       "last_date": "2024-12-08",
       "last_result": "L",
       "last_score": "11-5, 11-2, 14-12"
+    },
+    {
+      "name": "Anya Ray",
+      "w": 3,
+      "l": 2,
+      "total": 5,
+      "last_date": "2026-12-21",
+      "last_result": "L",
+      "last_score": "6-11, 11-4, 11-3, 11-4"
     },
     {
       "name": "Brooke Erickson",
@@ -4608,6 +5603,15 @@
       "last_score": "12-10, 6-11, 12-10, 11-9"
     },
     {
+      "name": "Ella Zhang",
+      "w": 1,
+      "l": 3,
+      "total": 4,
+      "last_date": "2025-11-28",
+      "last_result": "L",
+      "last_score": "11-4, 9-11, 11-6, 11-8"
+    },
+    {
       "name": "Emma Hesselsweet",
       "w": 0,
       "l": 4,
@@ -4626,13 +5630,13 @@
       "last_score": "11-3, 11-4, 11-3"
     },
     {
-      "name": "Ella Zhang",
-      "w": 1,
-      "l": 3,
+      "name": "Lilly Lake",
+      "w": 3,
+      "l": 1,
       "total": 4,
-      "last_date": "2025-11-28",
-      "last_result": "L",
-      "last_score": "11-4, 9-11, 11-6, 11-8"
+      "last_date": "2026-05-02",
+      "last_result": "W",
+      "last_score": "11-6, 11-9, 11-3"
     },
     {
       "name": "Medha Kothapalli",
@@ -4644,31 +5648,13 @@
       "last_score": "11-3, 11-6, 8-11, 11-8"
     },
     {
-      "name": "Anya Ray",
+      "name": "Eliza Haines",
       "w": 3,
-      "l": 1,
-      "total": 4,
-      "last_date": "2026-11-22",
-      "last_result": "L",
-      "last_score": "11-5 RE"
-    },
-    {
-      "name": "Lilly Lake",
-      "w": 3,
-      "l": 1,
-      "total": 4,
-      "last_date": "2026-05-02",
-      "last_result": "W",
-      "last_score": "11-6, 11-9, 11-3"
-    },
-    {
-      "name": "Sloan Vassel",
-      "w": 1,
-      "l": 2,
+      "l": 0,
       "total": 3,
-      "last_date": "2025-02-17",
-      "last_result": "L",
-      "last_score": "11-6, 9-11, 12-10, 11-8"
+      "last_date": "2026-05-17",
+      "last_result": "W",
+      "last_score": "7-11, 14-12, 11-5, 11-9"
     },
     {
       "name": "Grace Foley",
@@ -4689,24 +5675,6 @@
       "last_score": "11-5, 11-8, 11-7"
     },
     {
-      "name": "Sophie Vadasdi",
-      "w": 2,
-      "l": 1,
-      "total": 3,
-      "last_date": "2023-09-24",
-      "last_result": "W",
-      "last_score": "11-8, 11-9, 8-11, 7-11, 11-4"
-    },
-    {
-      "name": "Eliza Haines",
-      "w": 3,
-      "l": 0,
-      "total": 3,
-      "last_date": "2026-05-17",
-      "last_result": "W",
-      "last_score": "7-11, 14-12, 11-5, 11-9"
-    },
-    {
       "name": "Margot Jennings",
       "w": 3,
       "l": 0,
@@ -4725,6 +5693,33 @@
       "last_score": "11-9, 14-12, 13-11"
     },
     {
+      "name": "Sloan Vassel",
+      "w": 1,
+      "l": 2,
+      "total": 3,
+      "last_date": "2025-02-17",
+      "last_result": "L",
+      "last_score": "11-6, 9-11, 12-10, 11-8"
+    },
+    {
+      "name": "Sophie Vadasdi",
+      "w": 2,
+      "l": 1,
+      "total": 3,
+      "last_date": "2023-09-24",
+      "last_result": "W",
+      "last_score": "11-8, 11-9, 8-11, 7-11, 11-4"
+    },
+    {
+      "name": "Aalene E Bilal",
+      "w": 2,
+      "l": 0,
+      "total": 2,
+      "last_date": "2026-08-30",
+      "last_result": "W",
+      "last_score": "10-12, 11-3, 6-11, 11-7, 11-9"
+    },
+    {
       "name": "Aiden Zhao",
       "w": 0,
       "l": 2,
@@ -4734,6 +5729,15 @@
       "last_score": "11-8, 11-4, 14-12"
     },
     {
+      "name": "Akira Gaddam",
+      "w": 2,
+      "l": 0,
+      "total": 2,
+      "last_date": "2023-04-15",
+      "last_result": "W",
+      "last_score": "11-4, 11-0, 11-0"
+    },
+    {
       "name": "Anneka Patel",
       "w": 0,
       "l": 2,
@@ -4741,6 +5745,15 @@
       "last_date": "2024-12-14",
       "last_result": "L",
       "last_score": "11-2, 11-6, 11-3"
+    },
+    {
+      "name": "Astrid Clark",
+      "w": 2,
+      "l": 0,
+      "total": 2,
+      "last_date": "2024-09-21",
+      "last_result": "W",
+      "last_score": "11-4, 11-4, 11-7"
     },
     {
       "name": "Audrey Demong",
@@ -4761,6 +5774,24 @@
       "last_score": "8-11, 11-6, 11-8, 11-9"
     },
     {
+      "name": "Caroline Masucci",
+      "w": 1,
+      "l": 1,
+      "total": 2,
+      "last_date": "2024-05-05",
+      "last_result": "W",
+      "last_score": "11-9, 13-11, 11-6"
+    },
+    {
+      "name": "Cecilia Wurtz",
+      "w": 1,
+      "l": 1,
+      "total": 2,
+      "last_date": "2024-05-03",
+      "last_result": "W",
+      "last_score": "11-6, 11-2, 11-3"
+    },
+    {
       "name": "Charles Boller-Malik",
       "w": 0,
       "l": 2,
@@ -4770,6 +5801,15 @@
       "last_score": "11-8, 11-5, 11-9"
     },
     {
+      "name": "Circe Weber",
+      "w": 2,
+      "l": 0,
+      "total": 2,
+      "last_date": "2023-10-07",
+      "last_result": "W",
+      "last_score": "11-1, 11-0, 11-1"
+    },
+    {
       "name": "Claire O'mara",
       "w": 0,
       "l": 2,
@@ -4777,6 +5817,24 @@
       "last_date": "2021-11-13",
       "last_result": "L",
       "last_score": "11-5, 11-5, 11-6"
+    },
+    {
+      "name": "Clare Miner",
+      "w": 2,
+      "l": 0,
+      "total": 2,
+      "last_date": "2024-02-04",
+      "last_result": "W",
+      "last_score": "11-2, 11-1, 11-2"
+    },
+    {
+      "name": "Eira Kashyap",
+      "w": 2,
+      "l": 0,
+      "total": 2,
+      "last_date": "2023-02-20",
+      "last_result": "W",
+      "last_score": "11-8, 11-4, 11-5"
     },
     {
       "name": "Eva Soldatovich",
@@ -4806,24 +5864,6 @@
       "last_score": "11-3, 11-3, 11-7"
     },
     {
-      "name": "Caroline Masucci",
-      "w": 1,
-      "l": 1,
-      "total": 2,
-      "last_date": "2024-05-05",
-      "last_result": "W",
-      "last_score": "11-9, 13-11, 11-6"
-    },
-    {
-      "name": "Cecilia Wurtz",
-      "w": 1,
-      "l": 1,
-      "total": 2,
-      "last_date": "2024-05-03",
-      "last_result": "W",
-      "last_score": "11-6, 11-2, 11-3"
-    },
-    {
       "name": "Gemma Cooper",
       "w": 1,
       "l": 1,
@@ -4831,6 +5871,15 @@
       "last_date": "2026-02-28",
       "last_result": "W",
       "last_score": "11-6, 11-4, 11-5"
+    },
+    {
+      "name": "Kaitlyn Kwun",
+      "w": 2,
+      "l": 0,
+      "total": 2,
+      "last_date": "2022-12-03",
+      "last_result": "W",
+      "last_score": "11-8, 11-3, 11-6"
     },
     {
       "name": "Olivia Chung",
@@ -4858,72 +5907,30 @@
       "last_date": "2023-05-10",
       "last_result": "W",
       "last_score": "11-7, 12-14, 11-8, 11-8"
-    },
-    {
-      "name": "Aalene E Bilal",
-      "w": 2,
-      "l": 0,
-      "total": 2,
-      "last_date": "2026-08-30",
-      "last_result": "W",
-      "last_score": "10-12, 11-3, 6-11, 11-7, 11-9"
-    },
-    {
-      "name": "Akira Gaddam",
-      "w": 2,
-      "l": 0,
-      "total": 2,
-      "last_date": "2023-04-15",
-      "last_result": "W",
-      "last_score": "11-4, 11-0, 11-0"
-    },
-    {
-      "name": "Astrid Clark",
-      "w": 2,
-      "l": 0,
-      "total": 2,
-      "last_date": "2024-09-21",
-      "last_result": "W",
-      "last_score": "11-4, 11-4, 11-7"
-    },
-    {
-      "name": "Circe Weber",
-      "w": 2,
-      "l": 0,
-      "total": 2,
-      "last_date": "2023-10-07",
-      "last_result": "W",
-      "last_score": "11-1, 11-0, 11-1"
-    },
-    {
-      "name": "Clare Miner",
-      "w": 2,
-      "l": 0,
-      "total": 2,
-      "last_date": "2024-02-04",
-      "last_result": "W",
-      "last_score": "11-2, 11-1, 11-2"
-    },
-    {
-      "name": "Eira Kashyap",
-      "w": 2,
-      "l": 0,
-      "total": 2,
-      "last_date": "2023-02-20",
-      "last_result": "W",
-      "last_score": "11-8, 11-4, 11-5"
-    },
-    {
-      "name": "Kaitlyn Kwun",
-      "w": 2,
-      "l": 0,
-      "total": 2,
-      "last_date": "2022-12-03",
-      "last_result": "W",
-      "last_score": "11-8, 11-3, 11-6"
     }
   ],
   "career_matches": [
+    {
+      "result": "L",
+      "opponent": "Anya Ray",
+      "score": "6-11, 11-4, 11-3, 11-4",
+      "date": "2026-12-21",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Maya Goel",
+      "score": "11-9, 8-11, 11-6, 11-9",
+      "date": "2026-12-21",
+      "type": "TOURNAMENT"
+    },
+    {
+      "result": "L",
+      "opponent": "Avantikashrii Seenivasagam",
+      "score": "8-11, 9-11, 11-7, 11-6, 11-6",
+      "date": "2026-12-20",
+      "type": "TOURNAMENT"
+    },
     {
       "result": "L",
       "opponent": "Alisha Xu",
